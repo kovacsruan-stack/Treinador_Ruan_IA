@@ -1,0 +1,35 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createFinanceEntry, summarizeFinancePeriod } from "./finance.js";
+import type { FinanceEntry } from "./finance.js";
+
+const entry = (overrides: Partial<FinanceEntry> = {}): FinanceEntry => createFinanceEntry({
+  id: "entry-1", workspaceId: "workspace-1", kind: "income", amountCents: 12500,
+  currency: "BRL", category: "mensalidade", description: "Mensalidade aluno",
+  occurredAt: "2026-11-01T12:00:00.000Z", source: "manual", status: "posted",
+  createdAt: "2026-11-01T12:00:00.000Z", ...overrides,
+});
+
+test("finance stores exact integer cents and summarizes net balance", () => {
+  const result = summarizeFinancePeriod([
+    entry(),
+    entry({ id: "entry-2", kind: "expense", amountCents: 2500, category: "aluguel" }),
+  ], "workspace-1");
+  assert.deepEqual(result, { currency: "BRL", incomeCents: 12500, expenseCents: 2500, netCents: 10000, entryCount: 2 });
+});
+
+test("reversed entries do not affect balances", () => {
+  const result = summarizeFinancePeriod([entry({ status: "reversed" })], "workspace-1");
+  assert.equal(result.entryCount, 0);
+  assert.equal(result.netCents, 0);
+});
+
+test("rejects fractional currency, missing MFIT reference and duplicate entries", () => {
+  assert.throws(() => entry({ amountCents: 10.5 }), /positive safe integer/);
+  assert.throws(() => entry({ source: "mfit_reconciliation", externalReference: undefined }), /external reference/);
+  assert.throws(() => summarizeFinancePeriod([entry(), entry()], "workspace-1"), /Duplicate/);
+});
+
+test("prevents cross-workspace aggregation", () => {
+  assert.throws(() => summarizeFinancePeriod([entry({ workspaceId: "other" })], "workspace-1"), /different workspaces/);
+});
