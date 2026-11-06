@@ -27,8 +27,8 @@
 - [x] Financeiro próprio em BRL com valores inteiros em centavos, estados posted/reversed, origem manual/MFIT e resumo segregado por workspace.
 - [x] Política de automação por risco, com bloqueio/aprovação para ações importantes.
 - [x] Autorização de mensagens automáticas por consentimento, finalidade, template allowlist e limite diário.
-- [x] Casos de uso de aplicação para registrar lançamento financeiro e consultar resumo por período, com porta de persistência e proteção de idempotência por referência externa.
-- [x] Domínio e casos de uso para tarefas de acompanhamento, com idempotência, prioridade, prazo e escopo por workspace.
+- [x] Casos de uso de aplicação para registrar lançamento financeiro e consultar resumo por período, com porta de persistência, proteção de idempotência por referência externa e validação dos limites do período.
+- [x] Domínio e casos de uso para tarefas de acompanhamento, com idempotência, prioridade, prazo, escopo por workspace e transições seguras para concluir/cancelar.
 - [ ] Persistência transacional concreta para financeiro, tarefas, consentimentos, automações e auditoria.
 - [ ] Reconciliação financeira com MFIT após validação dos dados disponíveis e prevenção de duplicidade.
 - [ ] Política de retenção, exclusão e trilha de consentimento revisada para LGPD.
