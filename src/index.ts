@@ -7,3 +7,4 @@ export * from "./application/approval/approval-contracts.js";
 export * from "./application/approval/approval-policy.js";
 export * from "./application/approval/confirm-approved-write.js";
 export * from "./domain/training.js";
+export * from "./application/approval/proposal-state.js";
