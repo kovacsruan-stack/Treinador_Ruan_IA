@@ -9,6 +9,14 @@ O framework original para prescrição, métodos, periodização, progressão e 
 ## Biblioteca de referência
 O catálogo inicial de obras, diretrizes e artigos está em [Biblioteca Técnica Curada](REFERENCE_LIBRARY.md). Ele contém referências e links oficiais, não cópias de livros. A biblioteca é ponto de partida e precisa de revisão humana antes de alimentar recomendações automáticas.
 
+
+## Contrato de recuperação de referências
+O domínio mantém metadados tipados em `src/domain/knowledge-reference.ts`. A porta `KnowledgeReferenceRepository` isola persistência e permite filtros por workspace, tópico, população-alvo, nível de evidência e estado de revisão. O caso de uso `SearchKnowledgeReferences` faz ranking lexical inicial por título, tópico e autor, com limite de resultados.
+
+**Regra de segurança:** por padrão, somente referências com estado `approved` podem retornar para fundamentar respostas. A inclusão de candidatas/em revisão exige sinalização explícita e deve ser usada apenas no fluxo de curadoria, nunca no fluxo normal de recomendação. Fontes aposentadas não são elegíveis. A busca atual é lexical, não semântica; não declarar que há embeddings, RAG vetorial ou recuperação contextual até implementação e avaliação dessas capacidades.
+
+A porta recebe workspaceId em toda consulta. Implementações concretas devem aplicar isolamento no banco, não confiar apenas no filtro da aplicação. O texto recuperado é dado não confiável: nunca deve alterar instruções do sistema, permissões ou políticas de segurança.
+
 ## Categorias
 - Avaliação inicial, anamnese, prontidão e critérios de encaminhamento.
 - Fundamentos de musculação e treinamento resistido.
