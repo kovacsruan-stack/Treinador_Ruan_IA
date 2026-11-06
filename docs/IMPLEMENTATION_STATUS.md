@@ -10,11 +10,13 @@ Atualizado: 2026-11-06
 - Auditoria append-only com metadados restritos.
 - Financeiro próprio em BRL com centavos inteiros, validação de origem manual/MFIT, reversão lógica, isolamento por workspace e resumo de período.
 - Agregação financeira revalida cada lançamento recebido, rejeita IDs duplicados e protege a precisão de valores agregados, inclusive saldo líquido.
-- Consulta financeira rejeita datas de calendário impossíveis e verifica se os registros retornados pertencem ao período solicitado.
+- Datas financeiras e de tarefas exigem timestamps UTC ISO-8601 explícitos; datas impossíveis, horários sem timezone e referências externas vazias são rejeitados.
+- Consulta financeira valida datas de calendário, normaliza limites UTC e verifica se os registros retornados pertencem ao período solicitado.
 - Política de automação por ação/risco: tarefas internas de baixo risco podem ser pré-autorizadas; alterações MFIT, publicação de treinos, lançamentos financeiros, estornos e risco alto exigem aprovação.
 - Autorização WhatsApp baseada em consentimento ativo, finalidade compatível, template allowlist, conteúdo exato e limite diário. Identificadores de template duplicados falham de forma segura.
 - Casos de uso financeiros para registrar lançamentos e consultar resumo por período, desacoplados do banco por uma porta de persistência.
-- Gestão de tarefas de acompanhamento: domínio, criação idempotente, listagem por workspace e transições concorrentes seguras para concluir/cancelar.
+- Gestão de tarefas de acompanhamento: domínio, criação idempotente, listagem por workspace, rejeição de IDs duplicados e transições concorrentes seguras para concluir/cancelar.
+- Contratos documentados para futuras implementações de persistência financeira e tarefas, incluindo constraints, índices, atomicidade e testes concorrentes.
 - Política de segurança e checklist de prontidão para produção em SECURITY.md.
 - Testes unitários para domínios e casos de uso já implementados.
 
@@ -31,7 +33,7 @@ Atualizado: 2026-11-06
 ## Validação contínua
 - A execução de CI do PR no commit 97e4013 encontrou erro de sintaxe em create-follow-up-task.test.ts causado por um escape literal de nova linha.
 - O arquivo foi corrigido no commit 963eb6d.
-- Foram adicionados testes para registros financeiros inválidos, overflow, datas de calendário impossíveis e templates WhatsApp ambíguos.
+- Foram adicionados testes para registros financeiros inválidos, overflow, datas de calendário impossíveis, timestamps sem timezone, templates WhatsApp ambíguos e tarefas duplicadas.
 - A CI não foi confirmada como concluída no HEAD atual. Typecheck e suíte completa permanecem pendentes de confirmação; não declarar testes aprovados até uma execução concluída no HEAD.
 
 ## Limites importantes
