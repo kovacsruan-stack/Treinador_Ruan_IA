@@ -8,7 +8,7 @@ Updated: 2026-11-06
 - Fact provenance model distinguishing source, confidence and completeness.
 - Activity snapshot model that preserves unknown values instead of coercing missing data to zero.
 - Explicit warning that missing MFIT records do not prove real-world inactivity.
-- Student read use-case behind a provider-independent port.
+- Tenant-scoped student read use-case behind a provider-independent port; tenant identity is required at the application boundary.
 - Approval policy requiring a non-expired preview and approval bound to the exact proposal fingerprint.
 - Confirmation use-case with stable UUID idempotency key and reconciliation after uncertain provider responses.
 - Explicit proposal state machine blocking confirmation before approval and transitions out of terminal states.
