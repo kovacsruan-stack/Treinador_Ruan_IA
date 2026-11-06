@@ -15,7 +15,8 @@ function makeRepository(existing: FollowUpTask | null = null) {
   const created: FollowUpTask[] = [];
   const repository: FollowUpTaskRepository = {
     async create(value) { created.push(value); },
-    async findByIdempotencyKey() { return existing; },\n    async findById() { return null; },
+    async findByIdempotencyKey() { return existing; },
+    async findById() { return null; },
     async listOpen() { return []; },
     async update() { return true; },
   };
