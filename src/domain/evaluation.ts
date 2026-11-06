@@ -41,30 +41,27 @@ function validateEvaluation(evaluation: StudentEvaluation): number {
   if (!Number.isFinite(measuredAt)) {
     throw new DomainError("VALIDATION_ERROR", "Evaluation measuredAt must be a valid timestamp.");
   }
+  if (!["online", "in_person", "other"].includes(evaluation.kind)) {
+    throw new DomainError("VALIDATION_ERROR", "Evaluation kind is invalid.");
+  }
   const seen = new Set<string>();
   for (const measurement of evaluation.measurements) {
     assertNonEmptyString(measurement.metric, "measurement.metric");
     if (!Number.isFinite(measurement.value.value)) {
       throw new DomainError("VALIDATION_ERROR", "Measurement values must be finite numbers.");
     }
-    const key = measurement.metric.trim().toLocaleLowerCase("pt-BR");
-    if (seen.has(key)) {
-      throw new DomainError("VALIDATION_ERROR", `Duplicate metric: ${measurement.metric}.`);
+    if (!["kg", "cm", "percent", "count", "seconds"].includes(measurement.unit)) {
+      throw new DomainError("VALIDATION_ERROR", "Measurement unit is invalid.");
     }
+    const key = measurement.metric.trim().toLocaleLowerCase("pt-BR");
+    if (seen.has(key)) throw new DomainError("VALIDATION_ERROR", `Duplicate metric: ${measurement.metric}.`);
     seen.add(key);
   }
   return measuredAt;
 }
 
-/**
- * Compares only the same student and evaluation kind.
- * Metrics with missing counterparts or different units are excluded, never guessed.
- * A delta is descriptive and does not imply clinical or training significance.
- */
-export function compareEvaluations(
-  previous: StudentEvaluation,
-  current: StudentEvaluation,
-): EvaluationComparison {
+/** Compares only same-student, same-kind evaluations. Incompatible metrics are excluded, never guessed. */
+export function compareEvaluations(previous: StudentEvaluation, current: StudentEvaluation): EvaluationComparison {
   const previousDate = validateEvaluation(previous);
   const currentDate = validateEvaluation(current);
   if (previous.studentKey !== current.studentKey || previous.kind !== current.kind) {
@@ -97,7 +94,6 @@ export function compareEvaluations(
       delta: item.value.value - before.value.value,
       unit: item.unit,
     }));
-    previousByMetric.delete(item.metric.trim().toLocaleLowerCase("pt-BR"));
   }
   for (const item of previousByMetric.values()) excluded.push(item.metric);
 
