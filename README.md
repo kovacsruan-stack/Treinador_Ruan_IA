@@ -1,6 +1,6 @@
 # Treinador Ruan IA
 
-Assistente inteligente de apoio à gestão integrada de alunos, treinamento, financeiro e comunicação do Personal Trainer Ruan, com integração ao MFIT por ferramentas MCP oficialmente disponíveis.
+Assistente inteligente de apoio à gestão integrada de alunos, treinamento, financeiro e comunicação do Personal Trainer Ruan, com integração planejada ao MFIT por ferramentas MCP oficialmente disponíveis.
 
 ## Objetivos
 - Consultar informações autorizadas de alunos.
@@ -20,7 +20,7 @@ Assistente inteligente de apoio à gestão integrada de alunos, treinamento, fin
 7. A IA apoia o treinador; não diagnostica nem substitui avaliação profissional.
 
 ## Estado atual
-Núcleo de domínio e casos de uso TypeScript em branch de fundação. Foram adicionadas políticas testáveis para financeiro, automação, autorização de mensagens e tarefas de acompanhamento. Backend, banco, autenticação, interface e integrações externas ativas permanecem pendentes.
+Núcleo de domínio e casos de uso TypeScript em branch de fundação. Há políticas testáveis para financeiro, automação, autorização de mensagens e tarefas de acompanhamento, além de reconciliação segura de leituras MFIT divergentes e validação de proveniência. Backend, banco, autenticação, interface e integração MFIT ativa no produto permanecem pendentes.
 
 ## Documentação
 - [Project Charter](docs/PROJECT_CHARTER.md)
@@ -31,6 +31,8 @@ Núcleo de domínio e casos de uso TypeScript em branch de fundação. Foram adi
 - [Persistence Contracts](docs/PERSISTENCE_CONTRACTS.md)
 - [Training Load Analytics](docs/TRAINING_LOAD_ANALYTICS.md)
 - [MFIT Training Presets](docs/MFIT_TRAINING_PRESETS.md)
+- [MFIT Capability Audit](docs/MFIT_MCP_CAPABILITY_AUDIT.md)
+- [Test Plan](docs/TEST_PLAN.md)
 - [Security Policy](SECURITY.md)
 - [Reference Library](docs/REFERENCE_LIBRARY.md)
 
@@ -45,3 +47,4 @@ Requer Node.js 22 ou superior. Instale dependências e execute `npm run typechec
 - Política de automação por risco.
 - Autorização de mensagens por consentimento e templates.
 - Tarefas de acompanhamento com isolamento por workspace e transições concorrentes.
+- Reconciliação de projeções MFIT sem inferir ausência a partir de leituras incompletas.
