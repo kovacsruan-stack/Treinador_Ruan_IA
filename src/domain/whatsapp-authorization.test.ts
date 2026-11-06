@@ -5,7 +5,7 @@ import type { AuthorizedMessage } from "./whatsapp-authorization.js";
 
 const message = (overrides: Partial<AuthorizedMessage> = {}): AuthorizedMessage => ({
   workspaceId: "workspace-1", recipientReference: "recipient-1", templateId: "training-reminder-v1", purpose: "training_reminders",
-  content: "Lembrete de treino", authorizedTemplateIds: ["training-reminder-v1"],
+  content: "Lembrete de treino", approvedTemplates: [{ templateId: "training-reminder-v1", exactContent: "Lembrete de treino" }],
   consent: { workspaceId: "workspace-1", recipientReference: "recipient-1", granted: true,
     purpose: "training_reminders", grantedAt: "2026-11-01T12:00:00.000Z" },
   dailyMessagesAlreadySent: 0, dailyLimit: 3, ...overrides,
@@ -32,4 +32,8 @@ test("rejects invalid quota values", () => {
 test("blocks consent from another workspace and parses timezone-aware timestamps", () => {
   assert.equal(authorizeAutomaticWhatsAppMessage(message({ consent: { ...message().consent, workspaceId: "other-workspace" } })).allowed, false);
   assert.equal(authorizeAutomaticWhatsAppMessage(message({ consent: { ...message().consent, grantedAt: "2026-11-06T15:00:00-03:00" } }), new Date("2026-11-06T17:00:00.000Z")).allowed, true);
+});
+
+test("blocks content that differs from the exact approved template", () => {
+  assert.equal(authorizeAutomaticWhatsAppMessage(message({ content: "Mensagem livre não autorizada" })).allowed, false);
 });
