@@ -44,3 +44,4 @@ export * from "./application/ports/knowledge-reference-port.js";
 export * from "./application/use-cases/search-knowledge-references.js";
 export * from "./application/use-cases/prepare-training-preset.js";
 export * from "./application/config/app-config.js";
+export * from "./application/use-cases/reconcile-mfit-training-views.js";
