@@ -24,3 +24,15 @@ test("does not allow completing a cancelled task", () => {
 test("requires completedAt for completed task records", () => {
   assert.throws(() => createFollowUpTask({ ...task, status: "completed" }), /require a valid completedAt/);
 });
+
+test("rejects timestamps without an explicit UTC timezone", () => {
+  assert.throws(() => createFollowUpTask({ ...task, dueAt: "2026-11-10T12:00:00" }), /UTC ISO-8601/);
+});
+
+test("rejects impossible calendar dates in timestamps", () => {
+  assert.throws(() => createFollowUpTask({ ...task, dueAt: "2026-02-30T12:00:00.000Z" }), /UTC ISO-8601/);
+});
+
+test("rejects completion timestamps without an explicit UTC timezone", () => {
+  assert.throws(() => completeFollowUpTask(task, "2026-11-07T12:00:00"), /UTC ISO-8601/);
+});
