@@ -26,3 +26,8 @@ test("rejects unknown actor/outcome values and likely personal-data metadata", (
   assert.throws(() => createAuditEvent({ ...base, metadata: { studentName: "Pessoa" } }));
   assert.throws(() => createAuditEvent({ ...base, metadata: { note: "x".repeat(161) } }));
 });
+
+test("rejects audit timestamps without timezone and impossible dates", () => {
+  assert.throws(() => createAuditEvent({ ...base, occurredAt: "2026-11-06T12:00:00" }));
+  assert.throws(() => createAuditEvent({ ...base, occurredAt: "2026-02-30T12:00:00.000Z" }));
+});
