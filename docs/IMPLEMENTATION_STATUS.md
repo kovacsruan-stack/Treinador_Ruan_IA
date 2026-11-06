@@ -11,10 +11,10 @@ Atualizado: 2026-11-06
 - Financeiro próprio em BRL com centavos inteiros, validação de origem manual/MFIT, reversão lógica, isolamento por workspace e resumo de período.
 - Política de automação por ação/risco: tarefas internas de baixo risco podem ser pré-autorizadas; alterações MFIT, publicação de treinos, lançamentos financeiros, estornos e risco alto exigem aprovação.
 - Autorização de mensagens WhatsApp baseada em consentimento ativo, finalidade compatível, template allowlist e limite diário.
-- Testes unitários para os três novos domínios.
+- Casos de uso financeiros para registrar lançamentos e consultar resumo por período, desacoplados do banco por uma porta de persistência.\n- Testes unitários para os domínios financeiros, automação e autorização WhatsApp, além dos casos de uso financeiros.
 
 ## Ainda não implementado
-- Banco/migrations e persistência concreta dos domínios.
+- Banco/migrations e adaptador concreto da porta financeira (ainda não há persistência durável).
 - Backend/API, autenticação real, sessões e interface.
 - Adaptador MFIT e validação de schemas exatos por ação.
 - Reconciliação real de lançamentos financeiros MFIT.
@@ -26,4 +26,4 @@ Atualizado: 2026-11-06
 ## Limites importantes
 Os módulos adicionados são políticas e regras de domínio testáveis, não integrações ativas. Nenhuma mensagem foi enviada, nenhum lançamento financeiro foi gravado e nenhuma escrita foi realizada no MFIT. O WhatsApp automático só poderá ser ativado depois de implementar consentimento persistido, provedor oficial, templates, opt-out, limites e trilha de auditoria.
 
-A CI anteriormente validada no commit 9df18fe executou typecheck estrito e 82 testes com sucesso. Os novos módulos ainda precisam de execução de CI no HEAD atualizado.
+A CI anteriormente validada no commit 9df18fe executou typecheck estrito e 82 testes com sucesso. Os novos módulos e casos de uso ainda precisam de execução de CI no HEAD atualizado.
