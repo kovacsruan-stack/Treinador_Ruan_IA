@@ -14,10 +14,10 @@ Atualizado: 2026-11-06
 - Política de automação por risco e autorização WhatsApp por consentimento, finalidade, template exato e limite diário.
 - Comparação de avaliações compatíveis e análise descritiva de carga sessão-RPE no domínio.
 - Reconciliação determinística de duas leituras MFIT de planos de treino: detecta divergência entre visões completas e não transforma leitura parcial/desconhecida em ausência confirmada.
-- Testes unitários para igualdade, divergência, completude parcial/desconhecida, referências duplicadas e timestamps inválidos na reconciliação MFIT.
-- Contratos documentados de persistência para financeiro e tarefas.
-- Matriz de dependências, arquitetura lógica, riscos, controles e critérios de aceite para as 20 funcionalidades solicitadas.
-- Roadmap reestruturado em fases: histórico, operação, inteligência técnica, financeiro/agenda, especialistas/orquestrador, WhatsApp/automações e produção.
+- Validação de proveniência de fatos com allowlists em runtime e timestamps UTC estritos.
+- Testes unitários para reconciliação MFIT e proveniência, incluindo divergência, completude parcial/desconhecida, duplicidade, timestamps inválidos e valores de proveniência não suportados.
+- Documentação de auditoria MFIT sanitizada para minimizar dados de cadastro de homologação.
+- Contratos documentados de persistência para financeiro e tarefas; matriz de dependências, arquitetura lógica, riscos, controles e critérios de aceite.
 
 ## Ainda não implementado
 - Banco/migrations e adaptadores concretos das portas financeira, tarefas e histórico (ainda não há persistência durável).
@@ -33,8 +33,9 @@ Atualizado: 2026-11-06
 - Revisão LGPD/threat model e testes de segurança de produção.
 
 ## Validação CI
-- A CI anterior aprovou typecheck e testes em commit anterior; a alteração de reconciliação MFIT exige nova execução no HEAD atualizado.
-- Não declarar merge, deploy ou prontidão de produção antes de validar o HEAD atual e os controles pendentes.
+- GitHub Actions CI (run 472) aprovado no commit de código 47b7aff741efd472ac03a57a09ad4d79508961d7: instalação, typecheck e suíte de testes concluídos com sucesso.
+- Commits posteriores nesta rodada alteraram apenas documentação; não houve alteração de código após o commit validado.
+- Reexecutar CI se houver nova alteração de código antes do merge.
 
 ## Limites importantes
 Os módulos adicionados são políticas e regras de domínio testáveis, não integrações ativas. Nenhuma mensagem foi enviada, nenhum lançamento financeiro real foi criado e nenhuma escrita foi realizada no MFIT. O WhatsApp automático só poderá ser ativado depois de implementar consentimento persistido, provedor oficial, templates, opt-out, limites, fila e trilha de auditoria.
