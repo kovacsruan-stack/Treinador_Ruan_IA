@@ -1,4 +1,4 @@
-import { DomainError, assertNonEmptyString } from "./errors.js";
+import { DomainError, assertNonEmptyString, isValidUtcTimestamp } from "./errors.js";
 import type { Confidence, DataSource } from "./provenance.js";
 
 export type AuditActorType = "trainer" | "system" | "provider";
@@ -33,7 +33,7 @@ export function createAuditEvent(input: AuditEvent): AuditEvent {
     correlationId: input.correlationId,
   })) assertNonEmptyString(value, field);
 
-  if (!Number.isFinite(Date.parse(input.occurredAt))) throw new DomainError("VALIDATION_ERROR", "occurredAt must be a valid timestamp.");
+  if (!isValidUtcTimestamp(input.occurredAt)) throw new DomainError("VALIDATION_ERROR", "occurredAt must be a valid UTC ISO-8601 timestamp.");
   if (!actorTypes.includes(input.actorType) || !outcomes.includes(input.outcome)) {
     throw new DomainError("VALIDATION_ERROR", "Audit actorType or outcome is invalid.");
   }
