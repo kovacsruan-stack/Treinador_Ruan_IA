@@ -20,6 +20,8 @@ Atualizado: 2026-11-06
 - Política de autorização single-owner: somente o identificador de proprietário configurado pode exercer permissões conhecidas.
 - Configuração validada da instalação individual: ambiente, OWNER_ACTOR_ID, WORKSPACE_ID e TTL de sessão com limites seguros; sem armazenar segredos nessa configuração.
 - Catálogo bibliográfico inicial para musculação, periodização, treinamento funcional, nutrição esportiva e consultoria online.
+- Framework original em rascunho para estrutura de macro/meso/microciclos, métodos de treino, progressão, consultoria online e limites de nutrição.
+- Posição ACSM 2026 para treinamento resistido adicionada como referência prioritária.
 - Governança da base de conhecimento: metadados, hierarquia de evidências, direitos autorais, revisão humana e limites de nutrição.
 - Testes da política single-owner, auditoria, domínio e casos de uso.
 - GitHub Actions CI validado em 2026-11-06 no commit d62161e: typecheck estrito aprovado e 52 testes aprovados (0 falhas).
