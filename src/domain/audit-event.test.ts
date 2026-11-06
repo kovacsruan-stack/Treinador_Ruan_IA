@@ -19,3 +19,10 @@ test("rejects sensitive metadata keys and invalid timestamps", () => {
   assert.throws(() => createAuditEvent({ ...base, metadata: { accessToken: "secret" } }));
   assert.throws(() => createAuditEvent({ ...base, occurredAt: "invalid" }));
 });
+
+test("rejects unknown actor/outcome values and likely personal-data metadata", () => {
+  assert.throws(() => createAuditEvent({ ...base, actorType: "admin" as never }));
+  assert.throws(() => createAuditEvent({ ...base, outcome: "maybe" as never }));
+  assert.throws(() => createAuditEvent({ ...base, metadata: { studentName: "Pessoa" } }));
+  assert.throws(() => createAuditEvent({ ...base, metadata: { note: "x".repeat(161) } }));
+});
