@@ -33,3 +33,19 @@ test("rejects invalid or reversed periods", async () => {
   await assert.rejects(useCase.execute("workspace-1", { from: "invalid", to: "2026-11-30" }), /valid dates/);
   await assert.rejects(useCase.execute("workspace-1", { from: "2026-12-01", to: "2026-11-01" }), /valid dates/);
 });
+
+test("rejects records returned outside the requested period", async () => {
+  const outOfRangeRepository: FinanceRepository = {
+    ...port,
+    async listByPeriod() {
+      return [{ ...entries[0]!, occurredAt: "2026-10-31T23:59:59.000Z" }];
+    },
+  };
+  await assert.rejects(
+    new GetFinanceSummary(outOfRangeRepository).execute("workspace-1", {
+      from: "2026-11-01T00:00:00.000Z",
+      to: "2026-11-30T23:59:59.999Z",
+    }),
+    /outside the requested period/,
+  );
+});
