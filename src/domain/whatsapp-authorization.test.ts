@@ -64,3 +64,27 @@ test("rejects impossible consent calendar dates", () => {
     consent: { ...base.consent, grantedAt: "2026-02-30T12:00:00.000Z" },
   })), /valid UTC ISO-8601/);
 });
+
+test("rejects invalid Date objects and non-boolean consent flags", () => {
+  assert.throws(
+    () => authorizeAutomaticWhatsAppMessage(message(), new Date(Number.NaN)),
+    /Current time must be a valid Date/,
+  );
+  const base = message();
+  assert.throws(
+    () => authorizeAutomaticWhatsAppMessage(message({
+      consent: { ...base.consent, granted: "yes" as unknown as boolean },
+    })),
+    /Consent granted flag must be boolean/,
+  );
+});
+
+test("rejects a revocation timestamp earlier than consent grant", () => {
+  const base = message();
+  assert.throws(
+    () => authorizeAutomaticWhatsAppMessage(message({
+      consent: { ...base.consent, revokedAt: "2026-10-31T12:00:00.000Z" },
+    })),
+    /revokedAt cannot precede grantedAt/,
+  );
+});
