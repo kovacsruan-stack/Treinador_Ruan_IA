@@ -15,6 +15,8 @@ Updated: 2026-11-06
 - Unit tests for missing-vs-zero, invalid date windows, approval mismatch, no-approval rejection and unknown-outcome reconciliation.
 - Training prescription validation with bounded sets/repetitions/duration/RPE/rest inputs.
 - Publication gate for Kids supervision and unresolved pain/restriction reports; this is a review gate, not a diagnosis.
+- Evaluation comparison restricted to the same student and evaluation kind, with incompatible or missing metrics excluded.
+- Student profile completeness calculator that distinguishes missing, not assessed and not applicable fields.
 - GitHub Actions workflow for typecheck and tests.
 
 ## Intentionally not implemented
