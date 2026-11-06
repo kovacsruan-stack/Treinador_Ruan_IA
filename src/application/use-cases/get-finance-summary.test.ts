@@ -74,3 +74,25 @@ test("rejects impossible calendar dates instead of normalizing them", async () =
     /valid dates/,
   );
 });
+
+test("rejects period timestamps with offsets instead of canonical UTC", async () => {
+  const useCase = new GetFinanceSummary(port);
+  await assert.rejects(
+    useCase.execute("workspace-1", {
+      from: "2026-11-01T00:00:00-03:00",
+      to: "2026-11-30T23:59:59-03:00",
+    }),
+    /valid dates/,
+  );
+});
+
+test("rejects impossible clock times in period timestamps", async () => {
+  const useCase = new GetFinanceSummary(port);
+  await assert.rejects(
+    useCase.execute("workspace-1", {
+      from: "2026-11-01T25:00:00.000Z",
+      to: "2026-11-30T23:59:59.999Z",
+    }),
+    /valid dates/,
+  );
+});
