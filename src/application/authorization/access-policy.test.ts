@@ -10,7 +10,8 @@ test("allows the configured owner in the configured workspace", () => {
   const permissions = [
     "student.read", "training.read", "training.propose", "training.approve",
     "evaluation.read", "evaluation.write", "notification.propose",
-    "notification.approve", "audit.read", "settings.manage",
+    "notification.approve", "audit.read", "finance.read", "operations.read",
+    "communication.propose", "settings.manage",
   ] as const;
   for (const permission of permissions) assert.doesNotThrow(() => policy.assert(owner, permission));
 });
