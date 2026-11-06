@@ -103,3 +103,14 @@ test("rejects whitespace-only requests before classification", async () => {
   await assert.rejects(instance.execute({ actor, query: "   " }), /query must be a non-empty string/);
   assert.equal(called, false);
 });
+
+test("specialists cannot disable mandatory trainer review", async () => {
+  const noReviewExpert = specialist({
+    async execute() { return { ...answer, requiresHumanReview: false }; },
+  });
+  const result = await orchestrator(
+    { intent: "student_context", confidence: 0.99 }, [noReviewExpert],
+  ).execute({ actor, query: "Consultar aluno" });
+  assert.equal(result.status, "answered");
+  if (result.status === "answered") assert.equal(result.answer.requiresHumanReview, true);
+});
