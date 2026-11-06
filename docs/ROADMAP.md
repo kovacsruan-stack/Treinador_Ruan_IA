@@ -70,6 +70,7 @@ Percentuais exigem critérios e evidências verificáveis. Documentação não c
 - [x] Add tenant-scoped persistence ports, audit event contract and provider capability registry.
 - [x] Add application use cases for evaluation comparison, profile completeness and training-plan summaries.
 - [x] Add fail-closed capability policy for unverified provider operations.
+- [x] Add deny-by-default role permission policy and approval timestamp validation.
 - [x] Expand edge-case tests for calendar dates, immutability, audit metadata and uncertain write outcomes.
 - [ ] Execute CI and fix any compile/test failures.
 - [ ] Implement MFIT adapter only after exact action schemas are validated.
