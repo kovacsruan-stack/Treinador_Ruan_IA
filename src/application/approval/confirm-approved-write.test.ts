@@ -96,3 +96,16 @@ test("does not confirm with a malformed idempotency key", async () => {
   await assert.rejects(() => new ConfirmApprovedWrite(port).execute({ preview, approval, idempotencyKey: "not-a-uuid" }));
   assert.equal(called, false);
 });
+
+test("rejects approval timestamps that are in the future", async () => {
+  let called = false;
+  const port = createPort(async () => {
+    called = true;
+    return { providerOperationId: "unused", status: "succeeded" };
+  });
+  const futureApproval = { ...approval, approvedAt: "2099-01-01T00:00:00.000Z" };
+  await assert.rejects(() => new ConfirmApprovedWrite(port).execute({
+    preview, approval: futureApproval, idempotencyKey: uuid,
+  }));
+  assert.equal(called, false);
+});
