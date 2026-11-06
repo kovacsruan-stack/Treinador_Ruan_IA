@@ -1,5 +1,5 @@
-import { assertNonEmptyString } from "../../domain/errors.js";
-import { validateActivityWindow } from "../../domain/student.js";
+import { DomainError, assertNonEmptyString } from "../../domain/errors.js";
+import { createActivitySnapshot, createStudentReference, validateActivityWindow } from "../../domain/student.js";
 import type { StudentReadPort, StudentSnapshot } from "../ports/student-read-port.js";
 
 export class GetStudentSnapshot {
@@ -13,6 +13,13 @@ export class GetStudentSnapshot {
     assertNonEmptyString(tenantId, "tenantId");
     assertNonEmptyString(studentName, "studentName");
     const safeWindow = validateActivityWindow(window);
-    return this.studentReadPort.getSnapshot(tenantId, studentName.trim(), safeWindow);
+    const result = await this.studentReadPort.getSnapshot(tenantId, studentName.trim(), safeWindow);
+    if (!result || typeof result !== "object" || !result.student || !result.activity) {
+      throw new DomainError("VALIDATION_ERROR", "Student provider returned an invalid snapshot.");
+    }
+    return Object.freeze({
+      student: createStudentReference(result.student),
+      activity: createActivitySnapshot(result.activity),
+    });
   }
 }
