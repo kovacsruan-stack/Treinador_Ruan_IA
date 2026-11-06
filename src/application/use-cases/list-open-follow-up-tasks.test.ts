@@ -42,5 +42,15 @@ test("rejects records from another workspace", async () => {
 
 test("rejects invalid deadline timestamps", async () => {
   const ctx = setup([]);
-  await assert.rejects(ctx.useCase.execute("workspace-1", "tomorrow"), /valid timestamp/);
+  await assert.rejects(ctx.useCase.execute("workspace-1", "tomorrow"), /UTC ISO-8601/);
+});
+
+test("rejects deadlines without an explicit UTC timezone", async () => {
+  const ctx = setup([]);
+  await assert.rejects(ctx.useCase.execute("workspace-1", "2026-11-15T00:00:00"), /UTC ISO-8601/);
+});
+
+test("rejects duplicate IDs returned by the repository", async () => {
+  const ctx = setup([task, task]);
+  await assert.rejects(ctx.useCase.execute("workspace-1"), /duplicate task IDs/);
 });
