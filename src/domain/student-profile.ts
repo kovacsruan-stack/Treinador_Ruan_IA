@@ -1,4 +1,4 @@
-import { assertNonEmptyString } from "./errors.js";
+import { DomainError, assertNonEmptyString } from "./errors.js";
 
 export type ProfileFieldStatus = "present" | "missing" | "not_assessed" | "not_applicable";
 
@@ -29,7 +29,7 @@ export function assessProfileCompleteness(fields: readonly ProfileField[]): Prof
     assertNonEmptyString(field.key, "field.key");
     assertNonEmptyString(field.label, "field.label");
     const normalized = field.key.trim().toLocaleLowerCase("pt-BR");
-    if (keys.has(normalized)) throw new Error(`Duplicate profile field: ${field.key}`);
+    if (keys.has(normalized)) throw new DomainError("VALIDATION_ERROR", `Duplicate profile field: ${field.key}`);
     keys.add(normalized);
   }
 
