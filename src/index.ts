@@ -31,7 +31,7 @@ export * from "./domain/whatsapp-authorization.js";
 export * from "./domain/follow-up-task.js";
 export * from "./application/ports/follow-up-task-repository.js";
 export * from "./application/use-cases/create-follow-up-task.js";
-export * from "./application/use-cases/list-open-follow-up-tasks.js";
+export * from "./application/use-cases/list-open-follow-up-tasks.js";\nexport * from "./application/use-cases/transition-follow-up-task.js";
 export * from "./application/ports/finance-repository.js";
 export * from "./application/use-cases/register-finance-entry.js";
 export * from "./application/use-cases/get-finance-summary.js";
