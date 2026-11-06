@@ -1,3 +1,5 @@
+import { DomainError, isValidUtcTimestamp } from "./errors.js";
+
 export type DataSource = "mfit_mcp" | "trainer_report" | "student_report" | "derived";
 export type Confidence = "observed" | "reported" | "inferred" | "recommended";
 export type Completeness = "complete" | "partial" | "unknown";
@@ -10,6 +12,10 @@ export interface Fact<T> {
   readonly completeness: Completeness;
 }
 
+const DATA_SOURCES: readonly DataSource[] = ["mfit_mcp", "trainer_report", "student_report", "derived"];
+const CONFIDENCE_LEVELS: readonly Confidence[] = ["observed", "reported", "inferred", "recommended"];
+const COMPLETENESS_LEVELS: readonly Completeness[] = ["complete", "partial", "unknown"];
+
 export function createFact<T>(
   value: T,
   source: DataSource,
@@ -17,9 +23,12 @@ export function createFact<T>(
   observedAt: string,
   completeness: Completeness,
 ): Fact<T> {
-  const timestamp = Date.parse(observedAt);
-  if (!Number.isFinite(timestamp)) {
-    throw new TypeError("observedAt must be a valid ISO-8601 timestamp.");
+  if (!DATA_SOURCES.includes(source) || !CONFIDENCE_LEVELS.includes(confidence) ||
+      !COMPLETENESS_LEVELS.includes(completeness)) {
+    throw new DomainError("VALIDATION_ERROR", "Fact provenance contains an unsupported source, confidence or completeness value.");
+  }
+  if (!isValidUtcTimestamp(observedAt)) {
+    throw new DomainError("VALIDATION_ERROR", "observedAt must be a valid UTC ISO-8601 timestamp.");
   }
   return Object.freeze({ value, source, confidence, observedAt, completeness });
 }
