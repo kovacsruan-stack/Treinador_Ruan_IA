@@ -42,6 +42,17 @@ Esta biblioteca registra obras e referências públicas para orientar a futura b
 - **Fonte oficial da coleção:** https://acsm.org/education-resources/books/
 - **Nota de atualização:** a página consultada lista a 12ª edição; confirmar a edição vigente antes de usar recomendações específicas.
 
+
+### 1.6 ACSM Position Stand 2026: Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults
+- **Autores principais:** Brad S. Currier, Alysha C. D'Souza, Maria A. Fiatarone Singh, Stuart M. Phillips e colaboradores.
+- **Publicação:** *Medicine & Science in Sports & Exercise*, volume 58, edição 4, páginas 851–872, 2026.
+- **DOI:** 10.1249/MSS.0000000000003897.
+- **Escopo:** overview de 137 revisões sistemáticas, com mais de 30 mil participantes; atualiza a posição de 2009 sobre prescrição de treinamento resistido para adultos saudáveis.
+- **Pontos para análise cuidadosa:** treinamento resistido melhora força, hipertrofia, potência e vários resultados funcionais; a síntese destaca carga mais alta para força, maior volume semanal para hipertrofia e cargas moderadas com intenção concêntrica rápida para potência. Não concluir que uma variável isolada seja regra universal nem extrapolar a populações clínicas ou crianças.
+- **Prioridade:** muito alta para revisar o módulo de musculação e evitar recomendações baseadas apenas em tradições de academia.
+- **Texto completo:** https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823/
+- **Anúncio oficial ACSM:** https://acsm.org/science-spotlight-acsm-releases-new-position-stand-on-resistance-training/
+
 ## 2. Treinamento funcional e condicionamento
 
 ### 2.1 Treinamento funcional: uma abordagem prática
