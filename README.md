@@ -48,6 +48,7 @@ O catálogo inicial de livros, diretrizes e artigos científicos está em `docs/
 - [Training Programming Framework](docs/TRAINING_PROGRAMMING_FRAMEWORK.md)
 - [Expanded Reference Library](docs/REFERENCE_LIBRARY_EXPANSION.md)
 - [Assessment and Client Monitoring Framework](docs/ASSESSMENT_AND_CLIENT_MONITORING_FRAMEWORK.md)
+- [MFIT Training Presets and Intensifiers](docs/MFIT_TRAINING_PRESETS.md)
 - [Curated Reference Library: strength training, periodization, functional training, sports nutrition and online coaching](docs/REFERENCE_LIBRARY.md)
 - [Test Plan](docs/TEST_PLAN.md)
 - [Roadmap](docs/ROADMAP.md)
