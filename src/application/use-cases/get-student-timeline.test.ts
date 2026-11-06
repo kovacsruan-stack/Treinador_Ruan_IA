@@ -28,3 +28,14 @@ test("rejects repository records outside requested student/workspace", async () 
   const useCase = new GetStudentTimeline(repository(async () => [{ ...event, studentKey: "other" }]));
   await assert.rejects(useCase.execute({ workspaceId: "workspace-1", studentKey: "student-1" }), /outside the requested scope/);
 });
+
+test("rejects repository records outside requested time boundaries", async () => {
+  const useCase = new GetStudentTimeline(repository(async () => [event]));
+  await assert.rejects(
+    useCase.execute({
+      workspaceId: "workspace-1", studentKey: "student-1",
+      from: "2026-11-06T00:00:00.000Z",
+    }),
+    /outside the requested time range/,
+  );
+});
