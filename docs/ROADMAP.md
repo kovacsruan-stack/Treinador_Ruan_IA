@@ -32,6 +32,9 @@ Uso individual pelo proprietário: um usuário, uma instalação/workspace e uma
 - [x] Contratos de domínio para avaliação remota, comparação de medidas compatíveis, aderência descritiva e carga sessão × PSE.
 - [x] Catálogo tipado de presets de treino e intensificadores com séries, repetições, intervalos, observações e notas de segurança.
 - [x] Geração de rascunho para campos documentados do MFIT sem afirmar compatibilidade com DTOs privados.
+- [x] Caso de uso de preparação de preset com gates de segurança e testes.
+- [x] Análise semanal descritiva de carga sessão-RPE, monotonia e strain com exclusões e limitações explícitas.
+- [ ] Validar os indicadores com dados reais consistentes e revisão profissional antes de usar para decisões de prescrição.
 - [ ] Validar e integrar presets com os schemas reais do conector MFIT após revisão humana.
 - [x] Eventos tipados para gestão e relacionamento com alunos.
 - [ ] Revisão profissional dos frameworks e validação de protocolos por população.
