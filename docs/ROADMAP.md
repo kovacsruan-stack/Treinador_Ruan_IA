@@ -27,7 +27,7 @@
 - [x] Financeiro próprio em BRL com valores inteiros em centavos, estados posted/reversed, origem manual/MFIT e resumo segregado por workspace.
 - [x] Política de automação por risco, com bloqueio/aprovação para ações importantes.
 - [x] Autorização de mensagens automáticas por consentimento, finalidade, template allowlist e limite diário.
-- [x] Casos de uso de aplicação para registrar lançamento financeiro e consultar resumo por período, com porta de persistência e proteção de idempotência por referência externa.\n- [ ] Persistência transacional concreta para financeiro, consentimentos, automações e auditoria.
+- [x] Casos de uso de aplicação para registrar lançamento financeiro e consultar resumo por período, com porta de persistência e proteção de idempotência por referência externa.\n- [x] Domínio e casos de uso para tarefas de acompanhamento, com idempotência, prioridade, prazo e escopo por workspace.\n- [ ] Persistência transacional concreta para financeiro, tarefas, consentimentos, automações e auditoria.
 - [ ] Reconciliação financeira com MFIT após validação dos dados disponíveis e prevenção de duplicidade.
 - [ ] Política de retenção, exclusão e trilha de consentimento revisada para LGPD.
 
@@ -43,7 +43,7 @@
 ## Fase 4 — Inteligência de treinamento e relacionamento
 - [ ] Auditoria de treinos de musculação, funcional adulto e Kids.
 - [ ] Alertas explicáveis e configuráveis, sem inferir fatos ausentes.
-- [ ] Fila diária de alunos que precisam de atenção.
+- [ ] Fila diária de alunos que precisam de atenção, alimentada por tarefas e eventos persistidos.
 - [ ] Tarefas de acompanhamento e automações recorrentes.
 - [ ] Revisão profissional dos frameworks e protocolos por população.
 
