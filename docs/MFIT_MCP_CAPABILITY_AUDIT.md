@@ -28,31 +28,27 @@ Registro das capacidades identificadas em auditoria funcional informada e testes
 ## Protocolo de escrita
 Preview → apresentação do impacto → aprovação explícita → confirmação da operação exata → verificação do resultado → auditoria. Não reutilizar aprovação para outra operação.
 
-## Primeiro teste read-only
-Aluno consultado: Emanuelen Reis Vieira. Escopo autorizado: leitura. Período do coaching overview: 2026-10-10 a 2026-11-06. Nenhuma escrita.
+## Teste read-only de homologação
+O treinador confirmou que o cadastro utilizado é fictício/de homologação e existe exclusivamente para testes da integração. Os dados pessoais e nomes dos programas foram omitidos deste documento por minimização. Escopo autorizado: leitura. Período consultado: 2026-10-10 a 2026-11-06. Nenhuma escrita ou notificação foi executada.
 
-### Dados retornados
-- Cadastro ativo, 31 anos, grupo “Familia e Amigos”, timezone America/Sao_Paulo.
-- Visão de acompanhamento: 0 sessões concluídas e 0 dias ativos no período; último treino registrado em 2026-09-17; 50 dias desde o registro; período anterior com 1 sessão.
-- Feedback quinzenal concluído em 2026-11-06: energia/disposição 5 e intensidade “Muito leve”. Resposta individual não acessível; resumo gerado não equivale à resposta bruta nem a liberação clínica.
-- Dois treinos retornados como ativos, ambos com início em 2026-11-09:
-  - “Mesociclo 01 - Retomada Progressiva”: quatro sessões A–D, perda de gordura, RPE 5–6, halteres ajustáveis e bandas, 24 séries semanais conforme metadados.
-  - “Treino em Casa - Emagrecimento”: quatro sessões, 29 exercícios, incluindo agachamento com salto, polichinelo e burpee adaptado. Circuito exige avaliação de adequação individual.
-- Cinco avaliações online retornadas: uma concluída mais recentemente e quatro pendentes. A listagem indicou mais resultados, mas paginação não foi concluída.
-- Grupo “Familia e Amigos”: 2 membros; participantes não listados.
+### Resultados técnicos observados
+- Cadastro selecionado retornou status ativo.
+- A visão de acompanhamento retornou zero sessões concluídas e zero dias ativos na janela consultada; também retornou uma data de última sessão registrada e um intervalo de dias desde esse registro. Esses números descrevem apenas os registros do MFIT na janela, não atividade fora do sistema.
+- Um feedback quinzenal foi retornado como concluído. O resumo agregado indicou energia/disposição alta e intensidade percebida como muito leve. Resumo gerado não equivale a resposta bruta nem a liberação clínica.
+- A listagem retornou dois programas como ativos, ambos com início futuro em relação à consulta. Os programas tinham quatro sessões por semana; um era de retomada progressiva com esforço controlado e o outro era mais extenso e incluía movimentos de condicionamento. Não foi confirmado se deveriam ser executados simultaneamente.
+- A listagem de avaliações retornou registros concluídos e pendentes, e indicou a existência de mais resultados; paginação não foi concluída.
 
 ### Lacunas e inconsistências
-- Coaching overview retornou active_workouts vazio, enquanto a listagem retornou dois planos ativos.
-- Peso, altura, medidas, percentual de gordura, anamnese, dores/lesões, restrições, respostas individuais, preferências e atividade fora do MFIT não foram obtidos nessas respostas. Isso não prova que não existam no MFIT.
+- Coaching overview retornou lista de treinos ativos vazia, enquanto a listagem de treinos retornou dois programas ativos.
+- As duas visões não foram tratadas como equivalentes nem uma foi escolhida silenciosamente como fonte correta.
+- Medidas corporais, anamnese detalhada, respostas individuais, restrições e demais dados não foram validados nessas respostas. Isso não prova que não existam no MFIT.
 - Detalhe de avaliação não validado; paginação incompleta.
 
-### Avaliação
-Nota preliminar do teste técnico: 7,5/10.
-Pontos positivos: leitura autorizada sem escrita; dados de cadastro, acompanhamento, treinos, avaliações e grupo identificados; lacunas e divergência detectadas.
-Melhorias: paginação, schemas/detalhes de avaliações, normalização sem ocultar divergências, proveniência e testes automatizados.
+### Avaliação técnica
+O teste comprovou caminhos de leitura e identificou divergência entre projeções. A nota preliminar anterior de 7,5/10 é apenas avaliação exploratória, não métrica de cobertura ou prontidão de produção.
 
 ## Validação pendente
-Leitura detalhada de perfil; confirmação/cancelamento controlados; schemas completos; paginação; expiração de tokens; idempotência em falhas; limites de taxa e indisponibilidade.
+Leitura detalhada de perfil; schemas completos por ação; paginação; detalhe/comparação de avaliações; confirmação/cancelamento controlados em ambiente de homologação; expiração de tokens; idempotência em falhas; limites de taxa e indisponibilidade.
 
 ## Restrições
-Não contornar limites MCP, presumir operações em lote, acessar banco/endpoints privados ou tratar ausência de registro como prova de ausência de atividade.
+Não contornar limites MCP, presumir operações em lote, acessar banco/endpoints privados ou tratar ausência de registro como prova de ausência de atividade. Não usar dados de homologação como evidência de comportamento de alunos reais.
