@@ -1,5 +1,5 @@
 import { summarizeFinancePeriod } from "../../domain/finance.js";
-import { assertNonEmptyString } from "../../domain/errors.js";
+import { DomainError, assertNonEmptyString } from "../../domain/errors.js";
 import type { FinanceSummary } from "../ports/finance-repository.js";
 import type { FinanceRepository } from "../ports/finance-repository.js";
 
@@ -14,7 +14,7 @@ export class GetFinanceSummary {
     const from = Date.parse(period.from);
     const to = Date.parse(period.to);
     if (!Number.isFinite(from) || !Number.isFinite(to) || from > to) {
-      throw new TypeError("Finance period must contain valid dates and from must not be after to.");
+      throw new DomainError("VALIDATION_ERROR", "Finance period must contain valid dates and from must not be after to.");
     }
 
     const normalizedPeriod = Object.freeze({
