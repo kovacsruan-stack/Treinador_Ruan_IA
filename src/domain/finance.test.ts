@@ -46,3 +46,15 @@ test("rejects aggregate values that exceed safe integer precision", () => {
     entry({ id: "entry-2", amountCents: 1 }),
   ], "workspace-1"), /exceeds safe integer precision/);
 });
+
+test("rejects timestamps without explicit UTC timezone", () => {
+  assert.throws(() => entry({ occurredAt: "2026-11-01T12:00:00" }), /UTC ISO-8601/);
+});
+
+test("rejects impossible calendar dates in finance timestamps", () => {
+  assert.throws(() => entry({ occurredAt: "2026-02-30T12:00:00.000Z" }), /UTC ISO-8601/);
+});
+
+test("rejects blank external references on manual entries", () => {
+  assert.throws(() => entry({ externalReference: " " }), /externalReference/);
+});
