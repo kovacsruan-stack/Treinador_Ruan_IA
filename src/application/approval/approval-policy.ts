@@ -1,0 +1,31 @@
+import { DomainError, assertNonEmptyString } from "../../domain/errors.js";
+import type { HumanApproval, WritePreview } from "./approval-contracts.js";
+
+export function assertPreviewIsCurrent(preview: WritePreview, now = new Date()): void {
+  assertNonEmptyString(preview.proposalId, "preview.proposalId");
+  assertNonEmptyString(preview.fingerprint, "preview.fingerprint");
+  const expiresAt = Date.parse(preview.expiresAt);
+  if (!Number.isFinite(expiresAt) || expiresAt <= now.getTime()) {
+    throw new DomainError("STALE_PREVIEW", "The preview is expired or has an invalid expiry timestamp.");
+  }
+}
+
+export function assertApprovalMatches(
+  preview: WritePreview,
+  approval: HumanApproval | null,
+): asserts approval is HumanApproval {
+  if (!approval) {
+    throw new DomainError("APPROVAL_REQUIRED", "Explicit human approval is required.");
+  }
+  if (
+    approval.proposalId !== preview.proposalId ||
+    approval.fingerprint !== preview.fingerprint ||
+    approval.approvedBy.trim().length === 0
+  ) {
+    throw new DomainError("APPROVAL_MISMATCH", "Approval does not match the exact preview being confirmed.");
+  }
+  const approvedAt = Date.parse(approval.approvedAt);
+  if (!Number.isFinite(approvedAt)) {
+    throw new DomainError("VALIDATION_ERROR", "Approval timestamp is invalid.");
+  }
+}
