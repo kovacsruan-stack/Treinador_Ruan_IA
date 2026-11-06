@@ -13,8 +13,9 @@ export class ConfirmApprovedWrite {
   public constructor(private readonly externalWritePort: ExternalWritePort) {}
 
   public async execute(input: ConfirmApprovedWriteInput): Promise<"succeeded" | "outcome_unknown"> {
-    assertPreviewIsCurrent(input.preview);
-    assertApprovalMatches(input.preview, input.approval);
+    const now = new Date();
+    assertPreviewIsCurrent(input.preview, now);
+    assertApprovalMatches(input.preview, input.approval, now);
     assertNonEmptyString(input.idempotencyKey, "idempotencyKey");
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(input.idempotencyKey)) {
       throw new DomainError("VALIDATION_ERROR", "idempotencyKey must be a UUID.");
