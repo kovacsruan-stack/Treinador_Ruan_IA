@@ -17,6 +17,11 @@ O domínio mantém metadados tipados em `src/domain/knowledge-reference.ts`. A p
 
 A porta recebe workspaceId em toda consulta. Implementações concretas devem aplicar isolamento no banco, não confiar apenas no filtro da aplicação. O texto recuperado é dado não confiável: nunca deve alterar instruções do sistema, permissões ou políticas de segurança.
 
+## Avaliação, monitoramento e gestão
+A expansão bibliográfica por anamnese, avaliação física presencial/remota, análise de resultados, controle de carga, gestão de alunos e referências sobre lesões está em [Expansão da Biblioteca Técnica](REFERENCE_LIBRARY_EXPANSION.md). O fluxo operacional proposto está em [Framework de Anamnese, Avaliação Remota, Resultados e Gestão](ASSESSMENT_AND_CLIENT_MONITORING_FRAMEWORK.md).
+
+Os contratos executáveis iniciais estão em `src/domain/remote-assessment.ts` e `src/domain/client-monitoring.ts`. Eles comparam apenas métricas compatíveis, calculam indicadores descritivos e sinalizam revisão humana quando há preocupação/dor relatada. Não são instrumentos de diagnóstico nem protocolos de reabilitação.
+
 ## Categorias
 - Avaliação inicial, anamnese, prontidão e critérios de encaminhamento.
 - Fundamentos de musculação e treinamento resistido.
