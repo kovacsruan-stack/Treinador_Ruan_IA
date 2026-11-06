@@ -5,6 +5,11 @@ export interface StudentSnapshot {
   readonly activity: ActivitySnapshot;
 }
 
+/** Every student lookup is scoped to the authenticated tenant at the persistence/provider boundary. */
 export interface StudentReadPort {
-  getSnapshot(studentName: string, window: { readonly from: string; readonly to: string }): Promise<StudentSnapshot>;
+  getSnapshot(
+    tenantId: string,
+    studentName: string,
+    window: { readonly from: string; readonly to: string },
+  ): Promise<StudentSnapshot>;
 }
