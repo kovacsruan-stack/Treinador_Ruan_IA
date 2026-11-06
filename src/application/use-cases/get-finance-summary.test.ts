@@ -1,0 +1,35 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { GetFinanceSummary } from "./get-finance-summary.js";
+import type { FinanceRepository } from "../ports/finance-repository.js";
+import type { FinanceEntry } from "../../domain/finance.js";
+
+const entries: FinanceEntry[] = [{
+  id: "entry-1", workspaceId: "workspace-1", kind: "income", amountCents: 15000,
+  currency: "BRL", category: "mensalidade", description: "Mensalidade",
+  occurredAt: "2026-11-01T12:00:00.000Z", source: "manual", status: "posted",
+  createdAt: "2026-11-01T12:00:00.000Z",
+}];
+
+const port: FinanceRepository = {
+  async create() {},
+  async findByExternalReference() { return null; },
+  async listByPeriod(workspaceId) {
+    assert.equal(workspaceId, "workspace-1");
+    return entries;
+  },
+};
+
+test("returns period totals for the requested workspace", async () => {
+  const result = await new GetFinanceSummary(port).execute("workspace-1", {
+    from: "2026-11-01", to: "2026-11-30",
+  });
+  assert.equal(result.totals.incomeCents, 15000);
+  assert.equal(result.totals.netCents, 15000);
+});
+
+test("rejects invalid or reversed periods", async () => {
+  const useCase = new GetFinanceSummary(port);
+  await assert.rejects(useCase.execute("workspace-1", { from: "invalid", to: "2026-11-30" }), /valid dates/);
+  await assert.rejects(useCase.execute("workspace-1", { from: "2026-12-01", to: "2026-11-01" }), /valid dates/);
+});
