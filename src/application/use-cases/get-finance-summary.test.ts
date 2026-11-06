@@ -49,3 +49,20 @@ test("rejects records returned outside the requested period", async () => {
     /outside the requested period/,
   );
 });
+
+test("treats date-only end boundaries as inclusive through the end of day", async () => {
+  const finalDayEntry: FinanceEntry = {
+    ...entries[0]!,
+    occurredAt: "2026-11-30T23:59:59.999Z",
+  };
+  const finalDayRepository: FinanceRepository = {
+    ...port,
+    async listByPeriod() { return [finalDayEntry]; },
+  };
+  const result = await new GetFinanceSummary(finalDayRepository).execute("workspace-1", {
+    from: "2026-11-01",
+    to: "2026-11-30",
+  });
+  assert.equal(result.totals.incomeCents, 15000);
+  assert.equal(result.period.to, "2026-11-30T23:59:59.999Z");
+});
