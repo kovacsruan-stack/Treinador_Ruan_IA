@@ -19,6 +19,8 @@ Atualizado: 2026-11-06
 - Registro de capacidades de provedor e bloqueio fail-closed para operações não verificadas.
 - Política de autorização single-owner: somente o identificador de proprietário configurado pode exercer permissões conhecidas.
 - Configuração validada da instalação individual: ambiente, OWNER_ACTOR_ID, WORKSPACE_ID e TTL de sessão com limites seguros; sem armazenar segredos nessa configuração.
+- Catálogo bibliográfico inicial para musculação, periodização, treinamento funcional, nutrição esportiva e consultoria online.
+- Governança da base de conhecimento: metadados, hierarquia de evidências, direitos autorais, revisão humana e limites de nutrição.
 - Testes da política single-owner, auditoria, domínio e casos de uso.
 - GitHub Actions CI validado em 2026-11-06 no commit d62161e: typecheck estrito aprovado e 52 testes aprovados (0 falhas).
 
@@ -34,8 +36,9 @@ Atualizado: 2026-11-06
 - Banco de dados, migrations e adapters concretos.
 - Adaptador MFIT; schemas exatos por ação ainda precisam ser validados.
 - API/backend HTTP e interface web.
-- Orquestração real de IA.
+- Orquestração real de IA e recuperação semântica da biblioteca técnica.
 - Agendamento, observabilidade operacional e deploy.
+- Ingestão de materiais completos legalmente obtidos, sínteses técnicas originais e validação humana.
 - Revisão LGPD, threat model e testes de segurança de produção.
 
 Não substituir contratos MFIT desconhecidos por DTOs inventados. Não executar escritas reais sem preview e aprovação explícita.
