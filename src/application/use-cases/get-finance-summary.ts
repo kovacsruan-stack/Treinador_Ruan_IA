@@ -1,4 +1,4 @@
-import { createFinanceEntry } from "../../domain/finance.js";
+import { createFinanceEntry, summarizeFinancePeriod } from "../../domain/finance.js";
 import { DomainError, assertNonEmptyString, isValidUtcTimestamp } from "../../domain/errors.js";
 import type { FinanceSummary, FinanceRepository } from "../ports/finance-repository.js";
 
@@ -47,7 +47,7 @@ export class GetFinanceSummary {
         throw new DomainError("VALIDATION_ERROR", "Finance repository returned an entry outside the requested period.");
       }
     }
-    const totals = (await import("../../domain/finance.js")).summarizeFinancePeriod(entries, workspaceId);
+    const totals = summarizeFinancePeriod(entries, workspaceId);
     return Object.freeze({ period: normalizedPeriod, totals });
   }
 }
