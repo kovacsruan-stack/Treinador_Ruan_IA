@@ -30,7 +30,7 @@ Núcleo de domínio e casos de uso TypeScript em branch de fundação. Foram adi
 - [Persistence Contracts](docs/PERSISTENCE_CONTRACTS.md)
 - [Training Load Analytics](docs/TRAINING_LOAD_ANALYTICS.md)
 - [MFIT Training Presets](docs/MFIT_TRAINING_PRESETS.md)
-- [Security Policy](docs/SECURITY_POLICY.md)
+- [Security Policy](SECURITY.md)
 - [Reference Library](docs/REFERENCE_LIBRARY.md)
 
 ## Desenvolvimento
