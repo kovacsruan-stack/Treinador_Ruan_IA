@@ -18,8 +18,9 @@ Atualizado: 2026-11-06
 - Caso de uso de auditoria com validação de workspace e fronteira transacional.
 - Registro de capacidades de provedor e bloqueio fail-closed para operações não verificadas.
 - Política de autorização single-owner: somente o identificador de proprietário configurado pode exercer permissões conhecidas.
+- Configuração validada da instalação individual: ambiente, OWNER_ACTOR_ID, WORKSPACE_ID e TTL de sessão com limites seguros; sem armazenar segredos nessa configuração.
 - Testes da política single-owner, auditoria, domínio e casos de uso.
-- CI anterior validou typecheck e 43 testes antes das últimas alterações; alterações recentes aguardam nova execução.
+- CI anterior validou typecheck e 43 testes antes das últimas alterações; alterações single-owner e configuração aguardam nova execução.
 
 ## Decisão de escopo v1
 - Um único usuário: proprietário.
