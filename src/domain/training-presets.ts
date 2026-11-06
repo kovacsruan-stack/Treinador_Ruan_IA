@@ -1,7 +1,7 @@
 import { DomainError, assertNonEmptyString } from "./errors.js";
 
 export type PresetCategory = "traditional" | "intensifier" | "density" | "tempo" | "effort" | "superset";
-export type TrainingAudience = "adult" | "kids";
+export type PresetAudience = "adult" | "kids";
 export type SetInstructionKind = "standard" | "drop" | "rest_pause" | "warm_up" | "back_off" | "cluster";
 export interface PresetSet {
   readonly label: string;
@@ -17,7 +17,7 @@ export interface TrainingPreset {
   readonly name: string;
   readonly category: PresetCategory;
   readonly goal: string;
-  readonly audience: readonly TrainingAudience[];
+  readonly audience: readonly PresetAudience[];
   readonly difficulty: "beginner" | "intermediate" | "advanced";
   readonly defaultSets: readonly PresetSet[];
   readonly exerciseObservation: string;
@@ -179,7 +179,7 @@ function freezePreset(preset: TrainingPreset): TrainingPreset {
 export const TRAINING_PRESETS: readonly TrainingPreset[] = Object.freeze(presets.map(freezePreset));
 
 export function listTrainingPresets(options?: {
-  readonly audience?: TrainingAudience;
+  readonly audience?: PresetAudience;
   readonly category?: PresetCategory;
   readonly includeAdvanced?: boolean;
 }): readonly TrainingPreset[] {
