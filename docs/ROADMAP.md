@@ -24,6 +24,8 @@ Uso individual pelo proprietário: um usuário, uma instalação/workspace e uma
 - [x] Aprovação humana, máquina de estados e confirmação idempotente.
 - [x] Contratos de persistência e auditoria append-only.
 - [x] Caso de uso de auditoria com isolamento por workspace.
+- [x] Catálogo bibliográfico inicial com fontes editoriais, ACSM e artigos científicos abertos.
+- [x] Regras de governança, direitos autorais e limites para uso de conteúdo nutricional.
 - [x] Política de autorização single-owner e testes.
 - [ ] Persistir auditoria e aprovações em banco transacional.
 
@@ -42,6 +44,8 @@ Uso individual pelo proprietário: um usuário, uma instalação/workspace e uma
 - [ ] Funcional Kids.
 - [ ] Revisão de treinos com validação humana.
 - [ ] Alertas explicáveis e configuráveis.
+- [ ] Obter materiais completos legalmente e criar sínteses originais revisadas.
+- [ ] Implementar busca semântica com citações, versionamento e testes de recuperação.
 - [ ] Base de conhecimento revisada.
 
 ## Fase 5 — Operações assistidas
