@@ -23,10 +23,11 @@ Atualizado: 2026-11-06
 - Framework original em rascunho para estrutura de macro/meso/microciclos, métodos de treino, progressão, consultoria online e limites de nutrição.
 - Posição ACSM 2026 para treinamento resistido adicionada como referência prioritária.
 - Contrato TypeScript de referências de conhecimento com classificação de evidência, tópicos, população-alvo, limitações e gate de revisão humana.
+- Porta de repositório e caso de uso de busca lexical por título, tópicos e autores; por padrão, somente fontes aprovadas são elegíveis. A busca semântica e a persistência concreta ainda não existem.
 - Testes de domínio para URL HTTPS, ano, datas e exigência de revisor antes de aprovar uma fonte.
 - Governança da base de conhecimento: metadados, hierarquia de evidências, direitos autorais, revisão humana e limites de nutrição.
 - Testes da política single-owner, auditoria, domínio e casos de uso.
-- GitHub Actions CI validado em 2026-11-06 no commit 1e29e35: typecheck estrito aprovado e 56 testes aprovados (0 falhas).
+- GitHub Actions CI validado em 2026-11-06 no commit 1e29e35: typecheck estrito aprovado e 60 testes aprovados (0 falhas), incluindo a busca de referências.
 
 ## Decisão de escopo v1
 - Um único usuário: proprietário.
