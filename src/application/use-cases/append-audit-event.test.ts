@@ -57,3 +57,16 @@ test("does not expose update or delete operations on the audit repository contra
   assert.equal("update" in state.repository, false);
   assert.equal("delete" in state.repository, false);
 });
+
+test("revalidates runtime audit input instead of trusting TypeScript types", async () => {
+  const state = setup();
+  const forged = {
+    ...event,
+    metadata: { accessToken: "must-not-be-persisted" },
+  } as unknown as typeof event;
+  await assert.rejects(
+    () => new AppendAuditEvent(state.repository, state.transaction).execute({ tenantId: "tenant-a", event: forged }),
+    /Sensitive audit metadata key/,
+  );
+  assert.deepEqual(state.stored, []);
+});
