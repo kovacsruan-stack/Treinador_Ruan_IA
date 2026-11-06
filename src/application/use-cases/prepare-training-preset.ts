@@ -1,12 +1,12 @@
 import { DomainError, assertNonEmptyString } from "../../domain/errors.js";
-import { buildMfitPresetDraft, getTrainingPreset, type MfitExerciseDraft, type TrainingAudience } from "../../domain/training-presets.js";
+import { buildMfitPresetDraft, getTrainingPreset, type MfitExerciseDraft, type PresetAudience } from "../../domain/training-presets.js";
 
 export type TrainingExperience = "beginner" | "intermediate" | "advanced";
 
 export interface PrepareTrainingPresetInput {
   readonly presetId: string;
   readonly exerciseName: string;
-  readonly audience: TrainingAudience;
+  readonly audience: PresetAudience;
   readonly experience: TrainingExperience;
   readonly reportedPainOrRestriction: boolean;
   readonly techniqueValidated: boolean;
