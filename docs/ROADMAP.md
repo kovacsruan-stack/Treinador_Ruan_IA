@@ -27,6 +27,8 @@ Uso individual pelo proprietário: um usuário, uma instalação/workspace e uma
 - [x] Catálogo bibliográfico inicial com fontes editoriais, ACSM e artigos científicos abertos.
 - [x] Framework original em rascunho para prescrição, métodos, periodização e consultoria online.
 - [x] Adicionada posição oficial ACSM 2026 sobre treinamento resistido.
+- [x] Contrato tipado para metadados e revisão de referências técnicas.
+- [ ] Implementar repositório e busca semântica com filtros por status aprovado.
 - [ ] Revisar e aprovar o framework de prescrição antes de ativar regras na IA.
 - [x] Regras de governança, direitos autorais e limites para uso de conteúdo nutricional.
 - [x] Política de autorização single-owner e testes.
