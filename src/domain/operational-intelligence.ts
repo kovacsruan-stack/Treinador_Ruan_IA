@@ -1,5 +1,5 @@
 import { DomainError, assertNonEmptyString, isValidUtcTimestamp } from "./errors.js";
-import type { FollowUpTask } from "./follow-up-task.js";
+import { createFollowUpTask, type FollowUpTask } from "./follow-up-task.js";
 import type { ActivitySnapshot } from "./student.js";
 
 export type OperationalAlertKind = "frequency_review" | "evaluation_review" | "overdue_task" | "data_freshness";
@@ -81,6 +81,7 @@ export function buildDashboardSnapshot(
   let openTasks = 0;
   let overdueTasks = 0;
   for (const task of tasks) {
+    createFollowUpTask(task);
     if (task.workspaceId !== workspaceId) throw new DomainError("VALIDATION_ERROR", "Dashboard cannot mix workspaces.");
     if (seenTasks.has(task.id)) throw new DomainError("CONFLICT", `Duplicate task: ${task.id}.`);
     seenTasks.add(task.id);
@@ -93,6 +94,15 @@ export function buildDashboardSnapshot(
   const students = new Set<string>();
   const alertIds = new Set<string>();
   for (const alert of alerts) {
+    assertNonEmptyString(alert.id, "alert.id");
+    assertNonEmptyString(alert.title, "alert.title");
+    assertNonEmptyString(alert.explanation, "alert.explanation");
+    if (alert.studentKey !== undefined) assertNonEmptyString(alert.studentKey, "alert.studentKey");
+    if (!isValidUtcTimestamp(alert.generatedAt) ||
+        !["frequency_review", "evaluation_review", "overdue_task", "data_freshness"].includes(alert.kind) ||
+        !["info", "warning", "critical"].includes(alert.severity) || alert.requiresHumanReview !== true) {
+      throw new DomainError("VALIDATION_ERROR", "Dashboard alert is invalid.");
+    }
     if (alert.workspaceId !== workspaceId) throw new DomainError("VALIDATION_ERROR", "Dashboard cannot mix workspaces.");
     if (alertIds.has(alert.id)) throw new DomainError("CONFLICT", `Duplicate alert: ${alert.id}.`);
     alertIds.add(alert.id);
