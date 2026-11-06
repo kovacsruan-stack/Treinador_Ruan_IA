@@ -20,20 +20,21 @@ Assistente inteligente de apoio à gestão integrada de alunos, treinamento, fin
 7. A IA apoia o treinador; não diagnostica nem substitui avaliação profissional.
 
 ## Estado atual
-Núcleo de domínio e casos de uso TypeScript em branch de fundação. Foram adicionadas políticas testáveis para financeiro, automação e autorização de mensagens. Backend, banco, autenticação, interface e integrações externas ativas permanecem pendentes.
+Núcleo de domínio e casos de uso TypeScript em branch de fundação. Foram adicionadas políticas testáveis para financeiro, automação, autorização de mensagens e tarefas de acompanhamento. Backend, banco, autenticação, interface e integrações externas ativas permanecem pendentes.
 
 ## Documentação
 - [Project Charter](docs/PROJECT_CHARTER.md)
 - [System Architecture](docs/SYSTEM_ARCHITECTURE.md)
 - [Implementation Status](docs/IMPLEMENTATION_STATUS.md)
 - [Roadmap](docs/ROADMAP.md)
+- [Persistence Contracts](docs/PERSISTENCE_CONTRACTS.md)
 - [Training Load Analytics](docs/TRAINING_LOAD_ANALYTICS.md)
 - [MFIT Training Presets](docs/MFIT_TRAINING_PRESETS.md)
 - [Security Policy](docs/SECURITY_POLICY.md)
 - [Reference Library](docs/REFERENCE_LIBRARY.md)
 
 ## Desenvolvimento
-Requer Node.js 22 ou superior. Instale dependências e execute npm run typecheck e npm test.
+Requer Node.js 22 ou superior. Instale dependências e execute `npm run typecheck` e `npm test`.
 
 ### Domínios implementados na branch
 - Alunos, avaliações, planos e presets de treino.
@@ -42,3 +43,4 @@ Requer Node.js 22 ou superior. Instale dependências e execute npm run typecheck
 - Financeiro em BRL com valores inteiros em centavos.
 - Política de automação por risco.
 - Autorização de mensagens por consentimento e templates.
+- Tarefas de acompanhamento com isolamento por workspace e transições concorrentes.
