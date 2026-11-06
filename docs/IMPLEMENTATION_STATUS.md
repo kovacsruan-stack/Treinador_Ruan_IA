@@ -12,6 +12,8 @@ Updated: 2026-11-06
 - Approval policy requiring a non-expired preview and approval bound to the exact proposal fingerprint.
 - Confirmation use-case with stable UUID idempotency key and reconciliation after uncertain provider responses.
 - Unit tests for missing-vs-zero, invalid date windows, approval mismatch, no-approval rejection and unknown-outcome reconciliation.
+- Training prescription validation with bounded sets/repetitions/duration/RPE/rest inputs.
+- Publication gate for Kids supervision and unresolved pain/restriction reports; this is a review gate, not a diagnosis.
 - GitHub Actions workflow for typecheck and tests.
 
 ## Intentionally not implemented
