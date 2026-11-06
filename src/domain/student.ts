@@ -1,5 +1,5 @@
 import { DomainError, assertNonEmptyString } from "./errors.js";
-import type { Fact } from "./provenance.js";
+import { createFact, type Fact } from "./provenance.js";
 
 export type StudentStatus = "active" | "inactive" | "unknown";
 
@@ -34,14 +34,47 @@ export function validateActivityWindow(window: ActivityWindow): ActivityWindow {
   return Object.freeze({ from: window.from, to: window.to });
 }
 
+function validateDateOnly(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const [year, month, day] = value.split("-").map(Number);
+  const date = new Date(0);
+  date.setUTCFullYear(year!, month! - 1, day!);
+  date.setUTCHours(0, 0, 0, 0);
+  return date.getUTCFullYear() === year && date.getUTCMonth() === month! - 1 && date.getUTCDate() === day;
+}
+
 export function createActivitySnapshot(input: ActivitySnapshot): ActivitySnapshot {
-  validateActivityWindow(input.window);
-  if (input.completedSessions && (!Number.isInteger(input.completedSessions.value) || input.completedSessions.value < 0)) {
-    throw new DomainError("VALIDATION_ERROR", "completedSessions must be a non-negative integer.");
+  if (!input || !["complete", "partial", "unknown"].includes(input.completeness)) {
+    throw new DomainError("VALIDATION_ERROR", "Activity snapshot completeness is invalid.");
   }
+  const window = validateActivityWindow(input.window);
+  if (!Array.isArray(input.limitations) || input.limitations.length > 20 ||
+      input.limitations.some((item) => typeof item !== "string" || item.trim().length === 0 || item.length > 300)) {
+    throw new DomainError("VALIDATION_ERROR", "Activity snapshot limitations must be up to 20 non-empty strings of at most 300 characters.");
+  }
+
+  const completedSessions = input.completedSessions === null
+    ? null
+    : createFact(input.completedSessions.value, input.completedSessions.source, input.completedSessions.confidence,
+      input.completedSessions.observedAt, input.completedSessions.completeness);
+  if (completedSessions && (!Number.isSafeInteger(completedSessions.value) || completedSessions.value < 0)) {
+    throw new DomainError("VALIDATION_ERROR", "completedSessions must be a non-negative safe integer.");
+  }
+
+  let lastRecordedSessionDate: Fact<string | null> | null = null;
+  if (input.lastRecordedSessionDate !== null) {
+    const fact = input.lastRecordedSessionDate;
+    if (fact.value !== null && (typeof fact.value !== "string" || !validateDateOnly(fact.value))) {
+      throw new DomainError("VALIDATION_ERROR", "lastRecordedSessionDate must be null or a valid YYYY-MM-DD date.");
+    }
+    lastRecordedSessionDate = createFact(fact.value, fact.source, fact.confidence, fact.observedAt, fact.completeness);
+  }
+
   return Object.freeze({
-    ...input,
-    window: Object.freeze({ ...input.window }),
+    window,
+    completedSessions,
+    lastRecordedSessionDate,
+    completeness: input.completeness,
     limitations: Object.freeze([...input.limitations]),
   });
 }
