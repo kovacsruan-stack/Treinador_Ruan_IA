@@ -66,11 +66,22 @@ export function authorizeAutomaticWhatsAppMessage(
     throw new DomainError("VALIDATION_ERROR", "Daily message counters and limits must be valid non-negative integers.");
   }
 
+  if (typeof message.consent.granted !== "boolean") {
+    throw new DomainError("VALIDATION_ERROR", "Consent granted flag must be boolean.");
+  }
+  if (!(now instanceof Date) || !Number.isFinite(now.getTime())) {
+    throw new DomainError("VALIDATION_ERROR", "Current time must be a valid Date.");
+  }
   if (!isValidUtcTimestamp(message.consent.grantedAt) || !isValidUtcTimestamp(now.toISOString())) {
     throw new DomainError("VALIDATION_ERROR", "Consent and current timestamps must be valid UTC ISO-8601 timestamps.");
   }
-  if (message.consent.revokedAt !== undefined && !isValidUtcTimestamp(message.consent.revokedAt)) {
-    throw new DomainError("VALIDATION_ERROR", "revokedAt must be a valid UTC ISO-8601 timestamp.");
+  if (message.consent.revokedAt !== undefined) {
+    if (!isValidUtcTimestamp(message.consent.revokedAt)) {
+      throw new DomainError("VALIDATION_ERROR", "revokedAt must be a valid UTC ISO-8601 timestamp.");
+    }
+    if (Date.parse(message.consent.revokedAt) < Date.parse(message.consent.grantedAt)) {
+      throw new DomainError("VALIDATION_ERROR", "revokedAt cannot precede grantedAt.");
+    }
   }
 
   const consent = message.consent;
