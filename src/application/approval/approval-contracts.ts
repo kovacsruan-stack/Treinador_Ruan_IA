@@ -26,6 +26,6 @@ export interface HumanApproval {
 
 export interface ExternalWritePort {
   preview(command: unknown): Promise<WritePreview>;
-  confirm(preview: WritePreview): Promise<{ readonly providerOperationId: string; readonly status: "succeeded" | "outcome_unknown" }>;
+  confirm(preview: WritePreview, idempotencyKey: string): Promise<{ readonly providerOperationId: string; readonly status: "succeeded" | "outcome_unknown" }>;
   reconcile(preview: WritePreview): Promise<"succeeded" | "not_applied" | "unknown">;
 }
