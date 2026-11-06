@@ -48,3 +48,22 @@ test("allows reviewed adult session with a reported concern", () => {
     unresolvedPainOrRestrictionReport: true,
   }));
 });
+
+test("rejects unknown safety enums instead of allowing publication", () => {
+  assert.throws(() => assertSessionReadyForPublication({
+    audience: "kids",
+    modality: "functional",
+    exercises: [basicExercise],
+    supervised: true,
+    safetyReview: "unreviewed" as never,
+    unresolvedPainOrRestrictionReport: false,
+  }));
+  assert.throws(() => assertSessionReadyForPublication({
+    audience: "kids",
+    modality: "unknown" as never,
+    exercises: [basicExercise],
+    supervised: true,
+    safetyReview: "reviewed",
+    unresolvedPainOrRestrictionReport: false,
+  }));
+});
