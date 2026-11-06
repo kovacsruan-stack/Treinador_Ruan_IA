@@ -6,3 +6,4 @@ export * from "./application/use-cases/get-student-snapshot.js";
 export * from "./application/approval/approval-contracts.js";
 export * from "./application/approval/approval-policy.js";
 export * from "./application/approval/confirm-approved-write.js";
+export * from "./domain/training.js";
