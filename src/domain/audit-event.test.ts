@@ -11,8 +11,8 @@ const base = {
 
 test("creates immutable audit event with safe scalar metadata", () => {
   const event = createAuditEvent(base);
-  assert.equal(event.metadata.resultCount, 1);
-  assert.throws(() => { (event.metadata as Record<string, unknown>).resultCount = 2; });
+  assert.equal(event.metadata["resultCount"], 1);
+  assert.throws(() => { (event.metadata as Record<string, unknown>)["resultCount"] = 2; });
 });
 
 test("rejects sensitive metadata keys and invalid timestamps", () => {
