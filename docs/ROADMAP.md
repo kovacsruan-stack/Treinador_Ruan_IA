@@ -20,10 +20,11 @@
 - [ ] Criar fixtures sanitizadas e testes de contrato.
 
 ## Fase 2 — Núcleo de domínio
-- [ ] Modelar referências a alunos sem duplicar cadastro oficial.
-- [ ] Implementar proveniência e confiança.
-- [ ] Implementar regras determinísticas e consistência.
-- [ ] Implementar auditoria e aprovação.
+- [x] Modelar referência de aluno sem duplicar cadastro oficial (contrato de domínio inicial).
+- [x] Implementar proveniência e confiança.
+- [x] Implementar regras determinísticas iniciais para completude, avaliações e prescrição de treino.
+- [x] Implementar política de aprovação e máquina de estados conceitual.
+- [ ] Persistir auditoria e aprovações em banco transacional.
 
 ## Fase 3 — Aplicação mínima
 - [ ] Aprovar stack e arquitetura detalhada.
