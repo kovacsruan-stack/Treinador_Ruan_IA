@@ -10,10 +10,11 @@ Atualizado: 2026-11-06
 - Auditoria append-only com metadados restritos.
 - Financeiro próprio em BRL com centavos inteiros, validação de origem manual/MFIT, reversão lógica, isolamento por workspace e resumo de período.
 - Política de automação por ação/risco: tarefas internas de baixo risco podem ser pré-autorizadas; alterações MFIT, publicação de treinos, lançamentos financeiros, estornos e risco alto exigem aprovação.
-- Autorização de mensagens WhatsApp baseada em consentimento ativo, finalidade compatível, template allowlist e limite diário.
+- Autorização WhatsApp baseada em consentimento ativo, finalidade compatível, template allowlist, conteúdo exato e limite diário. Identificadores de template duplicados falham de forma segura.
 - Casos de uso financeiros para registrar lançamentos e consultar resumo por período, com validação dos registros retornados e intervalo de datas inclusivo, desacoplados do banco por uma porta de persistência.
-- Gestão básica de tarefas de acompanhamento: domínio, validação de estado, criação idempotente e listagem de tarefas abertas por workspace.
-- Testes unitários para os domínios financeiros, automação e autorização WhatsApp, além dos casos de uso financeiros e ciclo de vida das tarefas.
+- Gestão de tarefas de acompanhamento: domínio, criação idempotente, listagem por workspace e transições concorrentes seguras para concluir/cancelar.
+- Testes unitários para domínios e casos de uso já implementados.
+- Correção de caracteres de escape inválidos identificados pelo compilador TypeScript em arquivos de exportação, contratos e testes.
 
 ## Ainda não implementado
 - Banco/migrations e adaptadores concretos das portas financeira e de tarefas (ainda não há persistência durável).
@@ -25,7 +26,10 @@ Atualizado: 2026-11-06
 - Orquestração de IA e dashboard operacional.
 - Revisão LGPD/threat model e testes de segurança de produção.
 
-## Limites importantes
-Os módulos adicionados são políticas e regras de domínio testáveis, não integrações ativas. Nenhuma mensagem foi enviada, nenhum lançamento financeiro foi gravado e nenhuma escrita foi realizada no MFIT. O WhatsApp automático só poderá ser ativado depois de implementar consentimento persistido, provedor oficial, templates, opt-out, limites e trilha de auditoria.
+## Validação contínua
+- A execução de CI do PR no commit `97e4013` encontrou erro de sintaxe em `create-follow-up-task.test.ts` causado por um escape literal de nova linha.
+- O arquivo foi corrigido no commit `963eb6d`. A execução de CI para esse commit ainda não foi observada; portanto, typecheck e suíte completa permanecem pendentes de confirmação.
+- Não declarar testes aprovados até uma execução concluída no HEAD atual.
 
-A CI anteriormente validada no commit 9df18fe executou typecheck estrito e 82 testes com sucesso. Os novos módulos e casos de uso ainda precisam de execução de CI no HEAD atualizado.
+## Limites importantes
+Os módulos adicionados são políticas e regras de domínio testáveis, não integrações ativas. Nenhuma mensagem foi enviada, nenhum lançamento financeiro foi gravado e nenhuma escrita foi realizada no MFIT. O WhatsApp automático só poderá ser ativado depois de implementar consentimento persistido, provedor oficial, templates, opt-out, limites, fila e trilha de auditoria.
