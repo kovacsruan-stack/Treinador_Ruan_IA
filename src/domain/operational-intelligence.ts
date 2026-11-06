@@ -1,6 +1,6 @@
 import { DomainError, assertNonEmptyString, isValidUtcTimestamp } from "./errors.js";
 import { createFollowUpTask, type FollowUpTask } from "./follow-up-task.js";
-import type { ActivitySnapshot } from "./student.js";
+import { createActivitySnapshot, type ActivitySnapshot } from "./student.js";
 
 export type OperationalAlertKind = "frequency_review" | "evaluation_review" | "overdue_task" | "data_freshness";
 export type OperationalAlertSeverity = "info" | "warning" | "critical";
@@ -24,6 +24,39 @@ export interface FrequencyAlertPolicy {
   readonly severity: OperationalAlertSeverity;
 }
 
+export function createOperationalAlert(input: OperationalAlert): OperationalAlert {
+  assertNonEmptyString(input.id, "alert.id");
+  assertNonEmptyString(input.workspaceId, "alert.workspaceId");
+  assertNonEmptyString(input.title, "alert.title");
+  assertNonEmptyString(input.explanation, "alert.explanation");
+  if (input.title.length > 160 || input.explanation.length > 1_000) {
+    throw new DomainError("VALIDATION_ERROR", "Alert title or explanation exceeds its allowed length.");
+  }
+  if (input.studentKey !== undefined) assertNonEmptyString(input.studentKey, "alert.studentKey");
+  if (!isValidUtcTimestamp(input.generatedAt) ||
+      !["frequency_review", "evaluation_review", "overdue_task", "data_freshness"].includes(input.kind) ||
+      !["info", "warning", "critical"].includes(input.severity) || input.requiresHumanReview !== true) {
+    throw new DomainError("VALIDATION_ERROR", "Operational alert is invalid.");
+  }
+  let sourceWindow: OperationalAlert["sourceWindow"];
+  if (input.sourceWindow !== undefined) {
+    const from = Date.parse(input.sourceWindow.from);
+    const to = Date.parse(input.sourceWindow.to);
+    if (!Number.isFinite(from) || !Number.isFinite(to) || from > to) {
+      throw new DomainError("VALIDATION_ERROR", "Alert source window must contain valid ascending dates.");
+    }
+    sourceWindow = Object.freeze({ ...input.sourceWindow });
+  }
+  return Object.freeze({
+    id: input.id, workspaceId: input.workspaceId,
+    ...(input.studentKey === undefined ? {} : { studentKey: input.studentKey }),
+    kind: input.kind, severity: input.severity, title: input.title,
+    explanation: input.explanation, generatedAt: input.generatedAt,
+    ...(sourceWindow === undefined ? {} : { sourceWindow }),
+    requiresHumanReview: true,
+  });
+}
+
 export function createFrequencyAlert(
   workspaceId: string,
   studentKey: string,
@@ -39,21 +72,22 @@ export function createFrequencyAlert(
       !["info", "warning", "critical"].includes(policy.severity)) {
     throw new DomainError("VALIDATION_ERROR", "Frequency alert policy is invalid.");
   }
-  if (snapshot.completeness !== "complete" || snapshot.completedSessions === null ||
-      snapshot.completedSessions.completeness !== "complete") return null;
+  const validatedSnapshot = createActivitySnapshot(snapshot);
+  if (validatedSnapshot.completeness !== "complete" || validatedSnapshot.completedSessions === null ||
+      validatedSnapshot.completedSessions.completeness !== "complete") return null;
 
-  const from = Date.parse(snapshot.window.from);
-  const to = Date.parse(snapshot.window.to);
+  const from = Date.parse(validatedSnapshot.window.from);
+  const to = Date.parse(validatedSnapshot.window.to);
   const days = (to - from) / 86_400_000;
   if (days < policy.windowDays - 1 || days > policy.windowDays + 1) return null;
-  if (snapshot.completedSessions.value >= policy.minimumSessions) return null;
+  if (validatedSnapshot.completedSessions.value >= policy.minimumSessions) return null;
 
-  return Object.freeze({
-    id: `frequency:${workspaceId}:${studentKey}:${snapshot.window.from}:${snapshot.window.to}`,
+  return createOperationalAlert({
+    id: `frequency:${workspaceId}:${studentKey}:${validatedSnapshot.window.from}:${validatedSnapshot.window.to}`,
     workspaceId, studentKey, kind: "frequency_review", severity: policy.severity,
     title: "Revisar frequência registrada",
-    explanation: `Foram encontrados ${snapshot.completedSessions.value} registros no período completo consultado; o parâmetro configurado é ${policy.minimumSessions}.`,
-    generatedAt, sourceWindow: Object.freeze({ ...snapshot.window }), requiresHumanReview: true,
+    explanation: `Foram encontrados ${validatedSnapshot.completedSessions.value} registros no período completo consultado; o parâmetro configurado é ${policy.minimumSessions}.`,
+    generatedAt, sourceWindow: validatedSnapshot.window, requiresHumanReview: true,
   });
 }
 
@@ -93,16 +127,8 @@ export function buildDashboardSnapshot(
   const counts: Record<OperationalAlertSeverity, number> = { info: 0, warning: 0, critical: 0 };
   const students = new Set<string>();
   const alertIds = new Set<string>();
-  for (const alert of alerts) {
-    assertNonEmptyString(alert.id, "alert.id");
-    assertNonEmptyString(alert.title, "alert.title");
-    assertNonEmptyString(alert.explanation, "alert.explanation");
-    if (alert.studentKey !== undefined) assertNonEmptyString(alert.studentKey, "alert.studentKey");
-    if (!isValidUtcTimestamp(alert.generatedAt) ||
-        !["frequency_review", "evaluation_review", "overdue_task", "data_freshness"].includes(alert.kind) ||
-        !["info", "warning", "critical"].includes(alert.severity) || alert.requiresHumanReview !== true) {
-      throw new DomainError("VALIDATION_ERROR", "Dashboard alert is invalid.");
-    }
+  for (const rawAlert of alerts) {
+    const alert = createOperationalAlert(rawAlert);
     if (alert.workspaceId !== workspaceId) throw new DomainError("VALIDATION_ERROR", "Dashboard cannot mix workspaces.");
     if (alertIds.has(alert.id)) throw new DomainError("CONFLICT", `Duplicate alert: ${alert.id}.`);
     alertIds.add(alert.id);
