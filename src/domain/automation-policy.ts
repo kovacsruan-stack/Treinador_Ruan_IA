@@ -1,4 +1,4 @@
-import { DomainError, assertNonEmptyString } from "./errors.js";
+import { DomainError, assertNonEmptyString, isValidUtcTimestamp } from "./errors.js";
 
 export type AutomationAction =
   | "prepare_internal_summary"
@@ -43,7 +43,7 @@ export function evaluateAutomationProposal(proposal: AutomationProposal, preAuth
   assertNonEmptyString(proposal.summary, "proposal.summary");
   assertNonEmptyString(proposal.idempotencyKey, "proposal.idempotencyKey");
   if (!validActions.includes(proposal.action)) throw new DomainError("UNSUPPORTED_OPERATION", "Automation action is not supported.");
-  if (!Number.isFinite(Date.parse(proposal.createdAt))) throw new DomainError("VALIDATION_ERROR", "createdAt must be a valid timestamp.");
+  if (!isValidUtcTimestamp(proposal.createdAt)) throw new DomainError("VALIDATION_ERROR", "createdAt must be a valid UTC ISO-8601 timestamp.");
   if (!["low", "elevated", "high"].includes(proposal.risk)) throw new DomainError("VALIDATION_ERROR", "Invalid automation risk.");
 
   if (approvalRequiredActions.includes(proposal.action) || proposal.risk === "high") {
