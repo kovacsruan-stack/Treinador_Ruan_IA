@@ -30,6 +30,9 @@ Uso individual pelo proprietário: um usuário, uma instalação/workspace e uma
 - [x] Contrato tipado para metadados e revisão de referências técnicas.
 - [x] Catálogo ampliado para anamnese, avaliação remota, monitoramento de carga, resultados, gestão/retenção e limites de atuação em lesões.
 - [x] Contratos de domínio para avaliação remota, comparação de medidas compatíveis, aderência descritiva e carga sessão × PSE.
+- [x] Catálogo tipado de presets de treino e intensificadores com séries, repetições, intervalos, observações e notas de segurança.
+- [x] Geração de rascunho para campos documentados do MFIT sem afirmar compatibilidade com DTOs privados.
+- [ ] Validar e integrar presets com os schemas reais do conector MFIT após revisão humana.
 - [x] Eventos tipados para gestão e relacionamento com alunos.
 - [ ] Revisão profissional dos frameworks e validação de protocolos por população.
 - [x] Implementar porta de repositório e busca lexical inicial com filtro padrão de fontes aprovadas.
