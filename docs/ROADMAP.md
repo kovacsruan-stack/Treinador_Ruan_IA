@@ -40,6 +40,7 @@ A ordem é deliberada: indicadores e previsões só devem existir quando houver 
 - [x] Domínio de eventos/timeline individual, proveniência, ordenação e validação de escopo; porta e caso de uso de leitura definidos.
 - [x] Reconciliação de duas projeções de treinos MFIT, com distinção entre divergência real e leitura inconclusiva; testes automatizados incluídos.
 - [x] Validação runtime de proveniência, completude e snapshots de atividade, com testes de limites.
+- [x] Caso de uso de gravação de evento de histórico com validação de domínio e resultado idempotente do repositório.
 - [ ] Implementar persistência concreta e timeline unificando dados MFIT e eventos próprios sem sobrescrita silenciosa.
 - [ ] Busca de alunos com filtros e paginação no backend.
 - [ ] Histórico de treinos, avaliações, presença, contatos, tarefas e ocorrências.
@@ -54,6 +55,7 @@ A ordem é deliberada: indicadores e previsões só devem existir quando houver 
 - [x] Regra de domínio para alertas de frequência com janela e bloqueio quando cobertura não é completa.
 - [ ] Persistir alertas, configurar políticas por modalidade e conectar aos dados reais.
 - [ ] Alertas de avaliação próxima/vencida conforme periodicidade definida pelo treinador.
+- [x] Casos de uso para listar tarefas com ordenação determinística e validar limites, concluir/cancelar com atualização otimista.
 - [ ] Central de tarefas e pendências com prioridade, prazo, filtros, conclusão e cancelamento.
 - [x] Agregação inicial de dashboard para tarefas e alertas, com isolamento e frescor dos dados.
 - [x] Caso de uso de dashboard operacional composto por repositórios de tarefas/alertas em paralelo, validação de escopo no backend e resumo interno; testes adicionados, execução CI pendente.
@@ -97,13 +99,15 @@ A ordem é deliberada: indicadores e previsões só devem existir quando houver 
 
 ## Fase 5 — Especialistas e orquestrador central
 **Objetivo:** dividir responsabilidades sem multiplicar privilégios.
+- [x] Contratos tipados de especialistas, registro sem duplicidade, classificação com limiar de confiança e orquestração determinística com autorização central.
 - [ ] Contratos versionados de entrada/saída e ferramentas permitidas por especialista.
 - [ ] Especialista de alunos/histórico.
 - [ ] Especialista de treinamento/avaliação.
 - [ ] Especialista financeiro.
 - [ ] Especialista de agenda/operação.
 - [ ] Especialista de comunicação.
-- [ ] Orquestrador central: classificar intenção, selecionar especialista, montar contexto mínimo, validar resposta e encaminhar para casos de uso.
+- [x] Orquestrador central inicial: classificar intenção, selecionar especialista, montar contexto mínimo, validar proveniência e limitar saída; sem executar escritas externas.
+- [ ] Orquestrador central integrado ao provedor de IA e casos de uso reais.
 - [ ] Limites de custo, timeout, retry, circuit breaker, tracing e fallback.
 - [ ] Avaliação offline com casos sintéticos e conjunto de regressão.
 - [ ] Política determinística de autorização fora do modelo; especialistas não possuem credenciais externas próprias.
