@@ -16,3 +16,6 @@ export * from "./application/ports/persistence-ports.js";
 export * from "./application/ports/provider-capability-port.js";
 export * from "./application/use-cases/compare-student-evaluations.js";
 export * from "./application/use-cases/assess-student-profile.js";
+export * from "./application/ports/provider-capability-policy.js";
+export * from "./application/ports/training-plan-read-port.js";
+export * from "./application/use-cases/get-training-plan-summary.js";
