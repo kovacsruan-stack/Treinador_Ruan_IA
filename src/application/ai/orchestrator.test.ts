@@ -92,3 +92,14 @@ test("rejects oversized user input before classification", async () => {
   await assert.rejects(instance.execute({ actor, query: "x".repeat(4_001) }), /must not exceed/);
   assert.equal(called, false);
 });
+
+test("rejects whitespace-only requests before classification", async () => {
+  let called = false;
+  const classifier: IntentClassifier = { async classify() { called = true; return { intent: null, confidence: 0 }; } };
+  const instance = new TrainerRuanOrchestrator(
+    classifier, new AgentRegistry([]),
+    new SingleOwnerAccessPolicy({ ownerActorId: "owner-1", workspaceId: "workspace-1" }),
+  );
+  await assert.rejects(instance.execute({ actor, query: "   " }), /query must be a non-empty string/);
+  assert.equal(called, false);
+});
