@@ -33,3 +33,16 @@ test("rejects fractional currency, missing MFIT reference and duplicate entries"
 test("prevents cross-workspace aggregation", () => {
   assert.throws(() => summarizeFinancePeriod([entry({ workspaceId: "other" })], "workspace-1"), /different workspaces/);
 });
+
+test("rejects malformed entries at the aggregation boundary", () => {
+  assert.throws(() => summarizeFinancePeriod([
+    { ...entry(), amountCents: -100 } as FinanceEntry,
+  ], "workspace-1"), /positive safe integer/);
+});
+
+test("rejects aggregate values that exceed safe integer precision", () => {
+  assert.throws(() => summarizeFinancePeriod([
+    entry({ amountCents: Number.MAX_SAFE_INTEGER }),
+    entry({ id: "entry-2", amountCents: 1 }),
+  ], "workspace-1"), /exceeds safe integer precision/);
+});
