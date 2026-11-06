@@ -13,7 +13,6 @@
 - Sem multiusuário, convites, equipe, SaaS billing ou múltiplas contas MFIT nesta primeira versão.
 
 ## Priorização executiva
-
 1. **Primeiro: operação e contexto.** Histórico individual, tarefas, alertas, dashboard e resumo diário.
 2. **Segundo: inteligência técnica.** Comparação de avaliações, progressão de cargas, análise de treinos, biblioteca e relatórios.
 3. **Terceiro: gestão do negócio.** Financeiro integrado, inadimplência, previsão, retenção e horários.
@@ -30,16 +29,16 @@ A ordem é deliberada: indicadores e previsões só devem existir quando houver 
 - [x] Contratos iniciais de persistência financeira e tarefas.
 - [x] Matriz de dependências, riscos e critérios de aceite das 20 funcionalidades.
 - [ ] Threat model revisado com fluxos reais de dados e infraestrutura escolhida.
-- [x] CI verde no HEAD 6fa359ace24da57a832c502907562c41098c58a7; typecheck e suíte de testes aprovados.
+- [ ] CI verde no HEAD atualizado com typecheck e suíte de testes.
 
 ## Fase 1 — Dados operacionais e histórico individual
 **Objetivo:** criar uma visão confiável e auditável de cada aluno.
-
 - [x] Modelo inicial de aluno, avaliação, monitoramento e eventos de relacionamento.
 - [x] Proveniência de fatos e sinalização de completude em parte do domínio.
 - [ ] Validar schemas exatos de leitura MFIT por ação, paginação, limites e erros.
 - [ ] Persistir snapshots e eventos normalizados, com origem, timestamp, completude e correlation ID.
 - [x] Domínio de eventos/timeline individual, proveniência, ordenação e validação de escopo; porta e caso de uso de leitura definidos.
+- [x] Reconciliação de duas projeções de treinos MFIT, com distinção entre divergência real e leitura inconclusiva; testes automatizados incluídos.
 - [ ] Implementar persistência concreta e timeline unificando dados MFIT e eventos próprios sem sobrescrita silenciosa.
 - [ ] Busca de alunos com filtros e paginação no backend.
 - [ ] Histórico de treinos, avaliações, presença, contatos, tarefas e ocorrências.
@@ -49,7 +48,6 @@ A ordem é deliberada: indicadores e previsões só devem existir quando houver 
 
 ## Fase 2 — Central de tarefas, alertas e dashboard
 **Objetivo:** tornar a IA útil na rotina diária antes de automatizar comunicação.
-
 - [x] Domínio e casos de uso iniciais de tarefas de acompanhamento.
 - [ ] Persistência transacional de tarefas, eventos e deduplicação.
 - [x] Regra de domínio para alertas de frequência com janela e bloqueio quando cobertura não é completa.
@@ -67,7 +65,6 @@ A ordem é deliberada: indicadores e previsões só devem existir quando houver 
 
 ## Fase 3 — Inteligência técnica e evolução
 **Objetivo:** apoiar decisões de treinamento sem substituir o julgamento profissional.
-
 - [x] Comparação de avaliações compatíveis no domínio.
 - [x] Análise descritiva de carga sessão-RPE no domínio.
 - [x] Presets e referências técnicas iniciais.
@@ -83,7 +80,6 @@ A ordem é deliberada: indicadores e previsões só devem existir quando houver 
 
 ## Fase 4 — Financeiro, retenção e agenda
 **Objetivo:** oferecer visão gerencial consistente e decisões apoiadas em evidências.
-
 - [x] Domínio financeiro BRL em centavos inteiros, status posted/reversed e origem manual/MFIT.
 - [x] Casos de uso iniciais de registro e resumo financeiro com porta de persistência.
 - [ ] Banco/migrations e adaptador financeiro transacional.
@@ -99,7 +95,6 @@ A ordem é deliberada: indicadores e previsões só devem existir quando houver 
 
 ## Fase 5 — Especialistas e orquestrador central
 **Objetivo:** dividir responsabilidades sem multiplicar privilégios.
-
 - [ ] Contratos versionados de entrada/saída e ferramentas permitidas por especialista.
 - [ ] Especialista de alunos/histórico.
 - [ ] Especialista de treinamento/avaliação.
@@ -115,7 +110,6 @@ A ordem é deliberada: indicadores e previsões só devem existir quando houver 
 
 ## Fase 6 — WhatsApp autorizado e automações recorrentes
 **Objetivo:** automatizar apenas fluxos comprovadamente seguros.
-
 - [x] Política de domínio para consentimento, finalidade, template exato e limite diário.
 - [ ] Selecionar e validar provedor oficial WhatsApp Business/API.
 - [ ] Persistir evidência de consentimento, finalidade, versão do texto e revogação.
