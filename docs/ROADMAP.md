@@ -26,6 +26,7 @@
 - [x] Implementar política de aprovação e máquina de estados conceitual.
 - [x] Definir contratos de persistência tenant-scoped para auditoria, aprovações e transações.
 - [x] Definir evento de auditoria imutável com proteção básica contra metadados sensíveis.
+- [x] Implementar caso de uso append-only de auditoria com validação de tenant e fronteira transacional.
 - [ ] Persistir auditoria e aprovações em banco transacional.
 
 ## Fase 3 — Aplicação mínima
@@ -60,7 +61,6 @@
 ## Regra de progresso
 Percentuais exigem critérios e evidências verificáveis. Documentação não conta como funcionalidade implementada. Itens não testados permanecem pendentes.
 
-
 ## Core domain foundation branch
 - [x] Create strict TypeScript project configuration and CI workflow.
 - [x] Implement provenance-aware student activity domain and read use-case port.
@@ -72,5 +72,6 @@ Percentuais exigem critérios e evidências verificáveis. Documentação não c
 - [x] Add fail-closed capability policy for unverified provider operations.
 - [x] Add deny-by-default role permission policy and approval timestamp validation.
 - [x] Expand edge-case tests for calendar dates, immutability, audit metadata and uncertain write outcomes.
+- [x] Add tenant-scoped append-only audit application use case and tests.
 - [ ] Execute CI and fix any compile/test failures.
 - [ ] Implement MFIT adapter only after exact action schemas are validated.
