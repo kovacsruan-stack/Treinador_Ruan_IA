@@ -29,25 +29,38 @@ test("rejects invalid quota values", () => {
   assert.throws(() => authorizeAutomaticWhatsAppMessage(message({ dailyLimit: 0 })), /Daily message counters/);
 });
 
-test("blocks consent from another workspace and parses timezone-aware timestamps", () => {
+test("blocks consent from another workspace", () => {
   assert.equal(authorizeAutomaticWhatsAppMessage(message({ consent: { ...message().consent, workspaceId: "other-workspace" } })).allowed, false);
-  assert.equal(authorizeAutomaticWhatsAppMessage(message({ consent: { ...message().consent, grantedAt: "2026-11-06T15:00:00-03:00" } }), new Date("2026-11-06T17:00:00.000Z")).allowed, true);
 });
 
 test("blocks content that differs from the exact approved template", () => {
   assert.equal(authorizeAutomaticWhatsAppMessage(message({ content: "Mensagem livre não autorizada" })).allowed, false);
 });
 
-test("fails closed for duplicate template identifiers", () => {
+test("rejects duplicate template identifiers", () => {
   const base = message();
-  assert.equal(authorizeAutomaticWhatsAppMessage(message({
+  assert.throws(() => authorizeAutomaticWhatsAppMessage(message({
     approvedTemplates: [...base.approvedTemplates, { templateId: "training-reminder-v1", exactContent: "Outro conteúdo" }],
-  }), new Date("2026-11-06T12:00:00.000Z")).allowed, false);
+  }), new Date("2026-11-06T12:00:00.000Z")), /Duplicate approved WhatsApp template/);
 });
 
 test("rejects malformed revocation timestamps", () => {
   const base = message();
   assert.throws(() => authorizeAutomaticWhatsAppMessage(message({
     consent: { ...base.consent, revokedAt: "not-a-date" },
-  })), /revokedAt must be a valid timestamp/);
+  })), /revokedAt must be a valid UTC/);
+});
+
+test("rejects timestamps without an explicit UTC timezone", () => {
+  const base = message();
+  assert.throws(() => authorizeAutomaticWhatsAppMessage(message({
+    consent: { ...base.consent, grantedAt: "2026-11-01T12:00:00" },
+  })), /valid UTC ISO-8601/);
+});
+
+test("rejects impossible consent calendar dates", () => {
+  const base = message();
+  assert.throws(() => authorizeAutomaticWhatsAppMessage(message({
+    consent: { ...base.consent, grantedAt: "2026-02-30T12:00:00.000Z" },
+  })), /valid UTC ISO-8601/);
 });
