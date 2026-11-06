@@ -1,0 +1,21 @@
+{
+  "fixtureType": "synthetic",
+  "student": {
+    "displayName": "Aluno Exemplo",
+    "status": "active",
+    "modality": "strength_training"
+  },
+  "activity": {
+    "source": "mfit_mcp",
+    "period": {
+      "from": "2026-10-01",
+      "to": "2026-10-28"
+    },
+    "completedSessions": 0,
+    "lastRecordedSessionDate": null,
+    "completeness": "partial"
+  },
+  "warnings": [
+    "Ausência de registro não comprova ausência de atividade fora do sistema."
+  ]
+}
