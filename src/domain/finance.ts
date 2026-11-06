@@ -1,4 +1,4 @@
-import { DomainError, assertNonEmptyString } from "./errors.js";
+import { DomainError, assertNonEmptyString, isValidUtcTimestamp } from "./errors.js";
 
 export type FinanceEntryKind = "income" | "expense";
 export type FinanceEntrySource = "manual" | "mfit_reconciliation";
@@ -43,10 +43,11 @@ export function createFinanceEntry(input: FinanceEntry): FinanceEntry {
   if (input.kind !== "income" && input.kind !== "expense") throw new DomainError("VALIDATION_ERROR", "Invalid finance entry kind.");
   if (input.source !== "manual" && input.source !== "mfit_reconciliation") throw new DomainError("VALIDATION_ERROR", "Invalid finance entry source.");
   if (input.status !== "posted" && input.status !== "reversed") throw new DomainError("VALIDATION_ERROR", "Invalid finance entry status.");
-  if (!Number.isFinite(Date.parse(input.occurredAt)) || !Number.isFinite(Date.parse(input.createdAt))) {
-    throw new DomainError("VALIDATION_ERROR", "Finance timestamps must be valid ISO-compatible dates.");
+  if (!isValidUtcTimestamp(input.occurredAt) || !isValidUtcTimestamp(input.createdAt)) {
+    throw new DomainError("VALIDATION_ERROR", "Finance timestamps must be valid UTC ISO-8601 timestamps.");
   }
-  if (input.source === "mfit_reconciliation" && !input.externalReference?.trim()) {
+  if (input.externalReference !== undefined) assertNonEmptyString(input.externalReference, "externalReference");
+  if (input.source === "mfit_reconciliation" && input.externalReference === undefined) {
     throw new DomainError("VALIDATION_ERROR", "MFIT reconciliation entries require an external reference.");
   }
   return Object.freeze({ ...input });
