@@ -37,3 +37,17 @@ test("blocks consent from another workspace and parses timezone-aware timestamps
 test("blocks content that differs from the exact approved template", () => {
   assert.equal(authorizeAutomaticWhatsAppMessage(message({ content: "Mensagem livre não autorizada" })).allowed, false);
 });
+
+test("fails closed for duplicate template identifiers", () => {
+  const base = message();
+  assert.equal(authorizeAutomaticWhatsAppMessage(message({
+    approvedTemplates: [...base.approvedTemplates, { templateId: "training-reminder-v1", exactContent: "Outro conteúdo" }],
+  }), new Date("2026-11-06T12:00:00.000Z")).allowed, false);
+});
+
+test("rejects malformed revocation timestamps", () => {
+  const base = message();
+  assert.throws(() => authorizeAutomaticWhatsAppMessage(message({
+    consent: { ...base.consent, revokedAt: "not-a-date" },
+  })), /revokedAt must be a valid timestamp/);
+});
