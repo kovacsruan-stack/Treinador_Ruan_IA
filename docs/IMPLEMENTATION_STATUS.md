@@ -22,7 +22,10 @@ Updated: 2026-11-06
 - Append-only audit event contract with conservative metadata redaction guards.
 - Tenant-scoped persistence ports for audit events, approval records and transaction boundaries.
 - Explicit provider capability registry distinguishing supported, unsupported and unverified operations.
-- Application use cases for tenant-scoped evaluation comparison and student profile completeness.
+- Application use cases for tenant-scoped evaluation comparison, student profile completeness and training-plan summaries.
+- Fail-closed provider capability policy: unregistered, unsupported and unverified operations cannot pass the application gate.
+- Hardened calendar-date validation and immutable training-plan snapshots.
+- Reconciliation is also performed when the provider explicitly returns an uncertain outcome.
 - Automated tests for audit safety, provider capability registry and application use cases.
 - GitHub Actions workflow for typecheck and tests.
 
