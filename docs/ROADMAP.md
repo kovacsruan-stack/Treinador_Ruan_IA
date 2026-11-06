@@ -56,3 +56,13 @@
 
 ## Regra de progresso
 Percentuais exigem critérios e evidências verificáveis. Documentação não conta como funcionalidade implementada. Itens não testados permanecem pendentes.
+
+
+## Core domain foundation branch
+- [x] Create strict TypeScript project configuration and CI workflow.
+- [x] Implement provenance-aware student activity domain and read use-case port.
+- [x] Implement explicit preview-bound approval policy and idempotent confirmation contract.
+- [x] Implement training prescription validation and safety publication gates.
+- [x] Add unit tests for domain and approval invariants.
+- [ ] Execute CI and fix any compile/test failures.
+- [ ] Implement MFIT adapter only after exact action schemas are validated.
