@@ -27,6 +27,7 @@ Núcleo de domínio e casos de uso TypeScript em branch de fundação. Foram adi
 - [System Architecture](docs/SYSTEM_ARCHITECTURE.md)
 - [Implementation Status](docs/IMPLEMENTATION_STATUS.md)
 - [Roadmap](docs/ROADMAP.md)
+- [Feature Dependency Matrix](docs/FEATURE_DEPENDENCY_MATRIX.md)
 - [Persistence Contracts](docs/PERSISTENCE_CONTRACTS.md)
 - [Training Load Analytics](docs/TRAINING_LOAD_ANALYTICS.md)
 - [MFIT Training Presets](docs/MFIT_TRAINING_PRESETS.md)
