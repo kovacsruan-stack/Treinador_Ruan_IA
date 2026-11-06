@@ -11,6 +11,7 @@ Updated: 2026-11-06
 - Student read use-case behind a provider-independent port.
 - Approval policy requiring a non-expired preview and approval bound to the exact proposal fingerprint.
 - Confirmation use-case with stable UUID idempotency key and reconciliation after uncertain provider responses.
+- Explicit proposal state machine blocking confirmation before approval and transitions out of terminal states.
 - Unit tests for missing-vs-zero, invalid date windows, approval mismatch, no-approval rejection and unknown-outcome reconciliation.
 - Training prescription validation with bounded sets/repetitions/duration/RPE/rest inputs.
 - Publication gate for Kids supervision and unresolved pain/restriction reports; this is a review gate, not a diagnosis.
