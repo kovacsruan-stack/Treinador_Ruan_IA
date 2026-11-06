@@ -1,54 +1,60 @@
 # Arquitetura do Sistema — Treinador Ruan IA
 
 ## Decisão de produto v1
-A primeira versão será uma aplicação de uso pessoal: um único operador humano (Ruan), uma única instalação/workspace e uma conta MFIT conectada. Não haverá cadastro de usuários, convites, equipes, papéis delegados ou cobrança SaaS nesta fase.
-
-A arquitetura mantém limites internos por workspace para evitar mistura acidental de dados e permitir expansão futura, mas não implementa agora um sistema multi-tenant comercial.
+Aplicação de uso pessoal: um único operador humano, uma instalação/workspace e uma conta MFIT. Sem cadastro de usuários, convites, equipes, papéis delegados ou billing SaaS nesta fase.
 
 ## Visão lógica
-Proprietário → Interface Web responsiva → API/backend privado → Casos de uso e domínio → Orquestrador de IA → Adaptador oficial MFIT MCP.
-O backend também utiliza banco complementar para configurações, histórico de análises, propostas, aprovações e auditoria.
+Proprietário → Interface Web responsiva → API/backend privado → Casos de uso e domínio → Orquestrador de IA → Adaptadores oficiais (MFIT MCP e provedor WhatsApp).
+O backend utiliza banco complementar para CRM auxiliar, financeiro próprio, consentimentos, tarefas, propostas, aprovações, idempotência e auditoria.
+
+## Fontes de verdade
+- MFIT: cadastro e dados operacionais de alunos/treinos, conforme capacidades MCP efetivamente comprovadas.
+- Financeiro próprio: lançamentos, contas a receber/pagar e visão gerencial do estúdio. Dados MFIT entram como eventos candidatos à conciliação, nunca como substituição silenciosa do livro financeiro.
+- Consentimento e autorização de comunicação: registro próprio auditável, com finalidade, origem, data, revogação e versão do texto/modelo autorizado.
 
 ## Responsabilidades
 ### Proprietário e autenticação
-Somente o proprietário pode iniciar sessão. A autenticação real será implementada no backend; o identificador do proprietário será configurado no ambiente seguro e nunca confiado a partir de campos enviados pelo navegador.
+Somente o proprietário pode iniciar sessão. A identidade é validada no backend, nunca confiada a partir do navegador.
 
-### Interface
-Exibir alunos, treinos, avaliações, histórico e recomendações. Mostrar origem, período, lacunas e incertezas. Apresentar preview completo antes de qualquer escrita no MFIT.
+### Interface e produtividade
+Dashboard diário com prioridades, alunos que precisam de atenção, tarefas, treinos pendentes de revisão, financeiro e mensagens aguardando aprovação. Exibir origem, período, lacunas e incertezas.
 
 ### Backend/API
-Validar sessão, aplicar política single-owner, validar entrada/saída, coordenar casos de uso, aplicar rate limiting e idempotência. Credenciais MFIT e segredos de IA nunca chegam ao cliente.
+Validar sessão, aplicar política single-owner, validar entrada/saída, coordenar casos de uso, aplicar rate limiting, transações e idempotência. Credenciais externas nunca chegam ao cliente.
 
 ### Domínio
-Regras determinísticas independentes de fornecedor/modelo, validações de treino, completude de perfil, proveniência, aprovações e auditoria.
+Regras independentes de fornecedor/modelo: proveniência, validação de treino, financeiro em centavos, política de risco, consentimento, autorização de mensagem e aprovação.
 
 ### Orquestrador de IA
-Montar somente o contexto necessário, solicitar respostas estruturadas e validar saída. A IA recomenda e explica; não é autoridade final para executar operações externas.
+Montar apenas o contexto necessário, produzir saídas estruturadas e validar respostas. A IA recomenda e executa somente ações que passaram pelas políticas; não é autoridade para ultrapassar consentimento ou aprovação.
 
 ### Adaptador MFIT
-Encapsular exclusivamente ferramentas e schemas oficiais comprovados. Preservar origem e incerteza, aplicar timeout e expor somente capacidades validadas. Não inventar DTOs, acessar endpoints privados ou contornar limites MCP.
+Encapsular exclusivamente ferramentas e schemas oficiais comprovados. Não inventar DTOs, acessar endpoints privados ou contornar limites MCP. Toda escrita exige preview, aprovação específica, confirmação idempotente e reconciliação.
 
-### Banco complementar
-Guardar configurações da instalação, histórico mínimo de análises, propostas, aprovações, idempotência e auditoria. MFIT continua sendo a fonte oficial de cadastro e dados de treino.
+### Adaptador WhatsApp
+Usar provedor oficial contratado e APIs documentadas. Envio automático somente com consentimento ativo, finalidade compatível, template allowlist, limite operacional e regras do provedor atendidas. Opt-out bloqueia imediatamente novos envios. Mensagens livres, campanhas e ações fora do escopo autorizado exigem aprovação.
 
-## Fluxo de escrita
-1. Proprietário autenticado solicita a operação.
-2. Backend valida a sessão e a identidade do proprietário.
-3. Domínio valida regras, escopo e capacidade disponível.
-4. Adaptador solicita preview oficial.
-5. Interface mostra conteúdo, aluno/destinatários e impacto.
-6. Proprietário aprova explicitamente aquela proposta.
-7. Backend confirma o preview original com chave idempotente.
-8. Resultado é reconciliado e auditado.
-9. Resultado incerto nunca provoca repetição cega.
+### Financeiro
+Livro próprio em BRL, armazenando centavos inteiros. Lançamentos devem ser auditáveis e reversões são novos eventos/estados, sem apagar histórico. Importações MFIT precisam de referência externa estável, idempotência e conciliação explícita.
 
-Qualquer mudança no conteúdo, destinatário ou escopo exige novo preview e nova aprovação.
+### Motor de automação
+Ações internas de baixo risco podem executar dentro de escopos previamente autorizados. Alterações MFIT, publicação de treinos, lançamentos/estornos financeiros e qualquer ação de alto risco exigem aprovação humana. Cada execução possui idempotency key, estado, evidência e trilha de auditoria; deve existir pausa global (kill switch).
 
-## Segurança
-Sessões seguras, cookies HttpOnly/Secure/SameSite quando aplicável, proteção CSRF, CORS restritivo, segredos no backend/secret manager, validação de schemas, rate limiting, logs mínimos e backups testados. A política single-owner não substitui autenticação nem autorização no servidor.
+## Fluxo de ações externas
+1. Validar sessão e escopo.
+2. Validar consentimento, capacidade e política de risco.
+3. Criar proposta/preview e chave idempotente.
+4. Exibir destinatário, conteúdo, impacto e origem.
+5. Solicitar aprovação quando exigida.
+6. Confirmar no provedor com a mesma chave.
+7. Reconciliar resultado e registrar auditoria.
+8. Resultado incerto não provoca repetição cega.
+
+## Segurança e privacidade
+Sessões seguras, cookies HttpOnly/Secure/SameSite, CSRF, CORS restritivo, segredos em secret manager, validação de schemas, rate limiting, minimização de logs, segregação por workspace, backup e retenção controlada. Dados de crianças exigem minimização reforçada, acesso restrito e revisão LGPD específica.
 
 ## Fora do escopo v1
-Multiusuário, convites, papéis de equipe, múltiplas contas MFIT, SaaS multi-tenant, billing e permissões delegadas.
+Multiusuário, convites, papéis de equipe, múltiplas contas MFIT, SaaS multi-tenant e billing SaaS.
 
-## Decisões pendentes
-Provedor de autenticação, banco, hospedagem, provedor/modelo de IA e política operacional de retenção. Não declarar infraestrutura implementada antes de existir e ser testada.
+## Decisões de infraestrutura pendentes
+Banco, hospedagem, autenticação, provedor/modelo de IA, provedor oficial WhatsApp, política de retenção e orçamento. Não declarar infraestrutura ou integrações reais antes de implementadas e testadas.
