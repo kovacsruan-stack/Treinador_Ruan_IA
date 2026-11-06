@@ -43,6 +43,14 @@
 - **Uso:** referência prática complementar, classificada como material profissional/comercial, não como diretriz científica.
 - **Fonte do autor:** https://curso.fabioceschini.com.br/avaliacao-como-voce-nunca-viu/
 
+
+### 1.7 Avaliação multiprofissional do atleta
+- **Organizadores:** Christianne de Faria Coelho-Ravagnani, Dayanne Sarah Lima Borges e Caroline Rezende dos Reis; UFMS, 2022; ISBN 978-65-89995-24-1.
+- **Acesso:** a editora informa acesso gratuito no Repositório Institucional da UFMS.
+- **Tópicos:** avaliação multiprofissional e procedimentos técnicos de Educação Física, Nutrição, Medicina, Fisioterapia, Psicologia, Odontologia e núcleo tecnológico.
+- **Uso:** referência aberta para entender limites e colaboração interdisciplinar; não transferir protocolos clínicos para decisões automatizadas de treino.
+- **Fonte institucional:** https://editora.ufms.br/produto/avaliacao-multiprofissional-do-atleta/
+
 ## 2. Análise de resultados, carga e resposta ao treino
 
 ### 2.1 ESPORTE — Controle da carga e metodologia do treino
