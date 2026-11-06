@@ -28,6 +28,10 @@ Uso individual pelo proprietário: um usuário, uma instalação/workspace e uma
 - [x] Framework original em rascunho para prescrição, métodos, periodização e consultoria online.
 - [x] Adicionada posição oficial ACSM 2026 sobre treinamento resistido.
 - [x] Contrato tipado para metadados e revisão de referências técnicas.
+- [x] Catálogo ampliado para anamnese, avaliação remota, monitoramento de carga, resultados, gestão/retenção e limites de atuação em lesões.
+- [x] Contratos de domínio para avaliação remota, comparação de medidas compatíveis, aderência descritiva e carga sessão × PSE.
+- [x] Eventos tipados para gestão e relacionamento com alunos.
+- [ ] Revisão profissional dos frameworks e validação de protocolos por população.
 - [x] Implementar porta de repositório e busca lexical inicial com filtro padrão de fontes aprovadas.
 - [ ] Implementar persistência concreta e busca semântica/embeddings com avaliação de relevância.
 - [ ] Revisar e aprovar o framework de prescrição antes de ativar regras na IA.
