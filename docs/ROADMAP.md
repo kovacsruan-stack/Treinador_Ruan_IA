@@ -25,6 +25,9 @@ Uso individual pelo proprietário: um usuário, uma instalação/workspace e uma
 - [x] Contratos de persistência e auditoria append-only.
 - [x] Caso de uso de auditoria com isolamento por workspace.
 - [x] Catálogo bibliográfico inicial com fontes editoriais, ACSM e artigos científicos abertos.
+- [x] Framework original em rascunho para prescrição, métodos, periodização e consultoria online.
+- [x] Adicionada posição oficial ACSM 2026 sobre treinamento resistido.
+- [ ] Revisar e aprovar o framework de prescrição antes de ativar regras na IA.
 - [x] Regras de governança, direitos autorais e limites para uso de conteúdo nutricional.
 - [x] Política de autorização single-owner e testes.
 - [ ] Persistir auditoria e aprovações em banco transacional.
