@@ -8,13 +8,17 @@ export interface WhatsAppConsent {
   readonly grantedAt: string;
   readonly revokedAt?: string;
 }
+export interface ApprovedWhatsAppTemplate {
+  readonly templateId: string;
+  readonly exactContent: string;
+}
 export interface AuthorizedMessage {
   readonly workspaceId: string;
   readonly recipientReference: string;
   readonly templateId: string;
   readonly purpose: WhatsAppConsent["purpose"];
   readonly content: string;
-  readonly authorizedTemplateIds: readonly string[];
+  readonly approvedTemplates: readonly ApprovedWhatsAppTemplate[];
   readonly consent: WhatsAppConsent;
   readonly dailyMessagesAlreadySent: number;
   readonly dailyLimit: number;
@@ -24,7 +28,7 @@ export interface MessageAuthorizationDecision {
   readonly reason: string;
 }
 
-/** Automatic sending is permitted only for a consented purpose and an explicitly allowlisted template. */
+/** Exact approved content is required until a separately reviewed variable-template renderer exists. */
 export function authorizeAutomaticWhatsAppMessage(message: AuthorizedMessage, now = new Date()): MessageAuthorizationDecision {
   assertNonEmptyString(message.workspaceId, "workspaceId");
   assertNonEmptyString(message.recipientReference, "recipientReference");
@@ -52,11 +56,12 @@ export function authorizeAutomaticWhatsAppMessage(message: AuthorizedMessage, no
   if (consent.purpose !== message.purpose) {
     return Object.freeze({ allowed: false, reason: "A finalidade da mensagem não corresponde ao consentimento." });
   }
-  if (!message.authorizedTemplateIds.includes(message.templateId)) {
-    return Object.freeze({ allowed: false, reason: "O modelo da mensagem não está na lista previamente autorizada." });
+  const approvedTemplate = message.approvedTemplates.find((template) => template.templateId === message.templateId);
+  if (!approvedTemplate || approvedTemplate.exactContent !== message.content) {
+    return Object.freeze({ allowed: false, reason: "O conteúdo não corresponde exatamente a um modelo previamente autorizado." });
   }
   if (message.dailyMessagesAlreadySent >= message.dailyLimit) {
     return Object.freeze({ allowed: false, reason: "O limite diário de mensagens foi atingido." });
   }
-  return Object.freeze({ allowed: true, reason: "Consentimento, finalidade, modelo e limite validados." });
+  return Object.freeze({ allowed: true, reason: "Consentimento, finalidade, modelo exato e limite validados." });
 }
