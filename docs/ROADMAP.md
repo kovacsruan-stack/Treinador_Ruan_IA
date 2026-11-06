@@ -39,6 +39,7 @@ A ordem é deliberada: indicadores e previsões só devem existir quando houver 
 - [ ] Persistir snapshots e eventos normalizados, com origem, timestamp, completude e correlation ID.
 - [x] Domínio de eventos/timeline individual, proveniência, ordenação e validação de escopo; porta e caso de uso de leitura definidos.
 - [x] Reconciliação de duas projeções de treinos MFIT, com distinção entre divergência real e leitura inconclusiva; testes automatizados incluídos.
+- [x] Validação runtime de proveniência, completude e snapshots de atividade, com testes de limites.
 - [ ] Implementar persistência concreta e timeline unificando dados MFIT e eventos próprios sem sobrescrita silenciosa.
 - [ ] Busca de alunos com filtros e paginação no backend.
 - [ ] Histórico de treinos, avaliações, presença, contatos, tarefas e ocorrências.
