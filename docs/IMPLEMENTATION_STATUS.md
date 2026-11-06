@@ -21,6 +21,8 @@ Updated: 2026-11-06
 - Weekly prescribed-set summaries by exercise and scheduled weekday; explicitly not an estimate of effective volume or recovery.
 - Append-only audit event contract with conservative metadata redaction guards.
 - Tenant-scoped persistence ports for audit events, approval records and transaction boundaries.
+- Append-audit application use case that enforces tenant match and executes repository append inside the tenant transaction boundary.
+- Tests proving cross-tenant audit events are rejected before persistence and that the exposed audit repository contract has no update/delete operation.
 - Explicit provider capability registry distinguishing supported, unsupported and unverified operations.
 - Application use cases for tenant-scoped evaluation comparison, student profile completeness and training-plan summaries.
 - Fail-closed provider capability policy: unregistered, unsupported and unverified operations cannot pass the application gate.
@@ -29,7 +31,7 @@ Updated: 2026-11-06
 - Hardened calendar-date validation and immutable training-plan snapshots.
 - Reconciliation is also performed when the provider explicitly returns an uncertain outcome.
 - Automated tests for audit safety, provider capability registry and application use cases.
-- GitHub Actions CI validated on 2026-11-06: strict TypeScript typecheck passed and 43 automated tests passed (0 failures).
+- GitHub Actions CI previously validated strict TypeScript typecheck and 43 tests; the latest audit append change is awaiting CI verification.
 - GitHub Actions workflow for typecheck and tests.
 
 ## Intentionally not implemented
