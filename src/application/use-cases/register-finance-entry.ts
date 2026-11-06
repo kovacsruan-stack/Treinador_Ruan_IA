@@ -26,17 +26,21 @@ export class RegisterFinanceEntry {
 
     if (entry.externalReference) {
       const existing = await this.financeRepository.findByExternalReference(
-        entry.workspaceId,
-        entry.source,
-        entry.externalReference,
+        entry.workspaceId, entry.source, entry.externalReference,
       );
       if (existing) {
-        if (hasSameEntry(existing, entry)) return existing;
-        throw new DomainError("VALIDATION_ERROR", "An entry with this external reference already exists with different data.");
+        const validatedExisting = createFinanceEntry(existing);
+        if (validatedExisting.workspaceId !== entry.workspaceId ||
+            validatedExisting.source !== entry.source ||
+            validatedExisting.externalReference !== entry.externalReference) {
+          throw new DomainError("CONFLICT", "Finance repository returned a record outside the external-reference scope.");
+        }
+        if (hasSameEntry(validatedExisting, entry)) return validatedExisting;
+        throw new DomainError("CONFLICT", "An entry with this external reference already exists with different data.");
       }
     }
 
-    // The database adapter must enforce the same unique key transactionally to close race conditions.
+    // The adapter must enforce (workspaceId, source, externalReference) atomically.
     await this.financeRepository.create(entry);
     return entry;
   }
