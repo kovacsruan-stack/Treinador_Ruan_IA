@@ -1,0 +1,24 @@
+# Implementation Status
+
+Updated: 2026-11-06
+
+## Implemented in the core foundation branch
+- Strict TypeScript compiler configuration.
+- Domain error type with stable error codes.
+- Fact provenance model distinguishing source, confidence and completeness.
+- Activity snapshot model that preserves unknown values instead of coercing missing data to zero.
+- Explicit warning that missing MFIT records do not prove real-world inactivity.
+- Student read use-case behind a provider-independent port.
+- Approval policy requiring a non-expired preview and approval bound to the exact proposal fingerprint.
+- Confirmation use-case with stable UUID idempotency key and reconciliation after uncertain provider responses.
+- Unit tests for missing-vs-zero, invalid date windows, approval mismatch, no-approval rejection and unknown-outcome reconciliation.
+- GitHub Actions workflow for typecheck and tests.
+
+## Intentionally not implemented
+- MFIT adapter implementation: exact action DTO schemas and runtime behavior remain unverified.
+- Authentication, tenant isolation and authorization persistence.
+- Database and migrations.
+- API transport, UI, scheduler and AI orchestration.
+- Real provider writes or deploy configuration.
+
+These are intentional boundaries, not hidden TODO implementations. Do not replace unknown MFIT contracts with guessed payloads.
