@@ -24,20 +24,27 @@ export class ConfirmApprovedWrite {
     let result: Awaited<ReturnType<ExternalWritePort["confirm"]>>;
     try {
       result = await this.externalWritePort.confirm(input.preview, input.idempotencyKey);
-    } catch (error) {
-      // A timeout cannot prove that the provider did not apply the write.
-      const reconciliation = await this.externalWritePort.reconcile(input.preview).catch(() => "unknown" as const);
-      if (reconciliation === "succeeded") return "succeeded";
-      if (reconciliation === "not_applied") {
-        throw new DomainError("CONFIRMATION_NOT_APPLIED", "The provider confirms that the write was not applied. Create a fresh preview and request approval again.", { cause: error });
-      }
-      return "outcome_unknown";
+    } catch {
+      return this.reconcileUnknownOutcome(input.preview);
     }
 
+    // Provider payloads are untrusted at runtime even when the TypeScript port is typed.
+    if (!result || typeof result !== "object" ||
+        (result.status !== "succeeded" && result.status !== "outcome_unknown")) {
+      return this.reconcileUnknownOutcome(input.preview);
+    }
     if (result.status === "outcome_unknown") {
-      const reconciliation = await this.externalWritePort.reconcile(input.preview).catch(() => "unknown" as const);
-      return reconciliation === "succeeded" ? "succeeded" : "outcome_unknown";
+      return this.reconcileUnknownOutcome(input.preview);
+    }
+    if (typeof result.providerOperationId !== "string" || result.providerOperationId.trim().length === 0) {
+      return this.reconcileUnknownOutcome(input.preview);
     }
     return "succeeded";
+  }
+
+  private async reconcileUnknownOutcome(preview: WritePreview): Promise<"succeeded" | "outcome_unknown"> {
+    const reconciliation = await this.externalWritePort.reconcile(preview).catch(() => "unknown" as const);
+    // A not-applied result does not authorize a blind retry; a fresh preview is required.
+    return reconciliation === "succeeded" ? "succeeded" : "outcome_unknown";
   }
 }
