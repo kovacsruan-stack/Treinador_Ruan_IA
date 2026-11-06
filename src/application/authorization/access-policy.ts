@@ -10,6 +10,9 @@ export type Permission =
   | "notification.propose"
   | "notification.approve"
   | "audit.read"
+  | "finance.read"
+  | "operations.read"
+  | "communication.propose"
   | "settings.manage";
 
 export interface AccessActor {
@@ -50,7 +53,8 @@ export class SingleOwnerAccessPolicy {
     return [
       "student.read", "training.read", "training.propose", "training.approve",
       "evaluation.read", "evaluation.write", "notification.propose",
-      "notification.approve", "audit.read", "settings.manage",
+      "notification.approve", "audit.read", "finance.read", "operations.read",
+      "communication.propose", "settings.manage",
     ].includes(value);
   }
 }
