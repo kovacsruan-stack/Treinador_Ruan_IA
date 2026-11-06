@@ -37,6 +37,6 @@ test("keeps basic preset for review while flagging pain and unvalidated techniqu
 });
 
 test("rejects invalid audience or preset mismatch", () => {
-  assert.throws(() => useCase.execute({ ...base, audience: "kids" }), { code: "UNSUPPORTED_OPERATION" });
+  assert.throws(() => useCase.execute({ ...base, presetId: "double-progression-3x8-12", audience: "kids" }), { code: "UNSUPPORTED_OPERATION" });
   assert.throws(() => useCase.execute({ ...base, experience: "expert" as never }), { code: "VALIDATION_ERROR" });
 });
