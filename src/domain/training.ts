@@ -51,7 +51,14 @@ export function validateExercisePrescription(input: ExercisePrescription): Exerc
  * It prevents publication when a reported concern has not received trainer review.
  */
 export function assertSessionReadyForPublication(session: TrainingSession): void {
-  if (session.exercises.length === 0) {
+  if (!["adult", "kids"].includes(session.audience) ||
+      !["strength", "functional", "mobility", "conditioning"].includes(session.modality) ||
+      !["not_required", "pending", "reviewed"].includes(session.safetyReview) ||
+      typeof session.supervised !== "boolean" ||
+      typeof session.unresolvedPainOrRestrictionReport !== "boolean") {
+    throw new DomainError("VALIDATION_ERROR", "Training session contains an invalid audience, modality or safety status.");
+  }
+  if (!Array.isArray(session.exercises) || session.exercises.length === 0) {
     throw new DomainError("VALIDATION_ERROR", "A training session must contain at least one exercise.");
   }
   session.exercises.forEach(validateExercisePrescription);
