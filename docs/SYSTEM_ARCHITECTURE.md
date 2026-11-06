@@ -1,46 +1,54 @@
-# System Architecture — Treinador Ruan IA
+# Arquitetura do Sistema — Treinador Ruan IA
 
-## Estado
-Arquitetura-alvo conceitual. Nenhum serviço ou infraestrutura descritos aqui devem ser considerados implementados.
+## Decisão de produto v1
+A primeira versão será uma aplicação de uso pessoal: um único operador humano (Ruan), uma única instalação/workspace e uma conta MFIT conectada. Não haverá cadastro de usuários, convites, equipes, papéis delegados ou cobrança SaaS nesta fase.
+
+A arquitetura mantém limites internos por workspace para evitar mistura acidental de dados e permitir expansão futura, mas não implementa agora um sistema multi-tenant comercial.
 
 ## Visão lógica
-Trainer → Web/Mobile Interface → Application API → Domain Services / AI Orchestrator → MFIT Integration Adapter → MFIT MCP.
-A API e os serviços de domínio também utilizam o banco complementar para configurações, histórico de análises, aprovações e auditoria.
+Proprietário → Interface Web responsiva → API/backend privado → Casos de uso e domínio → Orquestrador de IA → Adaptador oficial MFIT MCP.
+O backend também utiliza banco complementar para configurações, histórico de análises, propostas, aprovações e auditoria.
 
 ## Responsabilidades
+### Proprietário e autenticação
+Somente o proprietário pode iniciar sessão. A autenticação real será implementada no backend; o identificador do proprietário será configurado no ambiente seguro e nunca confiado a partir de campos enviados pelo navegador.
+
 ### Interface
-Autenticação, seleção explícita do aluno e escopo, apresentação de evidências/lacunas/recomendações e fluxo de aprovação.
+Exibir alunos, treinos, avaliações, histórico e recomendações. Mostrar origem, período, lacunas e incertezas. Apresentar preview completo antes de qualquer escrita no MFIT.
 
-### Application API
-Autorização, validação, coordenação dos casos de uso, rate limiting, idempotência e tratamento de erros. Credenciais do MFIT nunca devem chegar ao cliente.
+### Backend/API
+Validar sessão, aplicar política single-owner, validar entrada/saída, coordenar casos de uso, aplicar rate limiting e idempotência. Credenciais MFIT e segredos de IA nunca chegam ao cliente.
 
-### Domain Services
-Regras independentes do modelo de IA, cálculos determinísticos, validações e estados de aprovação.
+### Domínio
+Regras determinísticas independentes de fornecedor/modelo, validações de treino, completude de perfil, proveniência, aprovações e auditoria.
 
-### AI Orchestrator
-Montagem do contexto mínimo necessário, chamada ao modelo e validação estruturada da resposta. Não é autoridade final para executar operações externas.
+### Orquestrador de IA
+Montar somente o contexto necessário, solicitar respostas estruturadas e validar saída. A IA recomenda e explica; não é autoridade final para executar operações externas.
 
-### MFIT Integration Adapter
-Encapsular ferramentas e schemas MCP, normalizar respostas sem perder origem/incerteza, implementar timeout e expor somente operações comprovadas.
+### Adaptador MFIT
+Encapsular exclusivamente ferramentas e schemas oficiais comprovados. Preservar origem e incerteza, aplicar timeout e expor somente capacidades validadas. Não inventar DTOs, acessar endpoints privados ou contornar limites MCP.
 
 ### Banco complementar
-Configurações, regras versionadas, histórico de análises, aprovações, chaves de idempotência e auditoria. Evitar duplicar dados oficiais do MFIT sem justificativa e controles adequados.
+Guardar configurações da instalação, histórico mínimo de análises, propostas, aprovações, idempotência e auditoria. MFIT continua sendo a fonte oficial de cadastro e dados de treino.
 
 ## Fluxo de escrita
-1. Usuário solicita operação.
-2. API autentica e autoriza.
-3. Domínio valida regras e escopo.
-4. Adaptador solicita preview ao MFIT.
-5. Interface apresenta conteúdo, destinatários e impacto.
-6. Treinador aprova explicitamente aquela operação.
-7. Backend confirma o preview original com idempotência.
-8. Resultado é verificado e auditado.
-9. Falhas ambíguas não provocam repetição cega.
+1. Proprietário autenticado solicita a operação.
+2. Backend valida a sessão e a identidade do proprietário.
+3. Domínio valida regras, escopo e capacidade disponível.
+4. Adaptador solicita preview oficial.
+5. Interface mostra conteúdo, aluno/destinatários e impacto.
+6. Proprietário aprova explicitamente aquela proposta.
+7. Backend confirma o preview original com chave idempotente.
+8. Resultado é reconciliado e auditado.
+9. Resultado incerto nunca provoca repetição cega.
 
-Qualquer mudança no conteúdo exige novo preview e nova aprovação.
+Qualquer mudança no conteúdo, destinatário ou escopo exige novo preview e nova aprovação.
 
-## Segurança e observabilidade
-Segredos no backend/secret manager; validação de schemas; autorização por aluno/ação; logs mínimos; correlação por request/operation ID; retries apenas em operações seguras; segregação de ambientes; monitoramento de latência e falhas.
+## Segurança
+Sessões seguras, cookies HttpOnly/Secure/SameSite quando aplicável, proteção CSRF, CORS restritivo, segredos no backend/secret manager, validação de schemas, rate limiting, logs mínimos e backups testados. A política single-owner não substitui autenticação nem autorização no servidor.
+
+## Fora do escopo v1
+Multiusuário, convites, papéis de equipe, múltiplas contas MFIT, SaaS multi-tenant, billing e permissões delegadas.
 
 ## Decisões pendentes
-Stack, banco, provedor de IA, hospedagem e autenticação ainda não foram definidos. Não introduzir dependências antes de decisão arquitetural aprovada.
+Provedor de autenticação, banco, hospedagem, provedor/modelo de IA e política operacional de retenção. Não declarar infraestrutura implementada antes de existir e ser testada.
