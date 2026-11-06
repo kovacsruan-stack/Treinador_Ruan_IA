@@ -32,10 +32,10 @@ Atualizado: 2026-11-06
 - Revisão LGPD/threat model e testes de segurança de produção.
 
 ## Validação CI
-- No HEAD anterior, o workflow CI falhou em typecheck antes de executar a suíte de testes.
-- Falha específica: src/domain/finance.test.ts passava externalReference: undefined com exactOptionalPropertyTypes habilitado.
-- O fixture foi corrigido em commit posterior, omitindo externalReference para representar a ausência do campo.
-- A CI ainda precisa ser executada e concluída no HEAD atualizado. Não declarar typecheck ou testes aprovados até confirmação do workflow.
+- O workflow GitHub Actions CI concluiu com sucesso no HEAD b644e94e0495e515cd450b31802c7b00804c6675.
+- Typecheck e suíte de testes concluídos com sucesso nesse commit.
+- A falha anterior em finance.test.ts foi corrigida: a fixture agora omite externalReference em vez de atribuir undefined, respeitando exactOptionalPropertyTypes.
+- Alterações posteriores somente de documentação podem gerar uma nova execução; verificar o HEAD final antes de liberar merge.
 
 ## Limites importantes
 Os módulos adicionados são políticas e regras de domínio testáveis, não integrações ativas. Nenhuma mensagem foi enviada, nenhum lançamento financeiro real foi criado e nenhuma escrita foi realizada no MFIT. O WhatsApp automático só poderá ser ativado depois de implementar consentimento persistido, provedor oficial, templates, opt-out, limites, fila e trilha de auditoria.
