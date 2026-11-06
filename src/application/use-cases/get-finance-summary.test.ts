@@ -66,3 +66,11 @@ test("treats date-only end boundaries as inclusive through the end of day", asyn
   assert.equal(result.totals.incomeCents, 15000);
   assert.equal(result.period.to, "2026-11-30T23:59:59.999Z");
 });
+
+test("rejects impossible calendar dates instead of normalizing them", async () => {
+  const useCase = new GetFinanceSummary(port);
+  await assert.rejects(
+    useCase.execute("workspace-1", { from: "2026-02-30", to: "2026-03-31" }),
+    /valid dates/,
+  );
+});
