@@ -24,7 +24,7 @@ O catálogo inicial de livros, diretrizes e artigos científicos está em `docs/
 - Documentação inicial criada.
 - Integração MFIT MCP identificada e submetida a auditoria funcional.
 - Primeiro teste de leitura executado com autorização específica; nenhuma alteração realizada.
-- Aplicação própria ainda não implementada.
+- Núcleo de domínio e casos de uso TypeScript implementados em branch de fundação; backend, persistência, autenticação e interface ainda pendentes.
 
 ## Documentação
 - [Project Charter](docs/PROJECT_CHARTER.md)
@@ -49,11 +49,12 @@ O catálogo inicial de livros, diretrizes e artigos científicos está em `docs/
 - [Expanded Reference Library](docs/REFERENCE_LIBRARY_EXPANSION.md)
 - [Assessment and Client Monitoring Framework](docs/ASSESSMENT_AND_CLIENT_MONITORING_FRAMEWORK.md)
 - [MFIT Training Presets and Intensifiers](docs/MFIT_TRAINING_PRESETS.md)
+- [Training Load Analytics](docs/TRAINING_LOAD_ANALYTICS.md)
 - [Curated Reference Library: strength training, periodization, functional training, sports nutrition and online coaching](docs/REFERENCE_LIBRARY.md)
 - [Test Plan](docs/TEST_PLAN.md)
 - [Roadmap](docs/ROADMAP.md)
 
-**Fase:** fundação e especificação. **Versão documental:** 1.0. **Implementação:** não iniciada.
+**Fase:** núcleo de domínio e aplicação inicial. **Versão:** 0.2.0-dev. Backend, persistência, autenticação, interface e integração MFIT de escrita permanecem pendentes.
 
 
 ## Implementação
@@ -69,3 +70,5 @@ Para desenvolvimento local: `npm install`, `npm run typecheck` e `npm test`.
 - Validação de prescrições e planos de treino.
 - Resumo de séries prescritas por exercício e dia da semana.
 - Fluxo de aprovação humana com reconciliação de resultados incertos.
+- Preparação segura de presets para revisão do treinador, sem escrita automática no MFIT.
+- Análise semanal descritiva de carga sessão-RPE, monotonia e strain.
