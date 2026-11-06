@@ -14,7 +14,7 @@ Atualizado: 2026-11-06
 - Política de automação por risco e autorização WhatsApp por consentimento, finalidade, template exato e limite diário.
 - Comparação de avaliações compatíveis e análise descritiva de carga sessão-RPE no domínio.
 - Reconciliação determinística de duas leituras MFIT de planos de treino: detecta divergência entre visões completas e não transforma leitura parcial/desconhecida em ausência confirmada.
-- Validação de proveniência de fatos com allowlists em runtime e timestamps UTC estritos.
+- Validação de proveniência de fatos com allowlists em runtime e timestamps UTC estritos; snapshots de atividade validam completude, limitações, contadores seguros e datas de sessão.
 - Testes unitários para reconciliação MFIT e proveniência, incluindo divergência, completude parcial/desconhecida, duplicidade, timestamps inválidos e valores de proveniência não suportados.
 - Documentação de auditoria MFIT sanitizada para minimizar dados de cadastro de homologação.
 - Contratos documentados de persistência para financeiro e tarefas; matriz de dependências, arquitetura lógica, riscos, controles e critérios de aceite.
