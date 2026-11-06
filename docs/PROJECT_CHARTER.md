@@ -1,43 +1,49 @@
 # Project Charter — Treinador Ruan IA
 
 ## Visão
-Construir um assistente de IA que apoie a gestão de alunos, análise de informações, planejamento e revisão de treinamentos, acompanhamento e comunicação operacional.
+Construir um assistente de IA de uso pessoal para gestão integrada de alunos, treinamento, financeiro, acompanhamento e comunicação operacional, conectado ao MFIT por capacidades oficiais comprovadas.
 
-## Públicos
-- Musculação.
-- Funcional adulto.
-- Funcional Kids.
-- Consultoria online.
+## Usuário da primeira versão
+- Um único usuário humano: proprietário/administrador.
+- Uma instalação/workspace e uma conta MFIT.
+- Sem cadastro de usuários, convites, equipes, papéis delegados ou cobrança SaaS na v1.
+
+## Áreas atendidas
+Musculação, funcional adulto, funcional Kids e consultoria online.
+
+## Decisões confirmadas
+1. Prioridade: produto integrado, começando por produtividade operacional.
+2. Financeiro: livro próprio integrado ao MFIT por conciliação validada.
+3. WhatsApp: envio automático para mensagens e finalidades previamente autorizadas, com consentimento ativo e modelos permitidos.
+4. Automação: máxima autonomia em tarefas de baixo risco, com aprovação humana para ações importantes ou de alto risco.
 
 ## Objetivos
 - Consultar informações autorizadas no MFIT.
-- Consolidar contexto individual sem confundir ausência de registro com ausência de atividade.
-- Identificar dados faltantes, divergências e tendências observáveis.
-- Apoiar criação e revisão de treinos, avaliações e comunicação.
-- Registrar recomendações, aprovações e operações relevantes.
-- Evoluir para aplicação própria, desacoplada do provedor de IA e do MFIT.
+- Consolidar contexto individual e identificar lacunas sem transformar ausência de registro em ausência de atividade.
+- Apoiar criação/revisão de treinos, avaliações e comunicação.
+- Gerir receitas, despesas e conciliação financeira em módulo próprio.
+- Automatizar tarefas repetitivas e mensagens operacionais autorizadas.
+- Registrar recomendações, consentimentos, aprovações e operações relevantes.
+- Preservar rastreabilidade, privacidade e controle do proprietário.
 
-## Fora de escopo nesta fase
-- Substituir o MFIT como sistema oficial.
-- Alterar diretamente banco de dados ou endpoints privados do MFIT.
-- Contornar permissões, scraping ou automação não autorizada.
-- Diagnosticar doenças, lesões ou condições clínicas.
-- Enviar mensagens ou alterar registros sem aprovação explícita.
-- Operações em lote sem suporte e controles comprovados.
+## Limites
+- MFIT permanece fonte oficial de seus próprios dados.
+- Não acessar banco/endpoints privados, fazer scraping ou contornar permissões.
+- Não diagnosticar doenças/lesões nem substituir profissionais habilitados.
+- Não enviar mensagem sem consentimento válido, finalidade compatível e template autorizado.
+- Não executar alterações MFIT, publicar treinos, lançar/estornar valores ou ações de alto risco sem aprovação específica.
+- Não realizar operações em lote sem suporte e controles comprovados.
 
 ## Princípios
-Segurança e privacidade; menor privilégio; explicabilidade; aprovação humana; idempotência; rastreabilidade; separação entre integração, domínio, aplicação e interface; testabilidade.
+Segurança, privacidade, menor privilégio, explicabilidade, idempotência, auditoria append-only, minimização de dados, isolamento por workspace e separação entre integração, domínio, aplicação e interface.
 
 ## Critérios de sucesso
-- Consultas autorizadas identificam origem e período.
-- Lacunas e inconsistências são apresentadas sem invenção.
-- Recomendações distinguem evidência, hipótese e orientação.
-- Nenhuma escrita ocorre sem aprovação específica.
-- Operações confirmadas são rastreáveis e protegidas contra duplicidade.
-- Regras podem ser testadas sem chamadas reais ao MFIT.
+- Somente o proprietário autenticado acessa a aplicação.
+- Consultas mostram origem, período e lacunas.
+- Financeiro tem livro auditável, valores exatos e conciliação sem duplicidade.
+- Mensagens automáticas respeitam consentimento, finalidade, templates, limites e opt-out.
+- Ações importantes exigem aprovação vinculada à proposta exata.
+- Execuções são rastreáveis e protegidas contra duplicidade.
 
-## Decisões confirmadas
-MFIT como fonte oficial; arquitetura híbrida; autonomia mista condicionada às capacidades reais do MCP; documentação e validação antes da implementação.
-
-## Decisões pendentes
-Stack, banco, hospedagem, provedor/modelo de IA, autenticação, retenção e exclusão de dados, disponibilidade e orçamento.
+## Pendências
+Banco, hospedagem, autenticação, provedor/modelo de IA, provedor oficial WhatsApp, retenção/exclusão de dados e orçamento.
