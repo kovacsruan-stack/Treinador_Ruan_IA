@@ -24,6 +24,8 @@
 - [x] Implementar proveniência e confiança.
 - [x] Implementar regras determinísticas iniciais para completude, avaliações e prescrição de treino.
 - [x] Implementar política de aprovação e máquina de estados conceitual.
+- [x] Definir contratos de persistência tenant-scoped para auditoria, aprovações e transações.
+- [x] Definir evento de auditoria imutável com proteção básica contra metadados sensíveis.
 - [ ] Persistir auditoria e aprovações em banco transacional.
 
 ## Fase 3 — Aplicação mínima
@@ -65,5 +67,7 @@ Percentuais exigem critérios e evidências verificáveis. Documentação não c
 - [x] Implement explicit preview-bound approval policy and idempotent confirmation contract.
 - [x] Implement training prescription validation and safety publication gates.
 - [x] Add unit tests for domain and approval invariants.
+- [x] Add tenant-scoped persistence ports, audit event contract and provider capability registry.
+- [x] Add application use cases for evaluation comparison and profile completeness.
 - [ ] Execute CI and fix any compile/test failures.
 - [ ] Implement MFIT adapter only after exact action schemas are validated.
