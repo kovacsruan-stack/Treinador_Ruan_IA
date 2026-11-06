@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildDashboardSnapshot, createDailyOperationalSummary, createFrequencyAlert } from "./operational-intelligence.js";
+import { buildDashboardSnapshot, createDailyOperationalSummary, createFrequencyAlert, createOperationalAlert } from "./operational-intelligence.js";
 import { createFact } from "./provenance.js";
 import { createActivitySnapshot } from "./student.js";
 import { createFollowUpTask } from "./follow-up-task.js";
@@ -36,4 +36,18 @@ test("daily summary is internal-only and highlights stale data and overdue tasks
   const summary = createDailyOperationalSummary(dashboard, "2026-11-06");
   assert.equal(summary.delivery, "internal_only"); assert.equal(summary.requiresReview, true); assert.equal(summary.highlights.length, 2);
   assert.throws(() => createDailyOperationalSummary(dashboard, "2026-02-30"), /YYYY-MM-DD/);
+});
+
+test("validates alert provenance, required review and source window", () => {
+  const base = {
+    id: "alert-1", workspaceId: "workspace-1", studentKey: "student-1",
+    kind: "frequency_review" as const, severity: "warning" as const,
+    title: "Revisar frequência", explanation: "Cobertura completa abaixo da meta.",
+    generatedAt: "2026-11-06T10:00:00.000Z", requiresHumanReview: true as const,
+  };
+  assert.throws(() => createOperationalAlert({ ...base, requiresHumanReview: false as never }));
+  assert.throws(() => createOperationalAlert({
+    ...base, sourceWindow: { from: "2026-11-10", to: "2026-11-01" },
+  }));
+  assert.equal(createOperationalAlert(base).requiresHumanReview, true);
 });
