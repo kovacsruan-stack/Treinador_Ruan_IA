@@ -20,9 +20,9 @@ export class ConfirmApprovedWrite {
       throw new DomainError("VALIDATION_ERROR", "idempotencyKey must be a UUID.");
     }
 
+    let result: Awaited<ReturnType<ExternalWritePort["confirm"]>>;
     try {
-      const result = await this.externalWritePort.confirm(input.preview, input.idempotencyKey);
-      return result.status;
+      result = await this.externalWritePort.confirm(input.preview, input.idempotencyKey);
     } catch (error) {
       // A timeout cannot prove that the provider did not apply the write.
       const reconciliation = await this.externalWritePort.reconcile(input.preview).catch(() => "unknown" as const);
@@ -32,5 +32,11 @@ export class ConfirmApprovedWrite {
       }
       return "outcome_unknown";
     }
+
+    if (result.status === "outcome_unknown") {
+      const reconciliation = await this.externalWritePort.reconcile(input.preview).catch(() => "unknown" as const);
+      return reconciliation === "succeeded" ? "succeeded" : "outcome_unknown";
+    }
+    return "succeeded";
   }
 }
