@@ -40,3 +40,13 @@ test("rejects comparison across students or out-of-order evaluations", () => {
   assert.throws(() => compareEvaluations(first, { ...first, evaluationId: "eval-2", studentKey: "other", measuredAt: "2026-11-01T10:00:00Z" }));
   assert.throws(() => compareEvaluations(first, { ...first, evaluationId: "eval-2", measuredAt: "2026-09-01T10:00:00Z" }));
 });
+
+test("does not duplicate a metric in exclusions when units differ", () => {
+  const previous = evaluation("eval-1", "2026-10-01T10:00:00Z", [
+    { metric: "Peso", value: createFact(80, "mfit_mcp", "observed", "2026-10-01T10:00:00Z", "complete"), unit: "kg" },
+  ]);
+  const current = evaluation("eval-2", "2026-11-01T10:00:00Z", [
+    { metric: "Peso", value: createFact(180, "mfit_mcp", "observed", "2026-11-01T10:00:00Z", "complete"), unit: "cm" },
+  ]);
+  assert.deepEqual(compareEvaluations(previous, current).excludedMetrics, ["Peso"]);
+});
