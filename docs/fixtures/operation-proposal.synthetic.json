@@ -1,0 +1,14 @@
+{
+  "fixtureType": "synthetic",
+  "proposal": {
+    "proposalId": "00000000-0000-4000-8000-000000000001",
+    "operation": "notification.preview",
+    "targetLabel": "Grupo de teste",
+    "impactSummary": "Mensagem demonstrativa para ambiente de teste.",
+    "status": "awaiting_approval",
+    "approvalRequired": true,
+    "previewedAt": "2026-11-06T12:00:00-03:00"
+  },
+  "providerSecrets": "intentionally-omitted",
+  "confirmationToken": "intentionally-omitted"
+}
