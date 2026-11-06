@@ -23,11 +23,7 @@ function createPort(
   confirm: ExternalWritePort["confirm"],
   reconcile: ExternalWritePort["reconcile"] = async () => "unknown",
 ): ExternalWritePort {
-  return {
-    preview: async () => preview,
-    confirm,
-    reconcile,
-  };
+  return { preview: async () => preview, confirm, reconcile };
 }
 
 test("confirms only after exact approval and passes stable idempotency key", async () => {
@@ -36,8 +32,7 @@ test("confirms only after exact approval and passes stable idempotency key", asy
     receivedKey = key;
     return { providerOperationId: "internal-test-ref", status: "succeeded" };
   });
-  const useCase = new ConfirmApprovedWrite(port);
-  assert.equal(await useCase.execute({ preview, approval, idempotencyKey: uuid }), "succeeded");
+  assert.equal(await new ConfirmApprovedWrite(port).execute({ preview, approval, idempotencyKey: uuid }), "succeeded");
   assert.equal(receivedKey, uuid);
 });
 
@@ -47,8 +42,7 @@ test("does not call provider without explicit approval", async () => {
     called = true;
     return { providerOperationId: "unused", status: "succeeded" };
   });
-  const useCase = new ConfirmApprovedWrite(port);
-  await assert.rejects(() => useCase.execute({ preview, approval: null, idempotencyKey: uuid }));
+  await assert.rejects(() => new ConfirmApprovedWrite(port).execute({ preview, approval: null, idempotencyKey: uuid }));
   assert.equal(called, false);
 });
 
@@ -56,25 +50,17 @@ test("reconciles uncertain provider response instead of blind retry", async () =
   let confirmCalls = 0;
   let reconcileCalls = 0;
   const port = createPort(
-    async () => {
-      confirmCalls += 1;
-      throw new Error("simulated timeout");
-    },
-    async () => {
-      reconcileCalls += 1;
-      return "succeeded";
-    },
+    async () => { confirmCalls += 1; throw new Error("simulated timeout"); },
+    async () => { reconcileCalls += 1; return "succeeded"; },
   );
-  const useCase = new ConfirmApprovedWrite(port);
-  assert.equal(await useCase.execute({ preview, approval, idempotencyKey: uuid }), "succeeded");
+  assert.equal(await new ConfirmApprovedWrite(port).execute({ preview, approval, idempotencyKey: uuid }), "succeeded");
   assert.equal(confirmCalls, 1);
   assert.equal(reconcileCalls, 1);
 });
 
 test("returns outcome_unknown when provider state cannot be reconciled", async () => {
   const port = createPort(async () => { throw new Error("timeout"); });
-  const useCase = new ConfirmApprovedWrite(port);
-  assert.equal(await useCase.execute({ preview, approval, idempotencyKey: uuid }), "outcome_unknown");
+  assert.equal(await new ConfirmApprovedWrite(port).execute({ preview, approval, idempotencyKey: uuid }), "outcome_unknown");
 });
 
 test("reconciles an explicit outcome_unknown response before returning", async () => {
@@ -108,4 +94,22 @@ test("rejects approval timestamps that are in the future", async () => {
     preview, approval: futureApproval, idempotencyKey: uuid,
   }));
   assert.equal(called, false);
+});
+
+test("reconciles malformed provider success payload instead of trusting it", async () => {
+  let reconcileCalls = 0;
+  const port = createPort(
+    async () => ({ providerOperationId: "", status: "succeeded" }),
+    async () => { reconcileCalls += 1; return "unknown"; },
+  );
+  assert.equal(await new ConfirmApprovedWrite(port).execute({ preview, approval, idempotencyKey: uuid }), "outcome_unknown");
+  assert.equal(reconcileCalls, 1);
+});
+
+test("never treats an invalid runtime provider status as success", async () => {
+  const port = createPort(
+    async () => ({ providerOperationId: "opaque-ref", status: "unexpected" } as never),
+    async () => "not_applied",
+  );
+  assert.equal(await new ConfirmApprovedWrite(port).execute({ preview, approval, idempotencyKey: uuid }), "outcome_unknown");
 });
