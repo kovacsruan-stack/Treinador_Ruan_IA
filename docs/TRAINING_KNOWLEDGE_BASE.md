@@ -3,6 +3,9 @@
 ## Objetivo
 Organizar conhecimento técnico verificável para apoiar análises e propostas de treinamento. Este documento define governança e categorias; não é, isoladamente, um protocolo de prescrição individual.
 
+## Framework de prescrição
+O framework original para prescrição, métodos, periodização, progressão e consultoria online está em [Framework de Prescrição e Periodização](TRAINING_PROGRAMMING_FRAMEWORK.md). Ele permanece rascunho até revisão humana e não deve ser tratado como regra automática aprovada.
+
 ## Biblioteca de referência
 O catálogo inicial de obras, diretrizes e artigos está em [Biblioteca Técnica Curada](REFERENCE_LIBRARY.md). Ele contém referências e links oficiais, não cópias de livros. A biblioteca é ponto de partida e precisa de revisão humana antes de alimentar recomendações automáticas.
 
