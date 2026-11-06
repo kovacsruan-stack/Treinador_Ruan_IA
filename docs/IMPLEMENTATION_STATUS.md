@@ -26,6 +26,9 @@ Atualizado: 2026-11-06
 - Porta de repositório e caso de uso de busca lexical por título, tópicos e autores; por padrão, somente fontes aprovadas são elegíveis. A busca semântica e a persistência concreta ainda não existem.
 - Catálogo bibliográfico ampliado para anamnese, avaliação remota, análise de resultados, gestão de alunos, monitoramento de carga e fontes sobre lesões/retorno ao esporte.
 - Contratos de domínio para avaliação remota com consentimento/limitações, comparação somente entre métricas compatíveis, eventos de relacionamento, aderência descritiva, carga sessão × PSE e sinalização de revisão quando houver preocupação relatada.
+- Catálogo tipado de presets para séries tradicionais, progressão dupla, aquecimento, drop sets, rest-pause, bi-set, tri-set, pirâmide, tempo, RIR e cluster sets.
+- Geração de rascunho legível para os campos de séries, intervalos e observações do MFIT; explicitamente não é DTO oficial e não realiza escrita externa.
+- Regras de seleção por público, filtros para Kids e sinalização de revisão humana em intensificadores avançados.
 - Testes de domínio para URL HTTPS, ano, datas e exigência de revisor antes de aprovar uma fonte.
 - Governança da base de conhecimento: metadados, hierarquia de evidências, direitos autorais, revisão humana e limites de nutrição.
 - Testes da política single-owner, auditoria, domínio e casos de uso.
