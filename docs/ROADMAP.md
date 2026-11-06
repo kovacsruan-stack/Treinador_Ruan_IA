@@ -1,69 +1,145 @@
 # Roadmap — Treinador Ruan IA
 
-## Decisões confirmadas para a próxima evolução
-- Produto integrado, priorizando produtividade operacional diária.
-- Financeiro próprio, com reconciliação MFIT apenas quando os dados e capacidades forem comprovados.
-- WhatsApp automático somente para mensagens, finalidades e modelos previamente autorizados, com consentimento válido e limites.
-- Automação máxima em tarefas de baixo risco; aprovação humana para alterações no MFIT, publicação de treinos, lançamentos financeiros, estornos e ações de alto risco.
-- Primeira versão continua single-owner: um operador, um workspace e uma conta MFIT.
+**Atualizado:** 2026-11-06  
+**Escopo v1:** um proprietário, um workspace e uma conta MFIT.  
+**Prioridade de produto:** produtividade operacional diária, histórico confiável dos alunos e automação segura.
 
-## Fase 0 — Fundação documental
+## Decisões de produto confirmadas
+- Produto integrado, priorizando produtividade operacional.
+- Financeiro próprio como livro gerencial; MFIT é fonte oficial dos dados que pertencem ao MFIT.
+- WhatsApp automático somente para finalidades, destinatários e modelos previamente autorizados, com consentimento válido e opt-out.
+- Automação máxima em tarefas de baixo risco; aprovação humana para alterações MFIT, publicação de treinos, lançamentos/estornos financeiros e ações importantes.
+- Especialistas de IA serão módulos lógicos com permissões limitadas. O orquestrador central não pode ultrapassar políticas determinísticas.
+- Sem multiusuário, convites, equipe, SaaS billing ou múltiplas contas MFIT nesta primeira versão.
+
+## Priorização executiva
+
+1. **Primeiro: operação e contexto.** Histórico individual, tarefas, alertas, dashboard e resumo diário.
+2. **Segundo: inteligência técnica.** Comparação de avaliações, progressão de cargas, análise de treinos, biblioteca e relatórios.
+3. **Terceiro: gestão do negócio.** Financeiro integrado, inadimplência, previsão, retenção e horários.
+4. **Quarto: escala de IA e automação.** Especialistas, orquestrador, WhatsApp, recorrências e monitoramento.
+
+A ordem é deliberada: indicadores e previsões só devem existir quando houver fonte de dados, persistência, cobertura e histórico suficientes.
+
+## Fase 0 — Fundação e segurança
 - [x] Visão, escopo, arquitetura e auditoria inicial.
 - [x] Capacidades conhecidas do MFIT MCP registradas.
-- [x] Regras de aprovação e segurança.
-- [x] Primeiro teste read-only autorizado.
+- [x] Regras de aprovação, proveniência e segurança.
+- [x] Política single-owner e isolamento por workspace no domínio.
+- [x] Núcleo de domínio para alunos, treino, avaliações, carga, financeiro, tarefas, consentimento e auditoria.
+- [x] Contratos iniciais de persistência financeira e tarefas.
+- [x] Matriz de dependências, riscos e critérios de aceite das 20 funcionalidades.
+- [ ] Threat model revisado com fluxos reais de dados e infraestrutura escolhida.
+- [ ] CI verde no HEAD atual e execução de testes comprovada.
 
-## Fase 1 — Auditoria e contratos
-- [x] Inventário das ferramentas MCP e famílias de operações.
-- [x] Contratos internos conceituais, proveniência e modelo de erros.
-- [ ] Validar schemas exatos de entrada/saída por ação MFIT.
-- [ ] Testar paginação, limites, erros e idempotência em ambiente autorizado.
-- [ ] Criar fixtures sanitizadas e testes de contrato.
+## Fase 1 — Dados operacionais e histórico individual
+**Objetivo:** criar uma visão confiável e auditável de cada aluno.
 
-## Fase 2 — Núcleo de domínio
-- [x] Perfil, avaliações, prescrição, carga e base de conhecimento.
-- [x] Aprovação humana, máquina de estados, confirmação idempotente e auditoria.
-- [x] Política single-owner.
-- [x] Financeiro próprio em BRL com valores inteiros em centavos, estados posted/reversed, origem manual/MFIT e resumo segregado por workspace.
-- [x] Política de automação por risco, com bloqueio/aprovação para ações importantes.
-- [x] Autorização de mensagens automáticas por consentimento, finalidade, template allowlist e limite diário.
-- [x] Casos de uso financeiros para registrar lançamento e consultar resumo por período, com porta de persistência, proteção de idempotência por referência externa e validação dos limites do período.
-- [x] Domínio e casos de uso para tarefas de acompanhamento, com idempotência, prioridade, prazo, escopo por workspace e transições seguras para concluir/cancelar.
-- [x] Contratos de persistência documentados para financeiro e tarefas, incluindo unicidade, índices, atomicidade e testes concorrentes requeridos.
-- [ ] Persistência transacional concreta para financeiro, tarefas, consentimentos, automações e auditoria.
-- [ ] Reconciliação financeira com MFIT após validação dos dados disponíveis e prevenção de duplicidade.
-- [ ] Política de retenção, exclusão e trilha de consentimento revisada para LGPD.
+- [x] Modelo inicial de aluno, avaliação, monitoramento e eventos de relacionamento.
+- [x] Proveniência de fatos e sinalização de completude em parte do domínio.
+- [ ] Validar schemas exatos de leitura MFIT por ação, paginação, limites e erros.
+- [ ] Persistir snapshots e eventos normalizados, com origem, timestamp, completude e correlation ID.
+- [ ] Implementar timeline individual unificando dados MFIT e eventos próprios sem sobrescrita silenciosa.
+- [ ] Busca de alunos com filtros e paginação no backend.
+- [ ] Histórico de treinos, avaliações, presença, contatos, tarefas e ocorrências.
+- [ ] Política LGPD de retenção, correção, exportação e exclusão.
 
-## Fase 3 — Aplicação integrada mínima
-- [ ] Escolher banco, backend/API e autenticação.
-- [ ] Implementar login exclusivo do proprietário e sessões seguras.
-- [ ] Implementar dashboard operacional: prioridades, alunos, tarefas e pendências.
-- [ ] Implementar adaptador MFIT somente após validar schemas reais.
-- [ ] Implementar leitura e busca individual de alunos, treinos e avaliações.
-- [ ] Persistir histórico, propostas, aprovações, lançamentos e auditoria.
-- [ ] Implementar visão financeira: receitas, despesas, fluxo por período e conciliação.
+**Aceite:** histórico apresenta fonte, data, período consultado, completude e lacunas; nenhum dado ausente é convertido em fato negativo.
 
-## Fase 4 — Inteligência de treinamento e relacionamento
-- [ ] Auditoria de treinos de musculação, funcional adulto e Kids.
-- [ ] Alertas explicáveis e configuráveis, sem inferir fatos ausentes.
-- [ ] Fila diária de alunos que precisam de atenção, alimentada por tarefas e eventos persistidos.
-- [ ] Tarefas de acompanhamento e automações recorrentes.
-- [ ] Revisão profissional dos frameworks e protocolos por população.
+## Fase 2 — Central de tarefas, alertas e dashboard
+**Objetivo:** tornar a IA útil na rotina diária antes de automatizar comunicação.
 
-## Fase 5 — Comunicação e automações controladas
-- [ ] Selecionar e validar provedor oficial de WhatsApp Business/API.
-- [ ] Implementar gestão de opt-in/opt-out, prova de consentimento e templates aprovados.
-- [ ] Implementar fila, rate limit, janela/regras do provedor, retry seguro e reconciliação de entrega.
-- [ ] Habilitar envio automático apenas para categorias e modelos previamente autorizados.
-- [ ] Exigir aprovação humana para mensagens fora do escopo autorizado, campanhas, conteúdo sensível ou alto volume.
-- [ ] Implementar automações com idempotência, trilha de execução, pausa e kill switch.
-- [ ] Testar segurança, consentimento, duplicidade e recuperação de falhas.
+- [x] Domínio e casos de uso iniciais de tarefas de acompanhamento.
+- [ ] Persistência transacional de tarefas, eventos e deduplicação.
+- [ ] Alertas de frequência com janelas configuráveis e cobertura de dados explícita.
+- [ ] Alertas de avaliação próxima/vencida conforme periodicidade definida pelo treinador.
+- [ ] Central de tarefas e pendências com prioridade, prazo, filtros, conclusão e cancelamento.
+- [ ] Dashboard inteligente: alunos que precisam de atenção, tarefas, alertas, avaliações, agenda e resumo financeiro.
+- [ ] Exibir frescor, origem, período e falhas de integração em todos os cards.
+- [ ] Resumo diário automático interno, idempotente, agendado e com links para evidências.
+- [ ] Preferências do resumo: horário, janela, categorias e itens dispensados.
 
-## Fase 6 — Produção individual controlada
-- [ ] Revisão LGPD e threat modeling.
-- [ ] Backup e recuperação testados.
-- [ ] Observabilidade, alertas operacionais e runbooks.
-- [ ] Piloto individual, critérios de rollback e validação de ponta a ponta.
+**Aceite:** painel e resumo são reproduzíveis a partir de consultas; nenhuma mensagem externa é enviada nesta fase.
 
-## Regra de progresso
-Percentuais exigem critérios e evidências verificáveis. Contratos e testes de domínio não significam que banco, integração externa, envio real ou interface estejam implementados.
+## Fase 3 — Inteligência técnica e evolução
+**Objetivo:** apoiar decisões de treinamento sem substituir o julgamento profissional.
+
+- [x] Comparação de avaliações compatíveis no domínio.
+- [x] Análise descritiva de carga sessão-RPE no domínio.
+- [x] Presets e referências técnicas iniciais.
+- [ ] Persistir sessões planejadas e realizadas com vínculo ao aluno/plano.
+- [ ] Comparação histórica de avaliações com protocolo, unidade e método compatíveis.
+- [ ] Progressão de cargas baseada em dados realizados, esforço, aderência e revisão de segurança.
+- [ ] Análise técnica de treinos: distribuição, volume definido, frequência, redundância e compatibilidade com objetivo/equipamentos.
+- [ ] Biblioteca inteligente de exercícios com tags, equipamentos, padrões de movimento e revisão humana.
+- [ ] Relatórios de evolução por aluno e período, com métricas e limitações.
+- [ ] Aprovação humana para qualquer alteração de prescrição ou publicação no MFIT.
+
+**Aceite:** recomendações explicam dados usados e critérios; dor/restrição não esclarecida bloqueia progressão automática; não há diagnóstico nem causalidade presumida.
+
+## Fase 4 — Financeiro, retenção e agenda
+**Objetivo:** oferecer visão gerencial consistente e decisões apoiadas em evidências.
+
+- [x] Domínio financeiro BRL em centavos inteiros, status posted/reversed e origem manual/MFIT.
+- [x] Casos de uso iniciais de registro e resumo financeiro com porta de persistência.
+- [ ] Banco/migrations e adaptador financeiro transacional.
+- [ ] Cadastro de contas a receber/pagar, vencimentos, pagamentos, categorias e fluxo de caixa.
+- [ ] Adaptador/reconciliação MFIT com referência externa estável e prevenção de duplicidade.
+- [ ] Análise de inadimplência por vencimento e estado conciliado, com exceções revisáveis.
+- [ ] Previsão de faturamento com amostra mínima, sazonalidade e cenários explícitos.
+- [ ] Retenção e cancelamentos por coorte, modalidade e período, usando status/motivos comprovados.
+- [ ] Sinais de risco de evasão explicáveis, sem rótulo definitivo ou contato automático.
+- [ ] Otimização de horários com capacidade, disponibilidade, modalidade e demanda; sugestão exige confirmação.
+
+**Aceite:** saldos reconciliáveis, previsões com premissas e limitações, nenhuma cobrança ou alteração financeira automática sem aprovação.
+
+## Fase 5 — Especialistas e orquestrador central
+**Objetivo:** dividir responsabilidades sem multiplicar privilégios.
+
+- [ ] Contratos versionados de entrada/saída e ferramentas permitidas por especialista.
+- [ ] Especialista de alunos/histórico.
+- [ ] Especialista de treinamento/avaliação.
+- [ ] Especialista financeiro.
+- [ ] Especialista de agenda/operação.
+- [ ] Especialista de comunicação.
+- [ ] Orquestrador central: classificar intenção, selecionar especialista, montar contexto mínimo, validar resposta e encaminhar para casos de uso.
+- [ ] Limites de custo, timeout, retry, circuit breaker, tracing e fallback.
+- [ ] Avaliação offline com casos sintéticos e conjunto de regressão.
+- [ ] Política determinística de autorização fora do modelo; especialistas não possuem credenciais externas próprias.
+
+**Aceite:** toda ação é autorizada no backend, não pela resposta do modelo; respostas citam evidências internas e distinguem fato, inferência e recomendação.
+
+## Fase 6 — WhatsApp autorizado e automações recorrentes
+**Objetivo:** automatizar apenas fluxos comprovadamente seguros.
+
+- [x] Política de domínio para consentimento, finalidade, template exato e limite diário.
+- [ ] Selecionar e validar provedor oficial WhatsApp Business/API.
+- [ ] Persistir evidência de consentimento, finalidade, versão do texto e revogação.
+- [ ] Templates aprovados, opt-in/opt-out e bloqueio imediato após revogação.
+- [ ] Outbox/fila transacional, idempotência, rate limit, retries e reconciliação de entrega.
+- [ ] Prévia e aprovação humana para conteúdo variável, campanhas ou fora do escopo autorizado.
+- [ ] Scheduler durável para tarefas e resumos recorrentes.
+- [ ] Kill switch global e por categoria/destinatário.
+- [ ] Piloto com números de teste e conteúdo sintético antes de qualquer envio real.
+
+**Aceite:** consentimento é verificado novamente imediatamente antes do envio; jobs duplicados não geram duplicidade; falhas são rastreáveis e pausáveis.
+
+## Fase 7 — Monitoramento, auditoria e produção controlada
+- [x] Eventos de auditoria de domínio e política inicial de metadados minimizados.
+- [ ] Auditoria append-only persistida para consultas, propostas, aprovações, jobs e efeitos externos.
+- [ ] Métricas de disponibilidade, latência, falhas, filas, custos de IA e integrações.
+- [ ] Alertas operacionais, dashboards técnicos e runbooks.
+- [ ] Backup/restauração, migrações reversíveis e plano de rollback.
+- [ ] Testes de segurança, isolamento, concorrência, carga e recuperação.
+- [ ] Revisão LGPD específica para dados de crianças e dados sensíveis.
+- [ ] Piloto individual com dados reais somente após aprovação dos controles.
+
+## Dependências de infraestrutura ainda pendentes
+Banco, migrations, backend/API, autenticação, hospedagem, provedor/modelo de IA, provedor oficial WhatsApp, scheduler e política de retenção. Não assumir fornecedor ou declarar integração ativa antes de decisão e validação.
+
+## Regras de progresso
+- Percentuais devem ser calculados por entregáveis verificáveis, não por intenção ou documentação isolada.
+- Contratos TypeScript não significam persistência implementada.
+- Domínio de autorização não significa envio WhatsApp ativo.
+- Ferramentas MFIT identificadas não significam adaptador integrado.
+- Nenhuma fase é considerada pronta sem testes de aceite e evidência no commit.
