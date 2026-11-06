@@ -50,3 +50,16 @@ test("rejects unsafe Kids plan without supervision", () => {
     sessions: [{ sessionId: "kids-1", weekday: "monday", session: kidsSession }],
   }));
 });
+
+test("rejects impossible calendar dates and invalid weekdays", () => {
+  assert.throws(() => validateTrainingPlan({ ...plan, startDate: "2026-02-30" }));
+  assert.throws(() => validateTrainingPlan({ ...plan, sessions: [{ ...plan.sessions[0]!, weekday: "funday" as never }] }));
+});
+
+test("returns a deeply frozen copy without freezing caller-owned input", () => {
+  const result = validateTrainingPlan(plan);
+  assert.notEqual(result, plan);
+  assert.notEqual(result.sessions[0]!.session.exercises[0], plan.sessions[0]!.session.exercises[0]);
+  assert.equal(Object.isFrozen(result.sessions[0]!.session.exercises[0]), true);
+  assert.equal(Object.isFrozen(plan.sessions[0]!.session.exercises[0]), false);
+});
