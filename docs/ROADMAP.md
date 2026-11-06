@@ -39,7 +39,8 @@ A ordem é deliberada: indicadores e previsões só devem existir quando houver 
 - [x] Proveniência de fatos e sinalização de completude em parte do domínio.
 - [ ] Validar schemas exatos de leitura MFIT por ação, paginação, limites e erros.
 - [ ] Persistir snapshots e eventos normalizados, com origem, timestamp, completude e correlation ID.
-- [ ] Implementar timeline individual unificando dados MFIT e eventos próprios sem sobrescrita silenciosa.
+- [x] Domínio de eventos/timeline individual, proveniência, ordenação e validação de escopo; porta e caso de uso de leitura definidos.
+- [ ] Implementar persistência concreta e timeline unificando dados MFIT e eventos próprios sem sobrescrita silenciosa.
 - [ ] Busca de alunos com filtros e paginação no backend.
 - [ ] Histórico de treinos, avaliações, presença, contatos, tarefas e ocorrências.
 - [ ] Política LGPD de retenção, correção, exportação e exclusão.
@@ -51,12 +52,15 @@ A ordem é deliberada: indicadores e previsões só devem existir quando houver 
 
 - [x] Domínio e casos de uso iniciais de tarefas de acompanhamento.
 - [ ] Persistência transacional de tarefas, eventos e deduplicação.
-- [ ] Alertas de frequência com janelas configuráveis e cobertura de dados explícita.
+- [x] Regra de domínio para alertas de frequência com janela e bloqueio quando cobertura não é completa.
+- [ ] Persistir alertas, configurar políticas por modalidade e conectar aos dados reais.
 - [ ] Alertas de avaliação próxima/vencida conforme periodicidade definida pelo treinador.
 - [ ] Central de tarefas e pendências com prioridade, prazo, filtros, conclusão e cancelamento.
-- [ ] Dashboard inteligente: alunos que precisam de atenção, tarefas, alertas, avaliações, agenda e resumo financeiro.
+- [x] Agregação inicial de dashboard para tarefas e alertas, com isolamento e frescor dos dados.
+- [ ] Dashboard completo com alunos, avaliações, agenda e resumo financeiro.
 - [ ] Exibir frescor, origem, período e falhas de integração em todos os cards.
-- [ ] Resumo diário automático interno, idempotente, agendado e com links para evidências.
+- [x] Composição de resumo diário interno a partir do snapshot operacional, sem envio externo.
+- [ ] Persistir, agendar e tornar a geração idempotente, com links para evidências.
 - [ ] Preferências do resumo: horário, janela, categorias e itens dispensados.
 
 **Aceite:** painel e resumo são reproduzíveis a partir de consultas; nenhuma mensagem externa é enviada nesta fase.
