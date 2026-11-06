@@ -17,6 +17,8 @@ Updated: 2026-11-06
 - Publication gate for Kids supervision and unresolved pain/restriction reports; this is a review gate, not a diagnosis.
 - Evaluation comparison restricted to the same student and evaluation kind, with incompatible or missing metrics excluded.
 - Student profile completeness calculator that distinguishes missing, not assessed and not applicable fields.
+- Training plan validation with date ordering, unique session identifiers, and Kids/safety publication gates.
+- Weekly prescribed-set summaries by exercise and scheduled weekday; explicitly not an estimate of effective volume or recovery.
 - GitHub Actions workflow for typecheck and tests.
 
 ## Intentionally not implemented
