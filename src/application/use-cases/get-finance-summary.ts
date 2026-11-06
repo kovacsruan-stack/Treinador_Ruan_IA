@@ -4,7 +4,7 @@ import type { FinanceSummary } from "../ports/finance-repository.js";
 import type { FinanceRepository } from "../ports/finance-repository.js";
 
 function parseBoundary(value: string, isEnd: boolean): number {
-  const normalized = /^\\d{4}-\\d{2}-\\d{2}$/.test(value)
+  const normalized = /^\d{4}-\d{2}-\d{2}$/.test(value)
     ? `${value}T${isEnd ? "23:59:59.999" : "00:00:00.000"}Z`
     : value;
   return Date.parse(normalized);
