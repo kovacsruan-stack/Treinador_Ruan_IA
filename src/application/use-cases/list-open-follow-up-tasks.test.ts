@@ -54,3 +54,19 @@ test("rejects duplicate IDs returned by the repository", async () => {
   const ctx = setup([task, task]);
   await assert.rejects(ctx.useCase.execute("workspace-1"), /duplicate task IDs/);
 });
+
+test("rejects tasks after the requested due date", async () => {
+  const ctx = setup([task]);
+  await assert.rejects(
+    ctx.useCase.execute("workspace-1", "2026-11-09T00:00:00.000Z"),
+    /after the requested due date/,
+  );
+});
+
+test("returns tasks in deterministic due-date order", async () => {
+  const later = { ...task, id: "task-2", dueAt: "2026-11-12T12:00:00.000Z" };
+  const earlier = { ...task, id: "task-3", dueAt: "2026-11-08T12:00:00.000Z" };
+  const ctx = setup([later, earlier, task]);
+  const result = await ctx.useCase.execute("workspace-1");
+  assert.deepEqual(result.map((item) => item.id), ["task-3", "task-1", "task-2"]);
+});
