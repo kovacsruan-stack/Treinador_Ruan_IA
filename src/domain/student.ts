@@ -9,6 +9,16 @@ export interface StudentReference {
   readonly provider: "mfit";
 }
 
+export function createStudentReference(input: StudentReference): StudentReference {
+  assertNonEmptyString(input.displayName, "student.displayName");
+  if (input.displayName.trim().length > 200 ||
+      !["active", "inactive", "unknown"].includes(input.status) ||
+      input.provider !== "mfit") {
+    throw new DomainError("VALIDATION_ERROR", "Student reference contains invalid provider, status or display name.");
+  }
+  return Object.freeze({ displayName: input.displayName.trim(), status: input.status, provider: "mfit" });
+}
+
 export interface ActivityWindow {
   readonly from: string;
   readonly to: string;
