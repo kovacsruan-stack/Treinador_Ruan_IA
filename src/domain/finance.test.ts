@@ -26,7 +26,7 @@ test("reversed entries do not affect balances", () => {
 
 test("rejects fractional currency, missing MFIT reference and duplicate entries", () => {
   assert.throws(() => entry({ amountCents: 10.5 }), /positive safe integer/);
-  assert.throws(() => entry({ source: "mfit_reconciliation", externalReference: undefined }), /external reference/);
+  assert.throws(() => entry({ source: "mfit_reconciliation" }), /external reference/);
   assert.throws(() => summarizeFinancePeriod([entry(), entry()], "workspace-1"), /Duplicate/);
 });
 
