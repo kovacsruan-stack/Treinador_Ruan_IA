@@ -32,7 +32,7 @@ test("excludes missing and mismatched units instead of comparing incompatible va
   ]);
   const result = compareEvaluations(previous, current);
   assert.equal(result.measurements.length, 0);
-  assert.deepEqual(result.excludedMetrics.sort(), ["Altura", "Peso"]);
+  assert.deepEqual([...result.excludedMetrics].sort(), ["Altura", "Peso"]);
 });
 
 test("rejects comparison across students or out-of-order evaluations", () => {
