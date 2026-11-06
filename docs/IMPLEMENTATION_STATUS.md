@@ -26,7 +26,7 @@ Atualizado: 2026-11-06
 - Testes de domínio para URL HTTPS, ano, datas e exigência de revisor antes de aprovar uma fonte.
 - Governança da base de conhecimento: metadados, hierarquia de evidências, direitos autorais, revisão humana e limites de nutrição.
 - Testes da política single-owner, auditoria, domínio e casos de uso.
-- GitHub Actions CI validado em 2026-11-06 no commit d62161e: typecheck estrito aprovado e 52 testes aprovados (0 falhas).
+- GitHub Actions CI validado em 2026-11-06 no commit 1e29e35: typecheck estrito aprovado e 56 testes aprovados (0 falhas).
 
 ## Decisão de escopo v1
 - Um único usuário: proprietário.
