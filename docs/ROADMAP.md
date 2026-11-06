@@ -56,6 +56,7 @@ A ordem é deliberada: indicadores e previsões só devem existir quando houver 
 - [ ] Alertas de avaliação próxima/vencida conforme periodicidade definida pelo treinador.
 - [ ] Central de tarefas e pendências com prioridade, prazo, filtros, conclusão e cancelamento.
 - [x] Agregação inicial de dashboard para tarefas e alertas, com isolamento e frescor dos dados.
+- [x] Caso de uso de dashboard operacional composto por repositórios de tarefas/alertas em paralelo, validação de escopo no backend e resumo interno; testes adicionados, execução CI pendente.
 - [ ] Dashboard completo com alunos, avaliações, agenda e resumo financeiro.
 - [ ] Exibir frescor, origem, período e falhas de integração em todos os cards.
 - [x] Composição de resumo diário interno a partir do snapshot operacional, sem envio externo.
