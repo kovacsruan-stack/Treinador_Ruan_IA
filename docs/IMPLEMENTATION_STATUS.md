@@ -35,7 +35,7 @@ Atualizado: 2026-11-06
 - Testes de domínio para URL HTTPS, ano, datas e exigência de revisor antes de aprovar uma fonte.
 - Governança da base de conhecimento: metadados, hierarquia de evidências, direitos autorais, revisão humana e limites de nutrição.
 - Testes da política single-owner, auditoria, domínio e casos de uso.
-- GitHub Actions CI validado em 2026-11-06 no commit 076b8c9: typecheck estrito aprovado e 68 testes aprovados (0 falhas), incluindo avaliação remota e monitoramento de alunos. O CI dos commits documentais posteriores também passou no commit 18c28a5.
+- GitHub Actions CI validado em 2026-11-06 no commit 210d895: typecheck estrito aprovado e 82 testes aprovados (0 falhas), incluindo preparação segura de presets e análise semanal de carga. Execução: https://github.com/kovacsruan-stack/Treinador_Ruan_IA/actions/runs/42272879223.
 
 ## Decisão de escopo v1
 - Um único usuário: proprietário.
