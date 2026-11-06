@@ -1,4 +1,4 @@
-import { DomainError, assertNonEmptyString } from "./errors.js";
+import { DomainError, assertNonEmptyString, isValidUtcTimestamp } from "./errors.js";
 
 export interface WhatsAppConsent {
   readonly workspaceId: string;
@@ -52,21 +52,25 @@ export function authorizeAutomaticWhatsAppMessage(
   if (!Array.isArray(message.approvedTemplates)) {
     throw new DomainError("VALIDATION_ERROR", "approvedTemplates must be an array.");
   }
+  const templateIds = new Set<string>();
   for (const template of message.approvedTemplates) {
     assertNonEmptyString(template.templateId, "approvedTemplate.templateId");
     assertNonEmptyString(template.exactContent, "approvedTemplate.exactContent");
+    if (templateIds.has(template.templateId)) {
+      throw new DomainError("VALIDATION_ERROR", "Duplicate approved WhatsApp template identifiers are not allowed.");
+    }
+    templateIds.add(template.templateId);
   }
   if (!Number.isSafeInteger(message.dailyMessagesAlreadySent) || message.dailyMessagesAlreadySent < 0 ||
       !Number.isSafeInteger(message.dailyLimit) || message.dailyLimit < 1) {
     throw new DomainError("VALIDATION_ERROR", "Daily message counters and limits must be valid non-negative integers.");
   }
 
-  const grantedAt = Date.parse(message.consent.grantedAt);
-  if (!Number.isFinite(grantedAt) || !Number.isFinite(now.getTime())) {
-    throw new DomainError("VALIDATION_ERROR", "Consent and current timestamps must be valid.");
+  if (!isValidUtcTimestamp(message.consent.grantedAt) || !isValidUtcTimestamp(now.toISOString())) {
+    throw new DomainError("VALIDATION_ERROR", "Consent and current timestamps must be valid UTC ISO-8601 timestamps.");
   }
-  if (message.consent.revokedAt !== undefined && !Number.isFinite(Date.parse(message.consent.revokedAt))) {
-    throw new DomainError("VALIDATION_ERROR", "revokedAt must be a valid timestamp when provided.");
+  if (message.consent.revokedAt !== undefined && !isValidUtcTimestamp(message.consent.revokedAt)) {
+    throw new DomainError("VALIDATION_ERROR", "revokedAt must be a valid UTC ISO-8601 timestamp.");
   }
 
   const consent = message.consent;
@@ -74,15 +78,15 @@ export function authorizeAutomaticWhatsAppMessage(
       consent.revokedAt !== undefined || consent.recipientReference !== message.recipientReference) {
     return Object.freeze({ allowed: false, reason: "Não existe consentimento ativo e correspondente ao workspace e destinatário." });
   }
-  if (grantedAt > now.getTime()) {
+  if (Date.parse(consent.grantedAt) > now.getTime()) {
     return Object.freeze({ allowed: false, reason: "O consentimento está registrado no futuro." });
   }
   if (consent.purpose !== message.purpose) {
     return Object.freeze({ allowed: false, reason: "A finalidade da mensagem não corresponde ao consentimento." });
   }
 
-  const matchingTemplates = message.approvedTemplates.filter((template) => template.templateId === message.templateId);
-  if (matchingTemplates.length !== 1 || matchingTemplates[0]?.exactContent !== message.content) {
+  const matchingTemplate = message.approvedTemplates.find((template) => template.templateId === message.templateId);
+  if (!matchingTemplate || matchingTemplate.exactContent !== message.content) {
     return Object.freeze({ allowed: false, reason: "O conteúdo não corresponde exatamente a um único modelo previamente autorizado." });
   }
   if (message.dailyMessagesAlreadySent >= message.dailyLimit) {
