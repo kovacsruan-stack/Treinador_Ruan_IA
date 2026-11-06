@@ -59,7 +59,8 @@ export function summarizeFinancePeriod(entries: readonly FinanceEntry[], workspa
   let entryCount = 0;
   const seen = new Set<string>();
 
-  for (const entry of entries) {
+  for (const candidate of entries) {
+    const entry = createFinanceEntry(candidate);
     if (entry.workspaceId !== workspaceId) throw new DomainError("VALIDATION_ERROR", "Finance entries from different workspaces cannot be aggregated.");
     if (seen.has(entry.id)) throw new DomainError("VALIDATION_ERROR", "Duplicate finance entry id detected.");
     seen.add(entry.id);
@@ -69,8 +70,9 @@ export function summarizeFinancePeriod(entries: readonly FinanceEntry[], workspa
     else expenseCents += entry.amountCents;
   }
 
-  if (!Number.isSafeInteger(incomeCents) || !Number.isSafeInteger(expenseCents)) {
+  const netCents = incomeCents - expenseCents;
+  if (!Number.isSafeInteger(incomeCents) || !Number.isSafeInteger(expenseCents) || !Number.isSafeInteger(netCents)) {
     throw new DomainError("VALIDATION_ERROR", "Finance aggregate exceeds safe integer precision.");
   }
-  return Object.freeze({ currency: "BRL", incomeCents, expenseCents, netCents: incomeCents - expenseCents, entryCount });
+  return Object.freeze({ currency: "BRL", incomeCents, expenseCents, netCents, entryCount });
 }
