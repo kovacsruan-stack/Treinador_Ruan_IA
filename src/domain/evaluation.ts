@@ -79,8 +79,14 @@ export function compareEvaluations(
   const excluded: string[] = [];
 
   for (const item of current.measurements) {
-    const before = previousByMetric.get(item.metric.trim().toLocaleLowerCase("pt-BR"));
-    if (!before || before.unit !== item.unit) {
+    const metricKey = item.metric.trim().toLocaleLowerCase("pt-BR");
+    const before = previousByMetric.get(metricKey);
+    if (!before) {
+      excluded.push(item.metric);
+      continue;
+    }
+    previousByMetric.delete(metricKey);
+    if (before.unit !== item.unit) {
       excluded.push(item.metric);
       continue;
     }
