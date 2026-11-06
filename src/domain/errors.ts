@@ -30,21 +30,15 @@ export function assertNonEmptyString(
   }
 }
 
-/**
- * Accepts unambiguous UTC ISO-8601 timestamps only.
- * Restricting persisted timestamps to Z avoids host-local timezone ambiguity.
- */
+/** Accepts unambiguous UTC ISO-8601 timestamps only. */
 export function isValidUtcTimestamp(value: string): boolean {
-  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(value)) {
-    return false;
-  }
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(value)) return false;
+  if (!Number.isFinite(Date.parse(value))) return false;
 
-  const timestamp = Date.parse(value);
-  if (!Number.isFinite(timestamp)) return false;
-
-  const datePart = value.slice(0, 10);
-  const [year, month, day] = datePart.split("-").map(Number);
-  const calendarDate = new Date(Date.UTC(year!, month! - 1, day!));
+  const [year, month, day] = value.slice(0, 10).split("-").map(Number);
+  const calendarDate = new Date(0);
+  calendarDate.setUTCFullYear(year!, month! - 1, day!);
+  calendarDate.setUTCHours(0, 0, 0, 0);
 
   return calendarDate.getUTCFullYear() === year &&
     calendarDate.getUTCMonth() === month! - 1 &&
