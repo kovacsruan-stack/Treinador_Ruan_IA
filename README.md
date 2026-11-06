@@ -54,3 +54,10 @@ Assistente inteligente de apoio à gestão de alunos, treinamento e operação d
 - CI: typecheck e testes automatizados em `.github/workflows/ci.yml`
 
 Para desenvolvimento local: `npm install`, `npm run typecheck` e `npm test`.
+
+### Domínios implementados na branch de fundação
+- Comparação descritiva de avaliações compatíveis.
+- Completude do perfil do aluno com estados explícitos.
+- Validação de prescrições e planos de treino.
+- Resumo de séries prescritas por exercício e dia da semana.
+- Fluxo de aprovação humana com reconciliação de resultados incertos.
