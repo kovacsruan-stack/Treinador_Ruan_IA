@@ -9,6 +9,9 @@ Assistente inteligente de apoio à gestão de alunos, treinamento e operação d
 - Identificar lacunas, inconsistências e sinais que mereçam atenção.
 - Apoiar comunicação e gestão sem substituir o julgamento profissional.
 
+## Biblioteca técnica
+O catálogo inicial de livros, diretrizes e artigos científicos está em `docs/REFERENCE_LIBRARY.md`. O repositório armazena referências e sínteses originais, não cópias não autorizadas de livros. Conteúdo só será ativado para recomendações após revisão humana e registro de fonte. A IA apoia educação geral em nutrição, mas não substitui nutricionista nem gera dietas individualizadas/terapêuticas.
+
 ## Princípios
 1. MFIT permanece como fonte oficial de seus próprios registros.
 2. Leitura e validação precedem qualquer proposta de alteração.
@@ -42,6 +45,7 @@ Assistente inteligente de apoio à gestão de alunos, treinamento e operação d
 - [AI Behavior](docs/AI_BEHAVIOR.md)
 - [Security Policy](docs/SECURITY_POLICY.md)
 - [Training Knowledge Base](docs/TRAINING_KNOWLEDGE_BASE.md)
+- [Curated Reference Library: strength training, periodization, functional training, sports nutrition and online coaching](docs/REFERENCE_LIBRARY.md)
 - [Test Plan](docs/TEST_PLAN.md)
 - [Roadmap](docs/ROADMAP.md)
 
