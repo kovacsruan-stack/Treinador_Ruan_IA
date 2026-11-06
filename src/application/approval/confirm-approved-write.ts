@@ -1,10 +1,12 @@
-import { DomainError } from "../../domain/errors.js";
+import { DomainError, assertNonEmptyString } from "../../domain/errors.js";
 import { assertApprovalMatches, assertPreviewIsCurrent } from "./approval-policy.js";
 import type { ExternalWritePort, HumanApproval, WritePreview } from "./approval-contracts.js";
 
 export interface ConfirmApprovedWriteInput {
   readonly preview: WritePreview;
   readonly approval: HumanApproval | null;
+  /** Stable UUID persisted with the proposal and reused for any permitted retry. */
+  readonly idempotencyKey: string;
 }
 
 export class ConfirmApprovedWrite {
@@ -13,16 +15,20 @@ export class ConfirmApprovedWrite {
   public async execute(input: ConfirmApprovedWriteInput): Promise<"succeeded" | "outcome_unknown"> {
     assertPreviewIsCurrent(input.preview);
     assertApprovalMatches(input.preview, input.approval);
+    assertNonEmptyString(input.idempotencyKey, "idempotencyKey");
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(input.idempotencyKey)) {
+      throw new DomainError("VALIDATION_ERROR", "idempotencyKey must be a UUID.");
+    }
 
     try {
-      const result = await this.externalWritePort.confirm(input.preview);
+      const result = await this.externalWritePort.confirm(input.preview, input.idempotencyKey);
       return result.status;
     } catch (error) {
-      // A timeout or transport error cannot prove that the provider did not apply the write.
+      // A timeout cannot prove that the provider did not apply the write.
       const reconciliation = await this.externalWritePort.reconcile(input.preview).catch(() => "unknown" as const);
       if (reconciliation === "succeeded") return "succeeded";
       if (reconciliation === "not_applied") {
-        throw new DomainError("OUTCOME_UNKNOWN", "The write was not confirmed; a new preview and approval are required.", { cause: error });
+        throw new DomainError("CONFIRMATION_NOT_APPLIED", "The provider confirms that the write was not applied. Create a fresh preview and request approval again.", { cause: error });
       }
       return "outcome_unknown";
     }
