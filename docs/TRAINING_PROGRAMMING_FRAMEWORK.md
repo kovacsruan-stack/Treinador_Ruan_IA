@@ -40,6 +40,8 @@ Registrar método, objetivo, nível apropriado, dose, requisitos técnicos, cust
 
 A presença de um nome de método não prova superioridade. Métodos intensificadores são opcionais, não pré-requisitos. Selecionar pela adequação ao aluno, técnica, objetivo e recuperação.
 
+O catálogo de exemplos para séries, repetições, intervalos e intensificadores está em [Presets de Treino e Intensificadores para MFIT](MFIT_TRAINING_PRESETS.md). Os presets são rascunhos para revisão, não prescrições universais nem DTOs do provedor.
+
 ## 5. Progressão e revisão
 Antes de aumentar carga ou volume: confirmar execução e qualidade; validar os dados registrados; rever esforço, técnica, recuperação e sintomas relatados; fazer a menor alteração coerente; definir quando reavaliar. Se a resposta for desconhecida, não presumir tolerância. Se registros forem conflitantes, apresentar a divergência e pedir validação.
 
