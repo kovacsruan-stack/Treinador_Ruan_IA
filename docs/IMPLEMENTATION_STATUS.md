@@ -11,9 +11,9 @@ Atualizado: 2026-11-06
 - Financeiro próprio em BRL com centavos inteiros, validação de origem manual/MFIT, reversão lógica, isolamento por workspace e resumo de período.
 - Política de automação por ação/risco: tarefas internas de baixo risco podem ser pré-autorizadas; alterações MFIT, publicação de treinos, lançamentos financeiros, estornos e risco alto exigem aprovação.
 - Autorização de mensagens WhatsApp baseada em consentimento ativo, finalidade compatível, template allowlist e limite diário.
-- Casos de uso financeiros para registrar lançamentos e consultar resumo por período, desacoplados do banco por uma porta de persistência.
+- Casos de uso financeiros para registrar lançamentos e consultar resumo por período, com validação dos registros retornados e intervalo de datas inclusivo, desacoplados do banco por uma porta de persistência.
 - Gestão básica de tarefas de acompanhamento: domínio, validação de estado, criação idempotente e listagem de tarefas abertas por workspace.
-- Testes unitários para os domínios financeiros, automação e autorização WhatsApp, além dos casos de uso financeiros.
+- Testes unitários para os domínios financeiros, automação e autorização WhatsApp, além dos casos de uso financeiros e ciclo de vida das tarefas.
 
 ## Ainda não implementado
 - Banco/migrations e adaptadores concretos das portas financeira e de tarefas (ainda não há persistência durável).
