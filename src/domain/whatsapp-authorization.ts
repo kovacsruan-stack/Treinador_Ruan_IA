@@ -9,6 +9,7 @@ export interface WhatsAppConsent {
   readonly revokedAt?: string;
 }
 export interface AuthorizedMessage {
+  readonly workspaceId: string;
   readonly recipientReference: string;
   readonly templateId: string;
   readonly purpose: WhatsAppConsent["purpose"];
@@ -25,6 +26,7 @@ export interface MessageAuthorizationDecision {
 
 /** Automatic sending is permitted only for a consented purpose and an explicitly allowlisted template. */
 export function authorizeAutomaticWhatsAppMessage(message: AuthorizedMessage, now = new Date()): MessageAuthorizationDecision {
+  assertNonEmptyString(message.workspaceId, "workspaceId");
   assertNonEmptyString(message.recipientReference, "recipientReference");
   assertNonEmptyString(message.templateId, "templateId");
   assertNonEmptyString(message.content, "content");
@@ -35,14 +37,16 @@ export function authorizeAutomaticWhatsAppMessage(message: AuthorizedMessage, no
       !Number.isSafeInteger(message.dailyLimit) || message.dailyLimit < 1) {
     throw new DomainError("VALIDATION_ERROR", "Daily message counters and limits must be valid non-negative integers.");
   }
-  if (!Number.isFinite(Date.parse(message.consent.grantedAt)) || !Number.isFinite(now.getTime())) {
+  const grantedAt = Date.parse(message.consent.grantedAt);
+  if (!Number.isFinite(grantedAt) || !Number.isFinite(now.getTime())) {
     throw new DomainError("VALIDATION_ERROR", "Consent and current timestamps must be valid.");
   }
   const consent = message.consent;
-  if (!consent.granted || consent.revokedAt !== undefined || consent.recipientReference !== message.recipientReference) {
-    return Object.freeze({ allowed: false, reason: "Não existe consentimento ativo e correspondente ao destinatário." });
+  if (consent.workspaceId !== message.workspaceId || !consent.granted ||
+      consent.revokedAt !== undefined || consent.recipientReference !== message.recipientReference) {
+    return Object.freeze({ allowed: false, reason: "Não existe consentimento ativo e correspondente ao workspace e destinatário." });
   }
-  if (consent.grantedAt > now.toISOString()) {
+  if (grantedAt > now.getTime()) {
     return Object.freeze({ allowed: false, reason: "O consentimento está registrado no futuro." });
   }
   if (consent.purpose !== message.purpose) {
