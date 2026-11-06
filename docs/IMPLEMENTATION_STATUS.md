@@ -20,7 +20,7 @@ Atualizado: 2026-11-06
 - Política de autorização single-owner: somente o identificador de proprietário configurado pode exercer permissões conhecidas.
 - Configuração validada da instalação individual: ambiente, OWNER_ACTOR_ID, WORKSPACE_ID e TTL de sessão com limites seguros; sem armazenar segredos nessa configuração.
 - Testes da política single-owner, auditoria, domínio e casos de uso.
-- CI anterior validou typecheck e 43 testes antes das últimas alterações; alterações single-owner e configuração aguardam nova execução.
+- GitHub Actions CI validado em 2026-11-06 no commit d62161e: typecheck estrito aprovado e 52 testes aprovados (0 falhas).
 
 ## Decisão de escopo v1
 - Um único usuário: proprietário.
