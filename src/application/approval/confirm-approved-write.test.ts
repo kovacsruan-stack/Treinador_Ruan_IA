@@ -76,3 +76,23 @@ test("returns outcome_unknown when provider state cannot be reconciled", async (
   const useCase = new ConfirmApprovedWrite(port);
   assert.equal(await useCase.execute({ preview, approval, idempotencyKey: uuid }), "outcome_unknown");
 });
+
+test("reconciles an explicit outcome_unknown response before returning", async () => {
+  let reconcileCalls = 0;
+  const port = createPort(
+    async () => ({ providerOperationId: "opaque-ref", status: "outcome_unknown" }),
+    async () => { reconcileCalls += 1; return "succeeded"; },
+  );
+  assert.equal(await new ConfirmApprovedWrite(port).execute({ preview, approval, idempotencyKey: uuid }), "succeeded");
+  assert.equal(reconcileCalls, 1);
+});
+
+test("does not confirm with a malformed idempotency key", async () => {
+  let called = false;
+  const port = createPort(async () => {
+    called = true;
+    return { providerOperationId: "unused", status: "succeeded" };
+  });
+  await assert.rejects(() => new ConfirmApprovedWrite(port).execute({ preview, approval, idempotencyKey: "not-a-uuid" }));
+  assert.equal(called, false);
+});
