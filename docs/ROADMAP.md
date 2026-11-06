@@ -9,12 +9,15 @@
 - [ ] Revisar documentação inicial no GitHub.
 
 ## Fase 1 — Auditoria e contratos
-- [ ] Validar schemas completos das ferramentas MCP.
-- [ ] Testar paginação e limites.
+- [x] Inventariar ferramentas e famílias de operações a partir das descrições MCP disponíveis.
+- [x] Documentar invariantes de paginação, preview, aprovação, confirmação e idempotência.
+- [x] Definir contratos internos conceituais e modelo de erros.
+- [x] Criar matriz de validação por ferramenta/operação.
+- [ ] Obter schemas exatos de entrada/saída por ação.
+- [ ] Testar paginação e limites em ambiente autorizado.
 - [ ] Validar leitura detalhada de alunos, treinos e avaliações.
-- [ ] Mapear erros, timeouts, expiração e idempotência.
-- [ ] Definir contratos internos tipados e versionados.
-- [ ] Criar fixtures e testes de contrato.
+- [ ] Mapear erros, timeouts, expiração e idempotência em runtime.
+- [ ] Criar fixtures sanitizadas e testes de contrato.
 
 ## Fase 2 — Núcleo de domínio
 - [ ] Modelar referências a alunos sem duplicar cadastro oficial.
