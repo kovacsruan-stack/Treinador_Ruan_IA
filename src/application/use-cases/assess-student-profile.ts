@@ -1,4 +1,4 @@
-import { assertNonEmptyString } from "../../domain/errors.js";
+import { DomainError, assertNonEmptyString } from "../../domain/errors.js";
 import { assessProfileCompleteness, type ProfileCompleteness, type ProfileField } from "../../domain/student-profile.js";
 
 export interface StudentProfileReadPort {
@@ -12,7 +12,7 @@ export class AssessStudentProfile {
     assertNonEmptyString(tenantId, "tenantId");
     assertNonEmptyString(studentKey, "studentKey");
     const fields = await this.profileReadPort.getProfileFields(tenantId, studentKey);
-    if (!fields) throw new Error("Student profile was not found in the requested tenant scope.");
+    if (!fields) throw new DomainError("NOT_FOUND", "Student profile was not found in the requested tenant scope.");
     return assessProfileCompleteness(fields);
   }
 }
