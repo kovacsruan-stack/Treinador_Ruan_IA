@@ -23,8 +23,8 @@
 | mfit_evaluations | List/get/compare | Pending | Pending | Historical test partial |
 | mfit_evaluations | Preview online send/status | Pending | Pending | Historical audit |
 | mfit_notifications | Preview push/status | Pending | Pending | Historical audit |
-| mfit_confirm_change | Confirm preview; optional UUID idempotency key | Partially described | Pending | Historical audit |
-| mfit_cancel_send | Cancel queued send by operation_id | Partially described | Pending | Historical audit |
+| mfit_confirm_change | Confirm exactly one prior preview | Required confirmation_token (32–2048 chars); optional idempotency_key (UUID) | Pending | Description-confirmed; runtime pending |
+| mfit_cancel_send | Cancel queued send before processing | operation_id (OperationId reference; exact primitive constraints pending) | Pending | Description-confirmed; runtime pending |
 
 ## Known invariants from tool descriptions
 - Student queries are individual and bounded; do not construct rosters or bulk exports.
@@ -41,6 +41,17 @@
 - RATE_LIMITED confirmation: wait retry_after_seconds and retry the same confirmation at most once.
 - Unknown confirmation outcome must be reconciled before retry.
 - Clarification, re-preview and manual-action outcomes are distinct and must not be described as outages.
+
+## Additional action-specific constraints captured from connector descriptions
+- Client coaching overview is bounded to one selected client and 28 days; coaching load unit is unknown.
+- Group membership preview supports up to 20 clients; full roster export is unavailable.
+- Exercise name resolution supports up to 60 names per batch; no video upload.
+- Workout action families include list, metadata preview, session metadata preview, single exercise replacement preview, structural get/preview, and preset search/get/preview/apply.
+- Workout structural edits require complete paged reads and preserved edit tokens; paged reads are live per page, not atomic.
+- Metadata-only and single-exercise replacement previews do not require a full workout read.
+- Evaluation comparison supports 2–3 evaluations of the same client and type; send preview is online-only.
+- Notification preview never sends; confirmation is a separate operation.
+- Confirmation repeats are idempotent for the exact successful operation. RATE_LIMITED permits at most one retry after retry_after_seconds; unknown outcome requires reconciliation first.
 
 ## Required evidence to close a row
 For each action: exact action name, required fields, optional fields, field constraints, response shape, nullability, error variants, pagination, side effects, idempotency and a sanitized fixture. No student-identifying values may be committed.
