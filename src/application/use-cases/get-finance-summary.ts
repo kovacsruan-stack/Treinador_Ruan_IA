@@ -1,27 +1,24 @@
-import { createFinanceEntry, summarizeFinancePeriod } from "../../domain/finance.js";
-import { DomainError, assertNonEmptyString } from "../../domain/errors.js";
+import { createFinanceEntry } from "../../domain/finance.js";
+import { DomainError, assertNonEmptyString, isValidUtcTimestamp } from "../../domain/errors.js";
 import type { FinanceSummary, FinanceRepository } from "../ports/finance-repository.js";
 
 function hasValidCalendarDate(value: string): boolean {
-  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value);
-  if (!match) return false;
-  const year = Number(match[1]);
-  const month = Number(match[2]);
-  const day = Number(match[3]);
-  const parsed = new Date(Date.UTC(year, month - 1, day));
-  return parsed.getUTCFullYear() === year &&
-    parsed.getUTCMonth() === month - 1 &&
-    parsed.getUTCDate() === day;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const [year, month, day] = value.split("-").map(Number);
+  const calendarDate = new Date(0);
+  calendarDate.setUTCFullYear(year!, month! - 1, day!);
+  calendarDate.setUTCHours(0, 0, 0, 0);
+  return calendarDate.getUTCFullYear() === year &&
+    calendarDate.getUTCMonth() === month! - 1 &&
+    calendarDate.getUTCDate() === day;
 }
 
 function parseBoundary(value: string, isEnd: boolean): number {
-  if (typeof value !== "string" || !hasValidCalendarDate(value)) return Number.NaN;
-  const isDateOnly = /^\d{4}-\d{2}-\d{2}$/.test(value);
-  if (!isDateOnly && !/^\d{4}-\d{2}-\d{2}T/.test(value)) return Number.NaN;
-  const normalized = isDateOnly
-    ? `${value}T${isEnd ? "23:59:59.999" : "00:00:00.000"}Z`
-    : value;
-  return Date.parse(normalized);
+  if (hasValidCalendarDate(value)) {
+    return Date.parse(`${value}T${isEnd ? "23:59:59.999" : "00:00:00.000"}Z`);
+  }
+  if (!isValidUtcTimestamp(value)) return Number.NaN;
+  return Date.parse(value);
 }
 
 export class GetFinanceSummary {
@@ -50,7 +47,7 @@ export class GetFinanceSummary {
         throw new DomainError("VALIDATION_ERROR", "Finance repository returned an entry outside the requested period.");
       }
     }
-    const totals = summarizeFinancePeriod(entries, workspaceId);
+    const totals = (await import("../../domain/finance.js")).summarizeFinancePeriod(entries, workspaceId);
     return Object.freeze({ period: normalizedPeriod, totals });
   }
 }
