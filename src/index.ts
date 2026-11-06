@@ -45,3 +45,6 @@ export * from "./application/use-cases/search-knowledge-references.js";
 export * from "./application/use-cases/prepare-training-preset.js";
 export * from "./application/config/app-config.js";
 export * from "./application/use-cases/reconcile-mfit-training-views.js";
+
+export * from "./application/ports/operational-alert-repository.js";
+export * from "./application/use-cases/get-operational-dashboard.js";
