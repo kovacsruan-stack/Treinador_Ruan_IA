@@ -29,6 +29,7 @@ Updated: 2026-11-06
 - Hardened calendar-date validation and immutable training-plan snapshots.
 - Reconciliation is also performed when the provider explicitly returns an uncertain outcome.
 - Automated tests for audit safety, provider capability registry and application use cases.
+- GitHub Actions CI validated on 2026-11-06: strict TypeScript typecheck passed and 43 automated tests passed (0 failures).
 - GitHub Actions workflow for typecheck and tests.
 
 ## Intentionally not implemented
