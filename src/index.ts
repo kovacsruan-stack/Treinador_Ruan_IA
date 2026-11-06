@@ -11,3 +11,8 @@ export * from "./application/approval/proposal-state.js";
 export * from "./domain/evaluation.js";
 export * from "./domain/student-profile.js";
 export * from "./domain/training-plan.js";
+export * from "./domain/audit-event.js";
+export * from "./application/ports/persistence-ports.js";
+export * from "./application/ports/provider-capability-port.js";
+export * from "./application/use-cases/compare-student-evaluations.js";
+export * from "./application/use-cases/assess-student-profile.js";
