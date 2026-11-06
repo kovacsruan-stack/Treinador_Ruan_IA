@@ -3,6 +3,8 @@ export * from "./domain/provenance.js";
 export * from "./domain/student.js";
 export * from "./domain/student-history.js";
 export * from "./domain/operational-intelligence.js";
+export * from "./application/ports/student-history-repository.js";
+export * from "./application/use-cases/get-student-timeline.js";
 export * from "./application/ports/student-read-port.js";
 export * from "./application/use-cases/get-student-snapshot.js";
 export * from "./application/approval/approval-contracts.js";
