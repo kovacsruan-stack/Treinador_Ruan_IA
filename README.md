@@ -46,3 +46,11 @@ Assistente inteligente de apoio à gestão de alunos, treinamento e operação d
 - [Roadmap](docs/ROADMAP.md)
 
 **Fase:** fundação e especificação. **Versão documental:** 1.0. **Implementação:** não iniciada.
+
+
+## Implementação
+- [Implementation Status](docs/IMPLEMENTATION_STATUS.md)
+- Código-fonte em `src/` (TypeScript estrito)
+- CI: typecheck e testes automatizados em `.github/workflows/ci.yml`
+
+Para desenvolvimento local: `npm install`, `npm run typecheck` e `npm test`.
