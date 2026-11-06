@@ -68,6 +68,8 @@ Percentuais exigem critérios e evidências verificáveis. Documentação não c
 - [x] Implement training prescription validation and safety publication gates.
 - [x] Add unit tests for domain and approval invariants.
 - [x] Add tenant-scoped persistence ports, audit event contract and provider capability registry.
-- [x] Add application use cases for evaluation comparison and profile completeness.
+- [x] Add application use cases for evaluation comparison, profile completeness and training-plan summaries.
+- [x] Add fail-closed capability policy for unverified provider operations.
+- [x] Expand edge-case tests for calendar dates, immutability, audit metadata and uncertain write outcomes.
 - [ ] Execute CI and fix any compile/test failures.
 - [ ] Implement MFIT adapter only after exact action schemas are validated.
