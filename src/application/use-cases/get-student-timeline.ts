@@ -31,10 +31,17 @@ export class GetStudentTimeline {
       throw new DomainError("VALIDATION_ERROR", "limit must be an integer between 1 and 200.");
     }
     const events = await this.repository.list({ ...query, limit });
-    if (events.length > limit) throw new DomainError("CONFLICT", "History repository returned more records than requested.");
+    if (events.length > limit) {
+      throw new DomainError("CONFLICT", "History repository returned more records than requested.");
+    }
     for (const event of events) {
       if (event.workspaceId !== query.workspaceId || event.studentKey !== query.studentKey) {
         throw new DomainError("VALIDATION_ERROR", "History repository returned a record outside the requested scope.");
+      }
+      const occurredAt = Date.parse(event.occurredAt);
+      if ((query.from && occurredAt < Date.parse(query.from)) ||
+          (query.to && occurredAt > Date.parse(query.to))) {
+        throw new DomainError("VALIDATION_ERROR", "History repository returned a record outside the requested time range.");
       }
     }
     return buildStudentTimeline(events);
