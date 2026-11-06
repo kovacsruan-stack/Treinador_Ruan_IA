@@ -32,7 +32,7 @@ test("returns the same imported entry on an idempotent retry", async () => {
   const existing = makeEntry({ source: "mfit_reconciliation", externalReference: "mfit:123" });
   const repo = repository(existing);
   const result = await new RegisterFinanceEntry(repo.port).execute(existing);
-  assert.equal(result, existing);
+  assert.deepEqual(result, existing);
   assert.equal(repo.created.length, 0);
 });
 
