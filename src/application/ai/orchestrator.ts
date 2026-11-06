@@ -69,6 +69,7 @@ export class TrainerRuanOrchestrator {
     assertNonEmptyString(request.actor?.actorId, "actor.actorId");
     assertNonEmptyString(request.query, "query");
     const query = request.query.trim();
+    assertNonEmptyString(query, "query");
     if (query.length > MAX_QUERY_LENGTH) {
       throw new DomainError("VALIDATION_ERROR", `query must not exceed ${MAX_QUERY_LENGTH} characters.`);
     }
@@ -83,7 +84,9 @@ export class TrainerRuanOrchestrator {
     if (classification.intent === null ||
         !validIntents.includes(classification.intent) ||
         classification.confidence < MINIMUM_CLASSIFICATION_CONFIDENCE) {
-      const question = classification.clarificationQuestion?.trim();
+      const question = typeof classification.clarificationQuestion === "string"
+        ? classification.clarificationQuestion.trim()
+        : "";
       return Object.freeze({
         status: "clarification_required",
         question: question && question.length <= 500
