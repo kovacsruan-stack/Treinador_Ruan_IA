@@ -27,3 +27,8 @@ test("requires approval for high and elevated risk actions", () => {
 test("does not allow automation outside its authorized scope", () => {
   assert.equal(evaluateAutomationProposal(proposal(), false).allowed, false);
 });
+
+test("rejects timestamps without timezone and impossible calendar dates", () => {
+  assert.throws(() => evaluateAutomationProposal(proposal({ createdAt: "2026-11-06T12:00:00" }), true), /UTC ISO-8601/);
+  assert.throws(() => evaluateAutomationProposal(proposal({ createdAt: "2026-02-30T12:00:00.000Z" }), true), /UTC ISO-8601/);
+});
