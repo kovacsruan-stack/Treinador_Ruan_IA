@@ -30,7 +30,7 @@ A ordem é deliberada: indicadores e previsões só devem existir quando houver 
 - [x] Contratos iniciais de persistência financeira e tarefas.
 - [x] Matriz de dependências, riscos e critérios de aceite das 20 funcionalidades.
 - [ ] Threat model revisado com fluxos reais de dados e infraestrutura escolhida.
-- [ ] CI verde no HEAD atual e execução de testes comprovada.
+- [x] CI verde no HEAD 6fa359ace24da57a832c502907562c41098c58a7; typecheck e suíte de testes aprovados.
 
 ## Fase 1 — Dados operacionais e histórico individual
 **Objetivo:** criar uma visão confiável e auditável de cada aluno.
