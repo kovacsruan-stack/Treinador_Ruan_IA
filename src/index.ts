@@ -10,3 +10,4 @@ export * from "./domain/training.js";
 export * from "./application/approval/proposal-state.js";
 export * from "./domain/evaluation.js";
 export * from "./domain/student-profile.js";
+export * from "./domain/training-plan.js";
