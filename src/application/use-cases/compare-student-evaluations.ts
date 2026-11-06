@@ -1,4 +1,4 @@
-import { assertNonEmptyString } from "../../domain/errors.js";
+import { DomainError, assertNonEmptyString } from "../../domain/errors.js";
 import { compareEvaluations, type EvaluationComparison, type StudentEvaluation } from "../../domain/evaluation.js";
 
 export interface EvaluationReadPort {
@@ -26,7 +26,7 @@ export class CompareStudentEvaluations {
       this.evaluationReadPort.getEvaluation(input.tenantId, input.studentKey, input.currentEvaluationId),
     ]);
     if (!previous || !current) {
-      throw new Error("One or both evaluations were not found in the requested tenant/student scope.");
+      throw new DomainError("NOT_FOUND", "One or both evaluations were not found in the requested tenant/student scope.");
     }
     return compareEvaluations(previous, current);
   }
