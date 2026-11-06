@@ -49,7 +49,8 @@ function validateAnswer(answer: AgentAnswer): AgentAnswer {
     recommendations: Object.freeze([...answer.recommendations]),
     limitations: Object.freeze([...answer.limitations]),
     evidence: Object.freeze(answer.evidence.map((item) => Object.freeze({ ...item }))),
-    requiresHumanReview: answer.requiresHumanReview,
+    // The model cannot disable trainer review; this policy is owned by the application layer.
+    requiresHumanReview: true,
   });
 }
 
