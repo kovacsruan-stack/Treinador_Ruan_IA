@@ -130,7 +130,14 @@ export function createDailyOperationalSummary(
   summaryDate: string,
 ): DailyOperationalSummary {
   assertNonEmptyString(summaryDate, "summaryDate");
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(summaryDate) || !Number.isFinite(Date.parse(`${summaryDate}T00:00:00.000Z`))) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(summaryDate)) {
+    throw new DomainError("VALIDATION_ERROR", "summaryDate must be a valid YYYY-MM-DD date.");
+  }
+  const [year, month, day] = summaryDate.split("-").map(Number);
+  const date = new Date(0);
+  date.setUTCFullYear(year!, month! - 1, day!);
+  date.setUTCHours(0, 0, 0, 0);
+  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month! - 1 || date.getUTCDate() !== day) {
     throw new DomainError("VALIDATION_ERROR", "summaryDate must be a valid YYYY-MM-DD date.");
   }
   const highlights: string[] = [];
