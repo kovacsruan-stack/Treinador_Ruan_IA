@@ -49,3 +49,6 @@ export * from "./application/use-cases/reconcile-mfit-training-views.js";
 
 export * from "./application/ports/operational-alert-repository.js";
 export * from "./application/use-cases/get-operational-dashboard.js";
+export * from "./application/ai/agent-contracts.js";
+export * from "./application/ai/agent-registry.js";
+export * from "./application/ai/orchestrator.js";
