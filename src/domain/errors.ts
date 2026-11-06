@@ -1,6 +1,6 @@
 export type DomainErrorCode =
   | "VALIDATION_ERROR"
-  | "NOT_FOUND"
+  | "NOT_FOUND"\n  | "CONFLICT"
   | "AMBIGUOUS_SELECTION"
   | "STALE_PREVIEW"
   | "APPROVAL_REQUIRED"
