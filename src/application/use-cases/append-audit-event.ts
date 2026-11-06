@@ -20,7 +20,7 @@ export class AppendAuditEvent {
   async execute(input: AppendAuditEventInput): Promise<void> {
     assertNonEmptyString(input.tenantId, "tenantId");
     if (input.event.tenantId !== input.tenantId) {
-      throw new DomainError("FORBIDDEN", "Audit event tenant does not match the active tenant.");
+      throw new DomainError("VALIDATION_ERROR", "Audit event tenant does not match the active tenant.");
     }
 
     await this.transaction.execute(input.tenantId, async () => {
