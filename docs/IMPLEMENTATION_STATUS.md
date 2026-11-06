@@ -19,6 +19,11 @@ Updated: 2026-11-06
 - Student profile completeness calculator that distinguishes missing, not assessed and not applicable fields.
 - Training plan validation with date ordering, unique session identifiers, and Kids/safety publication gates.
 - Weekly prescribed-set summaries by exercise and scheduled weekday; explicitly not an estimate of effective volume or recovery.
+- Append-only audit event contract with conservative metadata redaction guards.
+- Tenant-scoped persistence ports for audit events, approval records and transaction boundaries.
+- Explicit provider capability registry distinguishing supported, unsupported and unverified operations.
+- Application use cases for tenant-scoped evaluation comparison and student profile completeness.
+- Automated tests for audit safety, provider capability registry and application use cases.
 - GitHub Actions workflow for typecheck and tests.
 
 ## Intentionally not implemented
