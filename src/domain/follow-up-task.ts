@@ -50,3 +50,8 @@ export function completeFollowUpTask(task: FollowUpTask, completedAt: string): F
   if (!Number.isFinite(Date.parse(completedAt))) throw new DomainError("VALIDATION_ERROR", "completedAt must be a valid timestamp.");
   return createFollowUpTask({ ...task, status: "completed", completedAt });
 }
+
+export function cancelFollowUpTask(task: FollowUpTask): FollowUpTask {
+  if (task.status !== "open") throw new DomainError("VALIDATION_ERROR", "Only open tasks can be cancelled.");
+  return createFollowUpTask({ ...task, status: "cancelled" });
+}
