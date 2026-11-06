@@ -29,6 +29,9 @@ Atualizado: 2026-11-06
 - Catálogo tipado de presets para séries tradicionais, progressão dupla, aquecimento, drop sets, rest-pause, bi-set, tri-set, pirâmide, tempo, RIR e cluster sets.
 - Geração de rascunho legível para os campos de séries, intervalos e observações do MFIT; explicitamente não é DTO oficial e não realiza escrita externa.
 - Regras de seleção por público, filtros para Kids e sinalização de revisão humana em intensificadores avançados.
+- Caso de uso de preparação de preset com gates para experiência, público, técnica não validada e relatos de dor/restrição; métodos avançados ficam bloqueados quando há dor/restrição.
+- Análise semanal de carga sessão-RPE com carga total, média diária, desvio-padrão, monotonia e strain, registrando exclusões e limitações; indicadores são descritivos e não diagnósticos.
+- Exportações públicas dos módulos de domínio e aplicação pelo ponto de entrada `src/index.ts`.
 - Testes de domínio para URL HTTPS, ano, datas e exigência de revisor antes de aprovar uma fonte.
 - Governança da base de conhecimento: metadados, hierarquia de evidências, direitos autorais, revisão humana e limites de nutrição.
 - Testes da política single-owner, auditoria, domínio e casos de uso.
