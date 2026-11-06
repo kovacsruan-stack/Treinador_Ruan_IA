@@ -45,6 +45,7 @@ O catálogo inicial de livros, diretrizes e artigos científicos está em `docs/
 - [AI Behavior](docs/AI_BEHAVIOR.md)
 - [Security Policy](docs/SECURITY_POLICY.md)
 - [Training Knowledge Base](docs/TRAINING_KNOWLEDGE_BASE.md)
+- [Training Programming Framework](docs/TRAINING_PROGRAMMING_FRAMEWORK.md)
 - [Curated Reference Library: strength training, periodization, functional training, sports nutrition and online coaching](docs/REFERENCE_LIBRARY.md)
 - [Test Plan](docs/TEST_PLAN.md)
 - [Roadmap](docs/ROADMAP.md)
