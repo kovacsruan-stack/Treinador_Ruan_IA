@@ -24,6 +24,8 @@ Updated: 2026-11-06
 - Explicit provider capability registry distinguishing supported, unsupported and unverified operations.
 - Application use cases for tenant-scoped evaluation comparison, student profile completeness and training-plan summaries.
 - Fail-closed provider capability policy: unregistered, unsupported and unverified operations cannot pass the application gate.
+- Deny-by-default role permission policy for owner, trainer, assistant and viewer roles.
+- Approval timestamps are checked against the confirmation clock; future-dated approvals are rejected.
 - Hardened calendar-date validation and immutable training-plan snapshots.
 - Reconciliation is also performed when the provider explicitly returns an uncertain outcome.
 - Automated tests for audit safety, provider capability registry and application use cases.
