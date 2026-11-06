@@ -25,10 +25,15 @@ export class CreateFollowUpTask {
     const task = createFollowUpTask(input);
     const existing = await this.repository.findByIdempotencyKey(task.workspaceId, task.idempotencyKey);
     if (existing) {
-      if (sameTask(existing, task)) return existing;
-      throw new DomainError("VALIDATION_ERROR", "Idempotency key already belongs to a different task.");
+      const validatedExisting = createFollowUpTask(existing);
+      if (validatedExisting.workspaceId !== task.workspaceId ||
+          validatedExisting.idempotencyKey !== task.idempotencyKey) {
+        throw new DomainError("CONFLICT", "Task repository returned a record outside the idempotency scope.");
+      }
+      if (sameTask(validatedExisting, task)) return validatedExisting;
+      throw new DomainError("CONFLICT", "Idempotency key already belongs to a different task.");
     }
-    // A unique constraint on (workspaceId, idempotencyKey) is mandatory in the concrete adapter.
+    // The adapter must enforce a unique (workspaceId, idempotencyKey) constraint atomically.
     await this.repository.create(task);
     return task;
   }
