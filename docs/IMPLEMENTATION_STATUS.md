@@ -33,9 +33,8 @@ Atualizado: 2026-11-06
 - Revisão LGPD/threat model e testes de segurança de produção.
 
 ## Validação CI
-- GitHub Actions CI (run 472) aprovado no commit de código 47b7aff741efd472ac03a57a09ad4d79508961d7: instalação, typecheck e suíte de testes concluídos com sucesso.
-- Commits posteriores nesta rodada alteraram apenas documentação; não houve alteração de código após o commit validado.
-- Reexecutar CI se houver nova alteração de código antes do merge.
+- GitHub Actions CI (run 480) aprovado no commit e33a3d29656a805a20bd53e5d1f1bf8eabda240f: instalação, typecheck e suíte de testes concluídos com sucesso.
+- Depois desse run foram endurecidas validações de snapshots de atividade e adicionados testes para esses limites. O HEAD atual ainda precisa de uma nova execução de CI; não declarar essa última alteração como validada até o workflow concluir.
 
 ## Limites importantes
 Os módulos adicionados são políticas e regras de domínio testáveis, não integrações ativas. Nenhuma mensagem foi enviada, nenhum lançamento financeiro real foi criado e nenhuma escrita foi realizada no MFIT. O WhatsApp automático só poderá ser ativado depois de implementar consentimento persistido, provedor oficial, templates, opt-out, limites, fila e trilha de auditoria.
