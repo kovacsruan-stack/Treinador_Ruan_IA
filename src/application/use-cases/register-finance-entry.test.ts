@@ -47,3 +47,17 @@ test("rejects a different entry with an already used external reference", async 
   );
   assert.equal(repo.created.length, 0);
 });
+
+test("rejects idempotent retry when the same external reference has altered data", async () => {
+  const existing = makeEntry({ source: "mfit_reconciliation", externalReference: "mfit:123" });
+  const repo = repository(existing);
+  await assert.rejects(
+    new RegisterFinanceEntry(repo.port).execute(makeEntry({
+      source: "mfit_reconciliation",
+      externalReference: "mfit:123",
+      amountCents: 99999,
+    })),
+    /different data/,
+  );
+  assert.equal(repo.created.length, 0);
+});
