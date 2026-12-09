@@ -70,3 +70,7 @@ The main README describes a foundation/specification phase and states that the c
 3. Never commit credentials, tokens, real student data, or MFIT exports.
 4. Update this index when documents or ADRs are added.
 5. Keep Vibecoding transparent; decisions, review, testing, and accountability remain human responsibilities.
+
+## Contributor and agent instructions
+
+Read the repository-specific [AGENTS.md](../AGENTS.md) before changing code, documentation, or infrastructure. It defines project scope, validation commands, security boundaries, generated-file policy, and safe structural-change criteria.
