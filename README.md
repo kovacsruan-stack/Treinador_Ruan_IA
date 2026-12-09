@@ -1,3 +1,5 @@
+> Languages / Idiomas: [Português (Brasil)](README.pt-BR.md) · [English](README.en.md)
+
 # Treinador Ruan IA
 
 Assistente inteligente de apoio à gestão de alunos, treinamento e operação do Personal Trainer Ruan, com integração ao MFIT Personal por meio das ferramentas MCP oficialmente disponíveis.
