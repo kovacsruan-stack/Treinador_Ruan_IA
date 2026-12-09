@@ -39,3 +39,7 @@ This project is built using Vibecoding, an AI-assisted software development appr
 
 - [Português (Brasil)](README.pt-BR.md)
 - [English](README.en.md)
+
+## Documentation index
+
+Browse the [English index](docs/README.en.md) or [Portuguese index](docs/README.md) for architecture, MFIT MCP contracts, business rules, security, quality gates, ADRs, and synthetic fixtures.
