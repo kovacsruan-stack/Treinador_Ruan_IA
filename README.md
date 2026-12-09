@@ -48,3 +48,7 @@ Assistente inteligente de apoio à gestão de alunos, treinamento e operação d
 - [Roadmap](docs/ROADMAP.md)
 
 **Fase:** fundação e especificação. **Versão documental:** 1.0. **Implementação:** não iniciada.
+
+## Índice da documentação
+
+Consulte o [índice em português](docs/README.md) ou o [índice em inglês](docs/README.en.md) para navegar por arquitetura, contratos MFIT MCP, regras de negócio, segurança, critérios de qualidade, ADRs e fixtures sintéticas.
