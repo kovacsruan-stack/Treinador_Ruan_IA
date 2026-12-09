@@ -37,7 +37,7 @@ Assistente inteligente de apoio à gestão de alunos, treinamento e operação d
 - [Internal Contracts](docs/INTERNAL_CONTRACTS.md)
 - [Schema Validation Matrix](docs/MFIT_SCHEMA_VALIDATION_MATRIX.md)
 - [Contributing](CONTRIBUTING.md)
-- [Architecture Decisions](docs/DECISIONS/)
+- [Architecture Decisions](docs/DECISIONS)
 - [MFIT Schema Validation Matrix](docs/MFIT_SCHEMA_VALIDATION_MATRIX.md)
 - [Internal Contracts](docs/INTERNAL_CONTRACTS.md)
 - [Business Rules](docs/BUSINESS_RULES.md)
