@@ -39,3 +39,7 @@ Este projeto é desenvolvido com Vibecoding, uma abordagem de desenvolvimento as
 
 - [English](README.en.md)
 - [Português (Brasil)](README.pt-BR.md)
+
+## Índice da documentação
+
+Consulte o [índice em português](docs/README.md) ou o [índice em inglês](docs/README.en.md) para navegar por arquitetura, contratos MFIT MCP, regras de negócio, segurança, critérios de qualidade, ADRs e fixtures sintéticas.
