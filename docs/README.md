@@ -70,3 +70,7 @@ O README principal registra fase de fundação/especificação e informa que a a
 3. Nunca versionar credenciais, tokens, dados reais de alunos ou exportações do MFIT.
 4. Atualize este índice ao adicionar documentos ou ADRs.
 5. Mantenha Vibecoding transparente; decisões, revisão, testes e responsabilidade permanecem humanas.
+
+## Instruções para agentes e colaboradores
+
+Antes de alterar código, documentação ou infraestrutura, leia as [instruções do repositório](../AGENTS.md). Elas definem comandos de referência, limites de segurança, regras para arquivos gerados, critérios de validação e cuidados para mudanças estruturais.
