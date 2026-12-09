@@ -52,3 +52,7 @@ Assistente inteligente de apoio à gestão de alunos, treinamento e operação d
 ## Índice da documentação
 
 Consulte o [índice em português](docs/README.md) ou o [índice em inglês](docs/README.en.md) para navegar por arquitetura, contratos MFIT MCP, regras de negócio, segurança, critérios de qualidade, ADRs e fixtures sintéticas.
+
+## Instruções de desenvolvimento
+
+Antes de contribuir, leia o [AGENTS.md](AGENTS.md) e o [índice da documentação](docs/README.md). As instruções registram comandos de validação, limites de segurança e critérios para reorganizar arquivos sem quebrar o projeto.
